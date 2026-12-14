@@ -31,6 +31,7 @@ function build(spec) {
     o[key + 'Color'] = String(v[1]);
     o[key + 'CustomPrims'] = '';
     o[key + 'Shake'] = '0';
+    o[key + 'BigIcon'] = '0';
   });
   return o;
 }

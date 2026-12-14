@@ -43,7 +43,8 @@ CELLS = [
 # the text colour whatever the icon style is, loaded by the watch only while one of them is on screen. Their cells are
 # numbered after the main cells (ICON_CELL_FLAME = ICON_CELL_MAIN_COUNT + 0 ...). Art: resources/common/images/extra/
 # (scripts/draw-extra-icons.py draws the first version). Only ever append.
-EXTRA_CELLS = ['flame', 'calendar', 'mountain', 'compass_sleep', 'media_note', 'media_play', 'media_pause']
+EXTRA_CELLS = ['flame', 'calendar', 'mountain', 'compass_sleep', 'media_note', 'media_play', 'media_pause',
+               'temp_high', 'temp_low']
 
 # (source folder, cell width, cell height, styles)
 TARGETS = [

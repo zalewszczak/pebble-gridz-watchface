@@ -56,6 +56,7 @@ static const SimpleFieldMapping SIMPLE_FIELD_MAP[] = {
   { MK_NEXT_STYLE_CHECK, F_TIME, offsetof(WatchData, next_style_check) },
   { MK_SHOW_SECONDS, F_BOOL, offsetof(WatchData, show_seconds) },
   { MK_SHAKE_ONLY_MASK, F_U16, offsetof(WatchData, shake_only_mask) },
+  { MK_BIG_ICON_MASK, F_U16, offsetof(WatchData, big_icon_mask) },
   { MK_SHAKE_ANIM_MODE, F_U8, offsetof(WatchData, shake_anim_mode) },
   { MK_NIGHT_SCHEME_ENABLED, F_BOOL, offsetof(WatchData, night_scheme_enabled) },
 };

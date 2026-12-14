@@ -140,6 +140,7 @@ var middleRightLine2ContentCode = settingsCodecs.middleRightLine2ContentCode;
 var middleRightLine2ColorModeCode = settingsCodecs.middleRightLine2ColorModeCode;
 var drawDebugCode = settingsCodecs.drawDebugCode;
 var shakeOnlyMaskCode = settingsCodecs.shakeOnlyMaskCode;
+var bigIconMaskCode = settingsCodecs.bigIconMaskCode;
 var bgImageSync = require('../bg-image/bg-image-sync');
 var hourlyVibeModeCode = settingsCodecs.hourlyVibeModeCode;
 var hourlyVibeIntervalMinCode = settingsCodecs.hourlyVibeIntervalMinCode;
@@ -346,6 +347,7 @@ function populateSettingsFields(dict) {
   dict['SHAKE_ANIM_MODE'] = shakeAnimModeCode();
   dict['CORNER_COLOR_MODE'] = cornerColorModeBytes();
   dict['SHAKE_ONLY_MASK'] = shakeOnlyMaskCode();
+  dict['BIG_ICON_MASK'] = bigIconMaskCode();
   dict['SETTINGS_U8_BLOB'] = [
     shakeSecondsCode(), startupClockAnimModeCode(),
     outlineEnabledCode(), cornerFontCode(), hourlyVibeModeCode(),

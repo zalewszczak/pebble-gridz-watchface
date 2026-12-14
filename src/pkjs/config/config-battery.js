@@ -159,7 +159,7 @@ function script(platform, primitiveSequences) {
 '  shake_smooth: ["section", "animation", "shakeAnimModeGroup"], shake_translucent: ["section", "animation", "shakeAnimModeGroup"], shake_only: ["section", "animation", "shakeAnimModeGroup"],\n' +
 '  startup_flip: ["section", "animation", "startupClockAnimModeGroup"], clock_anim: ["section", "animation", "clockAnimCheck"], startup_hands: ["section", "animation", "startupClockAnimModeGroup"], startup_index: ["section", "animation", "startupClockAnimModeGroup"],\n' +
 '  refresh: ["section", "updates", "updateMins"], refresh_extra: ["section", "updates", "updateMins"],\n' +
-'  vibe: ["section", "other", "hourlyVibeSubOptions"], bt_vibe: ["section", "other", "btLostVibeGroup"], no_saver: ["section", "other", "batterySaverEnabled"]\n' +
+'  vibe: ["section", "other", "hourlyVibeSubOptions"], bt_vibe: ["section", "other", "btLostVibeGroup"], no_saver: ["section", "updates", "batterySaverEnabled"]\n' +
 '};\n' +
 'function battFlash(el) {\n' +
 '  if (!el) return;\n' +

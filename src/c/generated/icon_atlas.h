@@ -47,7 +47,9 @@ enum {
   ICON_CELL_MEDIA_NOTE = 38,
   ICON_CELL_MEDIA_PLAY = 39,
   ICON_CELL_MEDIA_PAUSE = 40,
-  ICON_CELL_COUNT = 41,
+  ICON_CELL_TEMP_HIGH = 41,
+  ICON_CELL_TEMP_LOW = 42,
+  ICON_CELL_COUNT = 43,
 };
 
 // Full color art only exists on the colour watches. Bit i = the rim of cell i is light, so its outline is

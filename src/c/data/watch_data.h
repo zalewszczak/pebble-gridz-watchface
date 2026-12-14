@@ -80,6 +80,8 @@ typedef struct {
   // Bit i set = feature slot i (feature_slot.h's slot enum order) is only
   // shown while the watch has been shaken, for shake_seconds.
   uint16_t shake_only_mask;
+  // Bit i set = the icons of feature slot i are drawn twice as large (same slot order as shake_only_mask).
+  uint16_t big_icon_mask;
   uint8_t startup_clock_anim_mode; // Bit mask: 1=hands sweep in on launch (unused in Gridz), 2=complications flip in on launch, 4=animate the clock, 0=off.
   // Clock animation (bit 4 above): the style number means something different per layout, see rendering/clock/clock_anim.h.
   uint8_t clock_anim_style;
