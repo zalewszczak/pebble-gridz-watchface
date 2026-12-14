@@ -1,0 +1,890 @@
+[
+ {
+  "name": "ICON_FORECAST_0",
+  "file": "common/images/forecast_0.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FORECAST_1",
+  "file": "common/images/forecast_1.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FORECAST_2",
+  "file": "common/images/forecast_2.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FORECAST_3",
+  "file": "common/images/forecast_3.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FORECAST_4",
+  "file": "common/images/forecast_4.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FORECAST_5",
+  "file": "common/images/forecast_5.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FORECAST_6",
+  "file": "common/images/forecast_6.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FORECAST_7",
+  "file": "common/images/forecast_7.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FORECAST_8",
+  "file": "common/images/forecast_8.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FORECAST_9",
+  "file": "common/images/forecast_9.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FORECAST_10",
+  "file": "common/images/forecast_10.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FORECAST_11",
+  "file": "common/images/forecast_11.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FORECAST_12",
+  "file": "common/images/forecast_12.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FORECAST_13",
+  "file": "common/images/forecast_13.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FORECAST_14",
+  "file": "common/images/forecast_14.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_SIMPLE_HEART",
+  "file": "common/images/simple/heart.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_SIMPLE_FOOT",
+  "file": "common/images/simple/foot.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_SIMPLE_UMBRELLA",
+  "file": "common/images/simple/umbrella.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_SIMPLE_DROPLET",
+  "file": "common/images/simple/droplet.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_SIMPLE_WIND",
+  "file": "common/images/simple/wind.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_SIMPLE_GPS_PIN",
+  "file": "common/images/simple/gps_pin.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_SIMPLE_EYE",
+  "file": "common/images/simple/eye.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_SIMPLE_CLOUD",
+  "file": "common/images/simple/cloud.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_SIMPLE_BLUETOOTH",
+  "file": "common/images/simple/bluetooth.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_SIMPLE_QUIET_TIME",
+  "file": "common/images/simple/quiet_time.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_SIMPLE_QUIET_TIME_MUTED",
+  "file": "common/images/simple/quiet_time_muted.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_SIMPLE_ISS",
+  "file": "common/images/simple/iss.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_SIMPLE_SATURN_RING",
+  "file": "common/images/simple/saturn_ring.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_SIMPLE_PLANETS",
+  "file": "common/images/simple/planets.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_SIMPLE_AURORA",
+  "file": "common/images/simple/aurora.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_SIMPLE_REFRESH",
+  "file": "common/images/simple/refresh.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_SIMPLE_BED_ARROW_IN",
+  "file": "common/images/simple/bed_arrow_in.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_SIMPLE_BED_ARROW_OUT",
+  "file": "common/images/simple/bed_arrow_out.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_SIMPLE_BED_CHECK",
+  "file": "common/images/simple/bed_check.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_SIMPLE_BED_CLOCK",
+  "file": "common/images/simple/bed_clock.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_SIMPLE_BED_CHECK_CLOCK",
+  "file": "common/images/simple/bed_check_clock.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_SIMPLE_SUN_TIME_RISE",
+  "file": "common/images/simple/sun_time_rise.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_SIMPLE_SUN_TIME_SET",
+  "file": "common/images/simple/sun_time_set.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_WEATHER_SIMPLE_SUN",
+  "file": "common/images/simple/weather_sun.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_WEATHER_SIMPLE_MOON",
+  "file": "common/images/simple/weather_moon.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_WEATHER_SIMPLE_PARTLY_CLOUDY",
+  "file": "common/images/simple/weather_partly_cloudy.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_WEATHER_SIMPLE_PARTLY_CLOUDY_NIGHT",
+  "file": "common/images/simple/weather_partly_cloudy_night.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_WEATHER_SIMPLE_CLOUDY_OVERCAST",
+  "file": "common/images/simple/weather_cloudy_overcast.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_WEATHER_SIMPLE_FOG",
+  "file": "common/images/simple/weather_fog.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_WEATHER_SIMPLE_RAIN",
+  "file": "common/images/simple/weather_rain.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_WEATHER_SIMPLE_SNOW",
+  "file": "common/images/simple/weather_snow.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_WEATHER_SIMPLE_STORM",
+  "file": "common/images/simple/weather_storm.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_HOLLOW_HEART",
+  "file": "common/images/hollow/heart.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_HOLLOW_FOOT",
+  "file": "common/images/hollow/foot.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_HOLLOW_UMBRELLA",
+  "file": "common/images/hollow/umbrella.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_HOLLOW_DROPLET",
+  "file": "common/images/hollow/droplet.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_HOLLOW_WIND",
+  "file": "common/images/hollow/wind.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_HOLLOW_GPS_PIN",
+  "file": "common/images/hollow/gps_pin.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_HOLLOW_EYE",
+  "file": "common/images/hollow/eye.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_HOLLOW_CLOUD",
+  "file": "common/images/hollow/cloud.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_HOLLOW_BLUETOOTH",
+  "file": "common/images/hollow/bluetooth.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_HOLLOW_QUIET_TIME",
+  "file": "common/images/hollow/quiet_time.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_HOLLOW_QUIET_TIME_MUTED",
+  "file": "common/images/hollow/quiet_time_muted.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_HOLLOW_ISS",
+  "file": "common/images/hollow/iss.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_HOLLOW_SATURN_RING",
+  "file": "common/images/hollow/saturn_ring.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_HOLLOW_PLANETS",
+  "file": "common/images/hollow/planets.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_HOLLOW_AURORA",
+  "file": "common/images/hollow/aurora.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_HOLLOW_REFRESH",
+  "file": "common/images/hollow/refresh.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_HOLLOW_BED_ARROW_IN",
+  "file": "common/images/hollow/bed_arrow_in.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_HOLLOW_BED_ARROW_OUT",
+  "file": "common/images/hollow/bed_arrow_out.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_HOLLOW_BED_CHECK",
+  "file": "common/images/hollow/bed_check.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_HOLLOW_BED_CLOCK",
+  "file": "common/images/hollow/bed_clock.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_HOLLOW_BED_CHECK_CLOCK",
+  "file": "common/images/hollow/bed_check_clock.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_HOLLOW_SUN_TIME_RISE",
+  "file": "common/images/hollow/sun_time_rise.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_HOLLOW_SUN_TIME_SET",
+  "file": "common/images/hollow/sun_time_set.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_WEATHER_HOLLOW_SUN",
+  "file": "common/images/hollow/weather_sun.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_WEATHER_HOLLOW_MOON",
+  "file": "common/images/hollow/weather_moon.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_WEATHER_HOLLOW_PARTLY_CLOUDY",
+  "file": "common/images/hollow/weather_partly_cloudy.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_WEATHER_HOLLOW_PARTLY_CLOUDY_NIGHT",
+  "file": "common/images/hollow/weather_partly_cloudy_night.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_WEATHER_HOLLOW_CLOUDY_OVERCAST",
+  "file": "common/images/hollow/weather_cloudy_overcast.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_WEATHER_HOLLOW_FOG",
+  "file": "common/images/hollow/weather_fog.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_WEATHER_HOLLOW_RAIN",
+  "file": "common/images/hollow/weather_rain.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_WEATHER_HOLLOW_SNOW",
+  "file": "common/images/hollow/weather_snow.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_WEATHER_HOLLOW_STORM",
+  "file": "common/images/hollow/weather_storm.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FULLCOLOR_HEART",
+  "file": "common/images/fullcolor/heart.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FULLCOLOR_FOOT",
+  "file": "common/images/fullcolor/foot.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FULLCOLOR_UMBRELLA",
+  "file": "common/images/fullcolor/umbrella.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FULLCOLOR_DROPLET",
+  "file": "common/images/fullcolor/droplet.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FULLCOLOR_WIND",
+  "file": "common/images/fullcolor/wind.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FULLCOLOR_GPS_PIN",
+  "file": "common/images/fullcolor/gps_pin.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FULLCOLOR_EYE",
+  "file": "common/images/fullcolor/eye.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FULLCOLOR_CLOUD",
+  "file": "common/images/fullcolor/cloud.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FULLCOLOR_BLUETOOTH",
+  "file": "common/images/fullcolor/bluetooth.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FULLCOLOR_QUIET_TIME",
+  "file": "common/images/fullcolor/quiet_time.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FULLCOLOR_QUIET_TIME_MUTED",
+  "file": "common/images/fullcolor/quiet_time_muted.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FULLCOLOR_ISS",
+  "file": "common/images/fullcolor/iss.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FULLCOLOR_SATURN_RING",
+  "file": "common/images/fullcolor/saturn_ring.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FULLCOLOR_PLANETS",
+  "file": "common/images/fullcolor/planets.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FULLCOLOR_AURORA",
+  "file": "common/images/fullcolor/aurora.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FULLCOLOR_REFRESH",
+  "file": "common/images/fullcolor/refresh.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FULLCOLOR_BED_ARROW_IN",
+  "file": "common/images/fullcolor/bed_arrow_in.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FULLCOLOR_BED_ARROW_OUT",
+  "file": "common/images/fullcolor/bed_arrow_out.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FULLCOLOR_BED_CHECK",
+  "file": "common/images/fullcolor/bed_check.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FULLCOLOR_BED_CLOCK",
+  "file": "common/images/fullcolor/bed_clock.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FULLCOLOR_BED_CHECK_CLOCK",
+  "file": "common/images/fullcolor/bed_check_clock.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FULLCOLOR_SUN_TIME_RISE",
+  "file": "common/images/fullcolor/sun_time_rise.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_FULLCOLOR_SUN_TIME_SET",
+  "file": "common/images/fullcolor/sun_time_set.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_WEATHER_FULLCOLOR_SUN",
+  "file": "common/images/fullcolor/weather_sun.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_WEATHER_FULLCOLOR_MOON",
+  "file": "common/images/fullcolor/weather_moon.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_WEATHER_FULLCOLOR_PARTLY_CLOUDY",
+  "file": "common/images/fullcolor/weather_partly_cloudy.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_WEATHER_FULLCOLOR_PARTLY_CLOUDY_NIGHT",
+  "file": "common/images/fullcolor/weather_partly_cloudy_night.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_WEATHER_FULLCOLOR_CLOUDY_OVERCAST",
+  "file": "common/images/fullcolor/weather_cloudy_overcast.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_WEATHER_FULLCOLOR_FOG",
+  "file": "common/images/fullcolor/weather_fog.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_WEATHER_FULLCOLOR_RAIN",
+  "file": "common/images/fullcolor/weather_rain.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_WEATHER_FULLCOLOR_SNOW",
+  "file": "common/images/fullcolor/weather_snow.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ },
+ {
+  "name": "ICON_WEATHER_FULLCOLOR_STORM",
+  "file": "common/images/fullcolor/weather_storm.png",
+  "targetPlatforms": [
+   "emery",
+   "gabbro"
+  ]
+ }
+]

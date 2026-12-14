@@ -1,0 +1,16 @@
+#pragma once
+
+#include <pebble.h>
+
+
+GColor feature_colors_seven_stop_gradient(int32_t value, int32_t min_v, int32_t max_v);
+GColor feature_colors_white_to_turquoise_gradient(int32_t value, int32_t min_v, int32_t max_v);
+GColor feature_colors_seven_stop_gradient_reversed(int32_t value, int32_t min_v, int32_t max_v);
+GColor feature_colors_red_green_gradient(uint8_t pct);
+#ifndef PBL_PLATFORM_GABBRO
+GColor feature_colors_heart_rate_gradient(int bpm);
+#endif
+GColor feature_colors_daynight_gradient(time_t at, time_t sun_rise, time_t sun_set);
+GColor feature_colors_linear_white_black(int32_t value, int32_t min_v, int32_t max_v);
+GColor feature_colors_date_year_progress_gradient(const struct tm *t);
+GColor feature_colors_weather_staleness_gradient(time_t now, time_t last_update);

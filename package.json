@@ -1,0 +1,1677 @@
+{
+  "name": "pebble-gridz-watchface",
+  "author": "zalew",
+  "version": "1.0.0",
+  "keywords": [
+    "pebble-app",
+    "watchface",
+    "gridz",
+    "digital",
+    "complications",
+    "weather",
+    "health",
+    "steps",
+    "moon",
+    "zalew"
+  ],
+  "private": true,
+  "pebble": {
+    "displayName": "Gridz",
+    "uuid": "dc00943c-3c5f-45f8-b38e-2383a91caffd",
+    "sdkVersion": "3",
+    "enableMultiJS": true,
+    "targetPlatforms": [
+      "emery",
+      "gabbro"
+    ],
+    "watchapp": {
+      "watchface": true
+    },
+    "projectType": "native",
+    "capabilities": [
+      "location",
+      "configurable",
+      "health"
+    ],
+    "usesPermissions": [
+      {
+        "name": "Location",
+        "reason": "Needed to read weather from a weather plugin (plugins require it) and to work out sunrise, sunset, moon and sky data for where you are. The watchface never shares or stores it beyond your phone.",
+        "required": true
+      },
+      {
+        "name": "Calendar",
+        "reason": "Shows your upcoming events in complications and the calendar border. Optional: without it the calendar complications stay empty.",
+        "required": false
+      },
+      {
+        "name": "ReadMusic",
+        "reason": "Shows the playing track and its progress in complications. Optional: without it the music complication stays empty.",
+        "required": false
+      },
+      {
+        "name": "Internet",
+        "reason": "Looks up a place name when you search for a location in settings (OpenStreetMap). Optional: only used when you press the search button.",
+        "required": false,
+        "parameters": {
+          "domains": [
+            "nominatim.openstreetmap.org"
+          ]
+        }
+      },
+      {
+        "name": "Internet",
+        "reason": "Loads the font list shown in the settings page's font picker (Google Fonts). Optional: the page works with default fonts without it.",
+        "required": false,
+        "parameters": {
+          "domains": [
+            "fonts.googleapis.com"
+          ]
+        }
+      },
+      {
+        "name": "Internet",
+        "reason": "Delivers the font files for the settings page font picker (Google Fonts). Optional: cosmetic only.",
+        "required": false,
+        "parameters": {
+          "domains": [
+            "fonts.gstatic.com"
+          ]
+        }
+      },
+      {
+        "name": "Internet",
+        "reason": "Extra font previews in the settings page. Optional: cosmetic only.",
+        "required": false,
+        "parameters": {
+          "domains": [
+            "fonts.cdnfonts.com"
+          ]
+        }
+      },
+      {
+        "name": "Internet",
+        "reason": "Extra font previews in the settings page. Optional: cosmetic only.",
+        "required": false,
+        "parameters": {
+          "domains": [
+            "static.wfonts.com"
+          ]
+        }
+      }
+    ],
+    "messageKeys": [
+      "MESSAGE_TYPE",
+      "WEATHER_ICON_STYLE",
+      "SHOW_SECONDS",
+      "CORNER_COLOR_MODE",
+      "DAILY_STEP_GOAL",
+      "NIGHT_SCHEME_ENABLED",
+      "SHAKE_ANIM_MODE",
+      "SUN_RISE",
+      "SUN_SET",
+      "SUN_RISE_TOMORROW",
+      "DATA_VALID",
+      "ERROR_CODE",
+      "REQUEST_UPDATE",
+      "WEATHER_LAST_UPDATE",
+      "WEATHER_WX_NOW",
+      "EDGE_LINE_COLOR_MODE",
+      "COLORS",
+      "BATTERY_SAVER_PHASE",
+      "HOURLY_VIBE_START_MIN",
+      "HOURLY_VIBE_END_MIN",
+      "NEXT_STYLE_CHECK",
+      "REQUEST_SCHEDULED_STYLE",
+      "WEATHER_ICON_CATEGORY",
+      "CORNER_PRIMITIVE_IDS",
+      "CORNER_PRIMITIVE_AUX",
+      "EDGE_LINE_PRIMITIVE_IDS",
+      "EDGE_LINE_PRIMITIVE_AUX",
+      "WEATHER_ICON_COLOR",
+      "SETTINGS_U8_BLOB",
+      "BG_IMG_BEGIN",
+      "BG_IMG_INDEX",
+      "BG_IMG_DATA",
+      "BG_IMG_END",
+      "BG_IMG_STAMP",
+      "SHAKE_ONLY_MASK",
+      "MEDIA_INFO",
+      "PHONE_SLOTS",
+      "MEDIA_ART",
+      "BEEP_PREVIEW",
+      "GRID_PHONE"
+    ],
+    "resources": {
+      "media": [
+        {
+          "type": "font",
+          "name": "BITCOUNTGRID_FONT_18",
+          "file": "common/fonts/BitcountGridDouble-Light.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "DIGITALDREAM_FONT_13",
+          "file": "common/fonts/DIGITALDREAM.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "DIGITALDREAMNARROW_FONT_14",
+          "file": "common/fonts/DIGITALDREAMNARROW.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "DIGITALDREAMFAT_FONT_15",
+          "file": "common/fonts/DIGITALDREAMFAT.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "MINECRAFTER_FONT_12",
+          "file": "common/fonts/Minecrafter.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "ALAGARD_FONT_19",
+          "file": "common/fonts/alagard.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "BEBAS_FONT_20",
+          "file": "common/fonts/BebasNeueBold.otf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "BYTESIZED_FONT_16",
+          "file": "common/fonts/Bytesized-Regular.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "MPLUSBLACK_FONT_16",
+          "file": "common/fonts/MPLUSRounded1c-Black.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "NOTOITALIC_FONT_18",
+          "file": "common/fonts/NotoSerif-MediumItalic.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "ARCADE_FONT_18",
+          "file": "common/fonts/ArcadeClassic.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "DSDIGIB_FONT_20",
+          "file": "common/fonts/DS-DIGIB.TTF",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "DSDIGIT_FONT_20",
+          "file": "common/fonts/DS-DIGIT.TTF",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "LCDSOLID_FONT_18",
+          "file": "common/fonts/LCD_Solid.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "RADIOLAND_FONT_16",
+          "file": "common/fonts/RADIOLAND.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "font",
+          "name": "NUNITO_FONT_21",
+          "file": "common/fonts/Nunito-Bold.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "png",
+          "name": "IMAGE_MENU_ICON",
+          "file": "common/images/icon.png",
+          "menuIcon": true
+        },
+        {
+          "type": "font",
+          "name": "SFPIXELATE_FONT_48",
+          "file": "common/fonts/SFPixelate.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ],
+          "characterRegex": "[:0-9A-Z+-]"
+        },
+        {
+          "type": "font",
+          "name": "ALAGARD_FONT_48",
+          "file": "common/fonts/alagard.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ],
+          "characterRegex": "[:0-9A-Z+-]"
+        },
+        {
+          "type": "font",
+          "name": "BEBAS_FONT_48",
+          "file": "common/fonts/BebasNeueBold.otf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ],
+          "characterRegex": "[:0-9A-Z+-]"
+        },
+        {
+          "type": "font",
+          "name": "AMITA_FONT_48",
+          "file": "common/fonts/Amita-Bold.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ],
+          "characterRegex": "[:0-9A-Z+-]"
+        },
+        {
+          "type": "font",
+          "name": "AVERIA_FONT_48",
+          "file": "common/fonts/AveriaSerifLibre-BoldItalic.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ],
+          "characterRegex": "[:0-9A-Z+-]"
+        },
+        {
+          "type": "font",
+          "name": "BAGEL_FONT_48",
+          "file": "common/fonts/BagelFatOne-Regular.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ],
+          "characterRegex": "[:0-9A-Z+-]"
+        },
+        {
+          "type": "font",
+          "name": "BRICOLAGE_FONT_54",
+          "file": "common/fonts/BricolageGrotesque.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ],
+          "characterRegex": "[:0-9A-Z+-]"
+        },
+        {
+          "type": "font",
+          "name": "EMBLEMA_FONT_48",
+          "file": "common/fonts/EmblemaOne-Regular.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ],
+          "characterRegex": "[:0-9A-Z+-]"
+        },
+        {
+          "type": "font",
+          "name": "FRAUNCES_FONT_48",
+          "file": "common/fonts/Fraunces.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ],
+          "characterRegex": "[:0-9A-Z+-]"
+        },
+        {
+          "type": "font",
+          "name": "ZCOOL_FONT_48",
+          "file": "common/fonts/ZCOOLKuaiLe-Regular.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ],
+          "characterRegex": "[:0-9A-Z+-]"
+        },
+        {
+          "type": "font",
+          "name": "NATIONALPARK_FONT_48",
+          "file": "common/fonts/NationalPark-VariableFont_wght.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ],
+          "characterRegex": "[:0-9A-Z+-]"
+        },
+        {
+          "type": "font",
+          "name": "KOMIKAHB_FONT_48",
+          "file": "common/fonts/KOMIKAHB.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ],
+          "characterRegex": "[:0-9A-Z+-]"
+        },
+        {
+          "type": "font",
+          "name": "OPENRUNDE_FONT_48",
+          "file": "common/fonts/OpenRunde-Regular.otf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ],
+          "characterRegex": "[:0-9A-Z+-]"
+        },
+        {
+          "type": "font",
+          "name": "STACKSANSHEADLINE_FONT_48",
+          "file": "common/fonts/StackSansHeadline.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ],
+          "characterRegex": "[:0-9A-Z+-]"
+        },
+        {
+          "type": "font",
+          "name": "UNBOUNDED_FONT_48",
+          "file": "common/fonts/Unbounded-Medium.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ],
+          "characterRegex": "[:0-9A-Z+-]"
+        },
+        {
+          "type": "font",
+          "name": "WALLPOET_FONT_48",
+          "file": "common/fonts/Wallpoet-Regular.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ],
+          "characterRegex": "[:0-9A-Z+-]"
+        },
+        {
+          "type": "font",
+          "name": "ZALANDOSANS_FONT_48",
+          "file": "common/fonts/ZalandoSansExpanded-Medium.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ],
+          "characterRegex": "[:0-9A-Z+-]"
+        },
+        {
+          "type": "font",
+          "name": "RAJDHANI_FONT_48",
+          "file": "common/fonts/Rajdhani-Medium.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ],
+          "characterRegex": "[:0-9A-Z+-]"
+        },
+        {
+          "type": "font",
+          "name": "JURABOLD_FONT_48",
+          "file": "common/fonts/Jura-Bold.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ],
+          "characterRegex": "[:0-9A-Z+-]"
+        },
+        {
+          "type": "font",
+          "name": "DSDIGIB_FONT_48",
+          "file": "common/fonts/DS-DIGIB.TTF",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ],
+          "characterRegex": "[:0-9A-Z+-]"
+        },
+        {
+          "type": "font",
+          "name": "DSDIGIT_FONT_48",
+          "file": "common/fonts/DS-DIGIT.TTF",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ],
+          "characterRegex": "[:0-9A-Z+-]"
+        },
+        {
+          "type": "font",
+          "name": "LCDSOLID_FONT_48",
+          "file": "common/fonts/LCD_Solid.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ],
+          "characterRegex": "[:0-9A-Z+-]"
+        },
+        {
+          "type": "font",
+          "name": "REBELREDUX_FONT_48",
+          "file": "common/fonts/RebelRedux.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ],
+          "characterRegex": "[:0-9A-Z+-]"
+        },
+        {
+          "type": "font",
+          "name": "BARLOW_FONT_52",
+          "file": "common/fonts/BarlowCondensed-SemiBoldItalic.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ],
+          "characterRegex": "[:0-9A-Z+-]"
+        },
+        {
+          "type": "font",
+          "name": "NUNITO_FONT_48",
+          "file": "common/fonts/Nunito-Bold.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ],
+          "characterRegex": "[:0-9A-Z+-]"
+        },
+        {
+          "type": "font",
+          "name": "BITCOUNTGRID_FONT_48",
+          "file": "common/fonts/BitcountGridDouble-Light.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ],
+          "characterRegex": "[:0-9A-Z+-]"
+        },
+        {
+          "type": "font",
+          "name": "MAJORMONO_FONT_48",
+          "file": "common/fonts/MajorMonoDisplay-Regular.ttf",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ],
+          "characterRegex": "[:0-9A-Z+-]"
+        },
+        {
+          "type": "bitmap",
+          "name": "ICON_FORECAST_0",
+          "file": "common/images/forecast_0.png",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "ICON_FORECAST_1",
+          "file": "common/images/forecast_1.png",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "ICON_FORECAST_2",
+          "file": "common/images/forecast_2.png",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "ICON_FORECAST_3",
+          "file": "common/images/forecast_3.png",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "ICON_FORECAST_4",
+          "file": "common/images/forecast_4.png",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "ICON_FORECAST_5",
+          "file": "common/images/forecast_5.png",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "ICON_FORECAST_6",
+          "file": "common/images/forecast_6.png",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "ICON_FORECAST_7",
+          "file": "common/images/forecast_7.png",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "ICON_FORECAST_8",
+          "file": "common/images/forecast_8.png",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "ICON_FORECAST_9",
+          "file": "common/images/forecast_9.png",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "ICON_FORECAST_10",
+          "file": "common/images/forecast_10.png",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "ICON_FORECAST_11",
+          "file": "common/images/forecast_11.png",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "ICON_FORECAST_12",
+          "file": "common/images/forecast_12.png",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "ICON_FORECAST_13",
+          "file": "common/images/forecast_13.png",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "ICON_FORECAST_14",
+          "file": "common/images/forecast_14.png",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "ICON_ATLAS_SIMPLE",
+          "file": "common/images/atlas_simple.png",
+          "memoryFormat": "1BitPalette",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "ICON_ATLAS_HOLLOW",
+          "file": "common/images/atlas_hollow.png",
+          "memoryFormat": "1BitPalette",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "ICON_ATLAS_FULLCOLOR",
+          "file": "common/images/atlas_fullcolor.png",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "ICON_ATLAS_EXTRA",
+          "file": "common/images/atlas_extra.png",
+          "memoryFormat": "1BitPalette",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_1_P0",
+          "file": "square/backgrounds/halves/1_h0.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_1_P1",
+          "file": "square/backgrounds/halves/1_h1.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_1_P0",
+          "file": "round/backgrounds/halves/1_h0.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_1_P1",
+          "file": "round/backgrounds/halves/1_h1.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_2_P0",
+          "file": "square/backgrounds/halves/2_h0.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_2_P1",
+          "file": "square/backgrounds/halves/2_h1.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_2_P0",
+          "file": "round/backgrounds/halves/2_h0.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_2_P1",
+          "file": "round/backgrounds/halves/2_h1.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_3_P0",
+          "file": "square/backgrounds/halves/3_h0.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_3_P1",
+          "file": "square/backgrounds/halves/3_h1.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_3_P0",
+          "file": "round/backgrounds/halves/3_h0.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_3_P1",
+          "file": "round/backgrounds/halves/3_h1.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_4_P0",
+          "file": "square/backgrounds/halves/4_h0.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_4_P1",
+          "file": "square/backgrounds/halves/4_h1.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_4_P0",
+          "file": "round/backgrounds/halves/4_h0.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_4_P1",
+          "file": "round/backgrounds/halves/4_h1.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_5_P0",
+          "file": "square/backgrounds/halves/5_h0.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_5_P1",
+          "file": "square/backgrounds/halves/5_h1.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_5_P0",
+          "file": "round/backgrounds/halves/5_h0.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_5_P1",
+          "file": "round/backgrounds/halves/5_h1.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_6_P0",
+          "file": "square/backgrounds/halves/6_h0.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_6_P1",
+          "file": "square/backgrounds/halves/6_h1.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_6_P0",
+          "file": "round/backgrounds/halves/6_h0.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_6_P1",
+          "file": "round/backgrounds/halves/6_h1.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_7_P0",
+          "file": "square/backgrounds/halves/7_h0.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_7_P1",
+          "file": "square/backgrounds/halves/7_h1.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_7_P0",
+          "file": "round/backgrounds/halves/7_h0.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_7_P1",
+          "file": "round/backgrounds/halves/7_h1.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_8_P0",
+          "file": "square/backgrounds/halves/8_h0.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_8_P1",
+          "file": "square/backgrounds/halves/8_h1.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_8_P0",
+          "file": "round/backgrounds/halves/8_h0.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_8_P1",
+          "file": "round/backgrounds/halves/8_h1.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_9_P0",
+          "file": "square/backgrounds/halves/9_h0.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_9_P1",
+          "file": "square/backgrounds/halves/9_h1.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_9_P0",
+          "file": "round/backgrounds/halves/9_h0.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "BG_PRESET_9_P1",
+          "file": "round/backgrounds/halves/9_h1.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_CLEAR_SKY_DAY_P0",
+          "file": "square/weatherbg/golden_gate/halves/clear_sky_day_h0.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_CLEAR_SKY_DAY_P1",
+          "file": "square/weatherbg/golden_gate/halves/clear_sky_day_h1.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_CLEAR_SKY_DAY_P0",
+          "file": "round/weatherbg/golden_gate/halves/clear_sky_day_h0.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_CLEAR_SKY_DAY_P1",
+          "file": "round/weatherbg/golden_gate/halves/clear_sky_day_h1.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_CLEAR_SKY_NIGHT_P0",
+          "file": "square/weatherbg/golden_gate/halves/clear_sky_night_h0.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_CLEAR_SKY_NIGHT_P1",
+          "file": "square/weatherbg/golden_gate/halves/clear_sky_night_h1.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_CLEAR_SKY_NIGHT_P0",
+          "file": "round/weatherbg/golden_gate/halves/clear_sky_night_h0.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_CLEAR_SKY_NIGHT_P1",
+          "file": "round/weatherbg/golden_gate/halves/clear_sky_night_h1.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_PARTLY_CLOUDY_DAY_P0",
+          "file": "square/weatherbg/golden_gate/halves/partly_cloudy_day_h0.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_PARTLY_CLOUDY_DAY_P1",
+          "file": "square/weatherbg/golden_gate/halves/partly_cloudy_day_h1.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_PARTLY_CLOUDY_DAY_P0",
+          "file": "round/weatherbg/golden_gate/halves/partly_cloudy_day_h0.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_PARTLY_CLOUDY_DAY_P1",
+          "file": "round/weatherbg/golden_gate/halves/partly_cloudy_day_h1.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_PARTLY_CLOUDY_NIGHT_P0",
+          "file": "square/weatherbg/golden_gate/halves/partly_cloudy_night_h0.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_PARTLY_CLOUDY_NIGHT_P1",
+          "file": "square/weatherbg/golden_gate/halves/partly_cloudy_night_h1.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_PARTLY_CLOUDY_NIGHT_P0",
+          "file": "round/weatherbg/golden_gate/halves/partly_cloudy_night_h0.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_PARTLY_CLOUDY_NIGHT_P1",
+          "file": "round/weatherbg/golden_gate/halves/partly_cloudy_night_h1.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_OVERCAST_DAY_P0",
+          "file": "square/weatherbg/golden_gate/halves/overcast_day_h0.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_OVERCAST_DAY_P1",
+          "file": "square/weatherbg/golden_gate/halves/overcast_day_h1.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_OVERCAST_DAY_P0",
+          "file": "round/weatherbg/golden_gate/halves/overcast_day_h0.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_OVERCAST_DAY_P1",
+          "file": "round/weatherbg/golden_gate/halves/overcast_day_h1.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_OVERCAST_NIGHT_P0",
+          "file": "square/weatherbg/golden_gate/halves/overcast_night_h0.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_OVERCAST_NIGHT_P1",
+          "file": "square/weatherbg/golden_gate/halves/overcast_night_h1.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_OVERCAST_NIGHT_P0",
+          "file": "round/weatherbg/golden_gate/halves/overcast_night_h0.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_OVERCAST_NIGHT_P1",
+          "file": "round/weatherbg/golden_gate/halves/overcast_night_h1.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_FOG_DAY_P0",
+          "file": "square/weatherbg/golden_gate/halves/fog_day_h0.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_FOG_DAY_P1",
+          "file": "square/weatherbg/golden_gate/halves/fog_day_h1.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_FOG_DAY_P0",
+          "file": "round/weatherbg/golden_gate/halves/fog_day_h0.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_FOG_DAY_P1",
+          "file": "round/weatherbg/golden_gate/halves/fog_day_h1.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_FOG_NIGHT_P0",
+          "file": "square/weatherbg/golden_gate/halves/fog_night_h0.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_FOG_NIGHT_P1",
+          "file": "square/weatherbg/golden_gate/halves/fog_night_h1.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_FOG_NIGHT_P0",
+          "file": "round/weatherbg/golden_gate/halves/fog_night_h0.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_FOG_NIGHT_P1",
+          "file": "round/weatherbg/golden_gate/halves/fog_night_h1.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_DRIZZLE_DAY_P0",
+          "file": "square/weatherbg/golden_gate/halves/drizzle_day_h0.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_DRIZZLE_DAY_P1",
+          "file": "square/weatherbg/golden_gate/halves/drizzle_day_h1.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_DRIZZLE_DAY_P0",
+          "file": "round/weatherbg/golden_gate/halves/drizzle_day_h0.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_DRIZZLE_DAY_P1",
+          "file": "round/weatherbg/golden_gate/halves/drizzle_day_h1.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_DRIZZLE_NIGHT_P0",
+          "file": "square/weatherbg/golden_gate/halves/drizzle_night_h0.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_DRIZZLE_NIGHT_P1",
+          "file": "square/weatherbg/golden_gate/halves/drizzle_night_h1.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_DRIZZLE_NIGHT_P0",
+          "file": "round/weatherbg/golden_gate/halves/drizzle_night_h0.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_DRIZZLE_NIGHT_P1",
+          "file": "round/weatherbg/golden_gate/halves/drizzle_night_h1.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_RAIN_DAY_P0",
+          "file": "square/weatherbg/golden_gate/halves/rain_day_h0.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_RAIN_DAY_P1",
+          "file": "square/weatherbg/golden_gate/halves/rain_day_h1.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_RAIN_DAY_P0",
+          "file": "round/weatherbg/golden_gate/halves/rain_day_h0.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_RAIN_DAY_P1",
+          "file": "round/weatherbg/golden_gate/halves/rain_day_h1.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_RAIN_NIGHT_P0",
+          "file": "square/weatherbg/golden_gate/halves/rain_night_h0.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_RAIN_NIGHT_P1",
+          "file": "square/weatherbg/golden_gate/halves/rain_night_h1.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_RAIN_NIGHT_P0",
+          "file": "round/weatherbg/golden_gate/halves/rain_night_h0.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_RAIN_NIGHT_P1",
+          "file": "round/weatherbg/golden_gate/halves/rain_night_h1.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_HEAVY_RAIN_DAY_P0",
+          "file": "square/weatherbg/golden_gate/halves/heavy_rain_day_h0.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_HEAVY_RAIN_DAY_P1",
+          "file": "square/weatherbg/golden_gate/halves/heavy_rain_day_h1.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_HEAVY_RAIN_DAY_P0",
+          "file": "round/weatherbg/golden_gate/halves/heavy_rain_day_h0.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_HEAVY_RAIN_DAY_P1",
+          "file": "round/weatherbg/golden_gate/halves/heavy_rain_day_h1.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_HEAVY_RAIN_NIGHT_P0",
+          "file": "square/weatherbg/golden_gate/halves/heavy_rain_night_h0.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_HEAVY_RAIN_NIGHT_P1",
+          "file": "square/weatherbg/golden_gate/halves/heavy_rain_night_h1.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_HEAVY_RAIN_NIGHT_P0",
+          "file": "round/weatherbg/golden_gate/halves/heavy_rain_night_h0.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_HEAVY_RAIN_NIGHT_P1",
+          "file": "round/weatherbg/golden_gate/halves/heavy_rain_night_h1.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_SNOW_DAY_P0",
+          "file": "square/weatherbg/golden_gate/halves/snow_day_h0.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_SNOW_DAY_P1",
+          "file": "square/weatherbg/golden_gate/halves/snow_day_h1.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_SNOW_DAY_P0",
+          "file": "round/weatherbg/golden_gate/halves/snow_day_h0.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_SNOW_DAY_P1",
+          "file": "round/weatherbg/golden_gate/halves/snow_day_h1.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_SNOW_NIGHT_P0",
+          "file": "square/weatherbg/golden_gate/halves/snow_night_h0.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_SNOW_NIGHT_P1",
+          "file": "square/weatherbg/golden_gate/halves/snow_night_h1.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_SNOW_NIGHT_P0",
+          "file": "round/weatherbg/golden_gate/halves/snow_night_h0.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_SNOW_NIGHT_P1",
+          "file": "round/weatherbg/golden_gate/halves/snow_night_h1.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_THUNDERSTORM_DAY_P0",
+          "file": "square/weatherbg/golden_gate/halves/thunderstorm_day_h0.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_THUNDERSTORM_DAY_P1",
+          "file": "square/weatherbg/golden_gate/halves/thunderstorm_day_h1.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_THUNDERSTORM_DAY_P0",
+          "file": "round/weatherbg/golden_gate/halves/thunderstorm_day_h0.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_THUNDERSTORM_DAY_P1",
+          "file": "round/weatherbg/golden_gate/halves/thunderstorm_day_h1.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_THUNDERSTORM_NIGHT_P0",
+          "file": "square/weatherbg/golden_gate/halves/thunderstorm_night_h0.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_THUNDERSTORM_NIGHT_P1",
+          "file": "square/weatherbg/golden_gate/halves/thunderstorm_night_h1.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_THUNDERSTORM_NIGHT_P0",
+          "file": "round/weatherbg/golden_gate/halves/thunderstorm_night_h0.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_THUNDERSTORM_NIGHT_P1",
+          "file": "round/weatherbg/golden_gate/halves/thunderstorm_night_h1.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_SLEET_DAY_P0",
+          "file": "square/weatherbg/golden_gate/halves/sleet_day_h0.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_SLEET_DAY_P1",
+          "file": "square/weatherbg/golden_gate/halves/sleet_day_h1.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_SLEET_DAY_P0",
+          "file": "round/weatherbg/golden_gate/halves/sleet_day_h0.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_SLEET_DAY_P1",
+          "file": "round/weatherbg/golden_gate/halves/sleet_day_h1.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_SLEET_NIGHT_P0",
+          "file": "square/weatherbg/golden_gate/halves/sleet_night_h0.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_SLEET_NIGHT_P1",
+          "file": "square/weatherbg/golden_gate/halves/sleet_night_h1.png",
+          "targetPlatforms": [
+            "emery"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_SLEET_NIGHT_P0",
+          "file": "round/weatherbg/golden_gate/halves/sleet_night_h0.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "WEATHERBG_GOLDEN_GATE_SLEET_NIGHT_P1",
+          "file": "round/weatherbg/golden_gate/halves/sleet_night_h1.png",
+          "targetPlatforms": [
+            "gabbro"
+          ]
+        }
+      ]
+    },
+    "configPage": "config.html"
+  },
+  "devDependencies": {
+    "pngjs": "^7.0.0",
+    "sharp": "^0.35.4"
+  }
+}

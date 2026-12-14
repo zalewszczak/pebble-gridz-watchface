@@ -1,0 +1,134 @@
+#include "./primitive_layout.h"
+#include "../../platform/platform_sizes.h"
+#include "../feature_slot.h"
+#include "../feature_icons.h"
+#include "../icon_stack.h"
+
+// Applies the feature-slot alignment rules to resolved primitive instances.
+
+static const char *spacer_glyph(PrimitiveKind kind) {
+  switch (kind) {
+    case PRIMITIVE_KIND_SPACE: return " ";
+    case PRIMITIVE_KIND_SLASH: return "/";
+    case PRIMITIVE_KIND_DASH: return "-";
+    default: return "";
+  }
+}
+
+void primitive_layout_compute(PrimitiveFeature *feature, const FeatureSlot *slot, GFont font, int16_t font_h) {
+  if (!feature || !slot) return;
+
+  int16_t box_w = slot->custom_box ? slot->box_w : CORNER_BOX_W;
+  int16_t advance[PRIMITIVE_FEATURE_MAX];
+  int16_t total_w = 0;
+
+  // Round side-edge slots: icons in their own row above/below the text. Only when there is text to put them next
+  // to (an icon-only complication stays where it is) and no pill (the pill hugs the whole content).
+  bool stack = false;
+  if (slot->icon_stack != ICON_STACK_NONE && !slot->draw_pill) {
+    bool has_icon = false, has_text = false;
+    for (int i = 0; i < feature->count; i++) {
+      const PrimitiveInstance *p = &feature->items[i];
+      if (p->kind == PRIMITIVE_KIND_ICON) has_icon = true;
+      else if ((p->kind == PRIMITIVE_KIND_TEXT || p->kind == PRIMITIVE_KIND_PUNCT) ? p->text[0] != '\0'
+               : (p->kind == PRIMITIVE_KIND_SLASH || p->kind == PRIMITIVE_KIND_DASH)) has_text = true;
+    }
+    stack = has_icon && has_text;
+  }
+  feature->icon_row = stack ? slot->icon_stack : 0;
+
+  for (int i = 0; i < feature->count; i++) {
+    PrimitiveInstance *p = &feature->items[i];
+    if (p->kind == PRIMITIVE_KIND_ICON) {
+      p->width = FEATURE_ICON_WIDTH;
+      // User-built sequences add no automatic gap after an icon.
+      advance[i] = feature->tight ? FEATURE_ICON_WIDTH : feature_icons_plus_gap_width(p->icon_kind);
+      if (p->icon_kind == ICON_KIND_PEBBLE_LOGO) {
+        // The Pebble logo + battery bar is 40 px wide. It used to be drawn 15 px left of an item that
+        // reserved no room at all, which left it 4 px right of centre; now it owns its whole width.
+        p->width = advance[i] = PL_LOGO_W;
+      }
+      if (stack) advance[i] = 0; // laid out in its own row below
+    } else if ((p->kind == PRIMITIVE_KIND_TEXT || p->kind == PRIMITIVE_KIND_PUNCT) && p->text[0] == '\0') {
+      // Empty text (e.g. the AM/PM part of a world clock in 24 h style) takes no room at all.
+      p->width = 0;
+      advance[i] = 0;
+      continue;
+    } else {
+      const char *text = (p->kind == PRIMITIVE_KIND_TEXT || p->kind == PRIMITIVE_KIND_PUNCT) ? p->text : spacer_glyph(p->kind);
+      GSize sz = graphics_text_layout_get_content_size(
+          text, font, GRect(0, 0, PBL_DISPLAY_WIDTH, font_h + 10),
+          GTextOverflowModeTrailingEllipsis, GTextAlignmentLeft);
+      p->width = sz.w + 2;
+      // Text runs sit directly against their neighbours: spacing comes only
+      // from Space elements (so "MON 9/24" is drawn as "MON 9/24"). The one
+      // automatic gap, before an icon, is added below.
+      advance[i] = sz.w;
+      if (p->kind == PRIMITIVE_KIND_SPACE) {
+        int16_t min_space = (font_h * 3) / 10;
+        if (min_space < 3) min_space = 3;
+        if (advance[i] < min_space) advance[i] = min_space;
+      }
+    }
+  }
+  if (stack) {
+    // Spaces that only separated a leading icon from the text have nothing to separate any more.
+    for (int i = 0; i < feature->count; i++) {
+      if (feature->items[i].kind == PRIMITIVE_KIND_SPACE) advance[i] = 0;
+      else if (advance[i] != 0) break;
+    }
+  }
+  if (!feature->tight) {
+    // Text followed by an icon keeps the icon gap (icons carry their own
+    // trailing gap, see feature_icons_plus_gap_width()).
+    for (int i = 0; i < feature->count; i++) {
+      if (feature->items[i].kind == PRIMITIVE_KIND_ICON || advance[i] == 0) continue;
+      for (int j = i + 1; j < feature->count; j++) {
+        if (advance[j] == 0) continue;
+        if (feature->items[j].kind == PRIMITIVE_KIND_ICON) advance[i] += PL_ICON_TEXT_GAP;
+        break;
+      }
+    }
+  }
+  // Spacers at the end (before nothing, or before only empty elements) would
+  // just push the visible text off centre.
+  for (int i = feature->count - 1; i >= 0 && !feature->tight; i--) {
+    PrimitiveInstance *p = &feature->items[i];
+    if (advance[i] == 0) continue;
+    if (p->kind == PRIMITIVE_KIND_SPACE) { advance[i] = 0; continue; }
+    break;
+  }
+  for (int i = 0; i < feature->count; i++) total_w += advance[i];
+
+  if (total_w > box_w) {
+    if (slot->is_middle) {
+      if (slot->is_left) total_w = box_w;
+    } else if (!slot->is_left && !slot->is_edge) {
+      total_w -= total_w - box_w;
+    }
+  }
+  feature->total_width = total_w;
+
+  int16_t start_x = (slot->custom_box || slot->center_horizontal) ? (box_w - total_w) / 2
+                    : (!slot->is_left ? box_w - total_w : 0);
+  int16_t x = start_x;
+  for (int i = 0; i < feature->count; i++) {
+    feature->items[i].x_offset = x;
+    x += advance[i];
+  }
+  if (stack) {
+    // The icons side by side, centred on the text.
+    int16_t icons_w = 0, n = 0;
+    for (int i = 0; i < feature->count; i++) {
+      if (feature->items[i].kind != PRIMITIVE_KIND_ICON) continue;
+      icons_w += feature->items[i].width;
+      if (n++) icons_w += ICON_STACK_GAP;
+    }
+    int16_t ix = icon_stack_x(start_x, total_w, icons_w, box_w);
+    for (int i = 0; i < feature->count; i++) {
+      if (feature->items[i].kind != PRIMITIVE_KIND_ICON) continue;
+      feature->items[i].x_offset = ix;
+      ix += feature->items[i].width + ICON_STACK_GAP;
+    }
+  }
+}
