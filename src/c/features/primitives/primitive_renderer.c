@@ -43,8 +43,10 @@ void primitive_renderer_draw_feature(GContext *ctx, int16_t box_x, int16_t box_y
     const char *text = (p->kind == PRIMITIVE_KIND_TEXT || p->kind == PRIMITIVE_KIND_PUNCT) ? p->text : spacer_glyph(p->kind);
     char flip[24];
     if (p->kind == PRIMITIVE_KIND_TEXT || p->kind == PRIMITIVE_KIND_PUNCT) {
-      text = startup_flip_text(text, flip, sizeof(flip), (uint8_t)(box_y + i));
-      if (!text) continue;
+      if (!p->aux_flag) {   // aux_flag of a text = scrolling ticker text: never flipped
+        text = startup_flip_text(text, flip, sizeof(flip), (uint8_t)(box_y + i));
+        if (!text) continue;
+      }
     }
     GRect box = text_box_for(p, box_x, box_y, row_height, font_h, font_offset);
     feature_render_draw_text_outline_only(ctx, text, font, box, GTextOverflowModeTrailingEllipsis,
@@ -66,8 +68,10 @@ void primitive_renderer_draw_feature(GContext *ctx, int16_t box_x, int16_t box_y
     const char *text = (p->kind == PRIMITIVE_KIND_TEXT || p->kind == PRIMITIVE_KIND_PUNCT) ? p->text : spacer_glyph(p->kind);
     char flip[24];
     if (p->kind == PRIMITIVE_KIND_TEXT || p->kind == PRIMITIVE_KIND_PUNCT) {
-      text = startup_flip_text(text, flip, sizeof(flip), (uint8_t)(box_y + i));
-      if (!text) continue;
+      if (!p->aux_flag) {   // aux_flag of a text = scrolling ticker text: never flipped
+        text = startup_flip_text(text, flip, sizeof(flip), (uint8_t)(box_y + i));
+        if (!text) continue;
+      }
     }
     GRect box = text_box_for(p, box_x, box_y, row_height, font_h, font_offset);
     feature_render_draw_text_content_only(ctx, text, font, box, GTextOverflowModeTrailingEllipsis,

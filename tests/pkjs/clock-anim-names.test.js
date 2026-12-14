@@ -31,7 +31,7 @@ function fromHeader(layout) {
 function pageLists() {
   const names = [...page.matchAll(/\{ n: "([^"]+)"/g)].map(m => m[1]);
   const lists = [[]];
-  for (const n of names) { lists[lists.length - 1].push(n); if (n === 'Random') lists.push([]); }
+  for (const n of names) { if (n === 'Random') lists.push([]); lists[lists.length - 1].push(n); }   // Random starts every list
   return lists.filter(l => l.length);
 }
 
@@ -45,8 +45,8 @@ test('dropdown order matches the style numbers of every layout', () => {
       if (suffix === undefined) return undefined;
       return (OVERRIDE[layout] && OVERRIDE[layout][suffix]) || NAMES[suffix];
     });
-    expected.forEach((name, i) => { if (name !== undefined) assert.strictEqual(list[i], name, layout + ' style ' + i); });
-    assert.strictEqual(list[list.length - 1], 'Random');
+    expected.forEach((name, i) => { if (name !== undefined) assert.strictEqual(list[i + 1], name, layout + ' style ' + i); });
+    assert.strictEqual(list[0], 'Random');   // wire style 0, so adding styles never changes it
     assert.strictEqual(list.length - 1, ids.length, layout + ': every style has an entry');
   });
 });

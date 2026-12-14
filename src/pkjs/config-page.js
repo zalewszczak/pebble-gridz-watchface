@@ -898,9 +898,6 @@ configPluginStyles.warningBoxHtml() +
 '    <input type="hidden" id="bottomStyleValue" value="' + esc(bottomStyleVal) + '">' +
 '    <div class="help" id="help-bottomStyle" style="display:none;">Layout: GRID (a 4x4 character grid: time, weekday, date, month).</div>' +
 
-'    <div id="gridRowsSection" style="' + (bottomStyleVal === 'grid' ? '' : 'display:none;') + '">' +
-configGrid.gridSectionHtml(current, esc, subsectionLegendHtml) +
-'    </div>' +
 '    <div class="subsection">' +
 '      <label for="clockFont">Clock font</label>' +
 '      <select id="clockFont" onchange="onClockFontChange()" style="display:none;">' + fontOptionsHtml(clockFontId, false) + '</select>' +
@@ -908,6 +905,9 @@ configGrid.gridSectionHtml(current, esc, subsectionLegendHtml) +
 '        <span class="font-picker-preview" id="clockFontTriggerPreview"></span>' +
 '        <span class="font-picker-name" id="clockFontTriggerName"></span>' +
 '      </button>' +
+'    </div>' +
+'    <div id="gridRowsSection" style="' + (bottomStyleVal === 'grid' ? '' : 'display:none;') + '">' +
+configGrid.gridSectionHtml(current, esc, subsectionLegendHtml) +
 '    </div>' +
 
 
@@ -1319,7 +1319,7 @@ configGrid.gridSectionHtml(current, esc, subsectionLegendHtml) +
 '      <label for="batterySaverEnabled" style="margin:0;">Preserve battery when watch is not in use</label>' +
 '      <button type="button" class="help-btn" onclick="toggleHelp(\'help-batterySaverEnabled\')">?</button>' +
 '    </div>' +
-'    <div class="help" id="help-batterySaverEnabled" style="display:none;">After 2 hours without interaction the watch shows "Zzz" and cuts down its updates (the second hand is not drawn); after 4 hours it shows "Zzzzzzz" and updates even less. Shake the watch to leave battery saver, it wakes up immediately.</div>' +
+'    <div class="help" id="help-batterySaverEnabled" style="display:none;">After 2 hours without interaction the watch shows "Zzz": all animations are off (clock, complications, icons, shake) and the clock and complications update only every 5 minutes (no seconds); after 4 hours it shows "Zzzzzzz" and updates only every 15 minutes. Shake the watch to leave battery saver, it wakes up immediately.</div>' +
 '    <div class="slider-row">' +
 '      <div class="field-label-row"><label for="updateMins">Refresh interval <span class="val" id="updateMinsVal">' + esc(current.updateMins) + ' min</span></label><button type="button" class="help-btn" onclick="toggleHelp(\'help-updateMins\')">?</button></div>' +
 '      <div class="slider-with-buttons">' +
@@ -2950,10 +2950,11 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 // Clock animation styles of this layout; the style numbers are what the
 // watch receives (clock_anim.h). "ram" styles capture the clock as a picture while they run.
 'var CLOCK_ANIM_LAYOUTS = ["grid"];' +
-'var CLOCK_ANIM_DEFAULTS = [2];' +
+'var CLOCK_ANIM_DEFAULTS = [3];' +
 'var CLOCK_ANIM_STYLES = (function () {' +
 '  return [' +
-'    [{ n: "Flip board", d: "Airport-style flip board: each cell flips through letters and lands on its character, starting at the upper left. Keeps outlines. Uses ~12 KB of RAM while it runs." },' +
+'    [{ n: "Random", d: "A different animation of this layout every time, picked at random (never the same one twice in a row). Styles that use extra RAM still need it while they run." },' +
+'     { n: "Flip board", d: "Airport-style flip board: each cell flips through letters and lands on its character, starting at the upper left. Keeps outlines. Uses ~12 KB of RAM while it runs." },' +
 '     { n: "Drum roll", d: "Each cell rolls through letters like a drum, starting at the upper left. Keeps outlines. Uses ~12 KB of RAM while it runs." },' +
 '     { n: "Letter scramble (light)", d: "Cells cycle random letters one after another and settle, like the complications do. No extra RAM, fastest." },' +
 '     { n: "Card deal", d: "Every character is dealt like a card from the left screen edge, spinning in one cell after another from the upper left. Colour watches; keeps outlines. Uses ~12 KB of RAM while it runs." },' +
@@ -2976,8 +2977,7 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 '     { n: "Pop burst", d: "The old character swells and bursts away in a dither of dots, then the new one pops out of nothing with a little overshoot. Colour watches; keeps outlines. Uses ~12 KB of RAM while it runs." },' +
 '     { n: "Digital rain", d: "Matrix style: a bright head falls through every thin column of each character, leaving the new character behind in fading green. Colour watches; keeps outlines. Uses ~12 KB of RAM while it runs." },' +
 '     { n: "Water ripple", d: "A ring spreads from the middle of each cell: inside it the new character, along it the pixels wobble sideways. Colour watches; keeps outlines. Uses ~12 KB of RAM while it runs." },' +
-'     { n: "LED dots", d: "Each character becomes a matrix of tiny LEDs that shrink and go dark, then the new character lights up from small dots. Colour watches; keeps outlines. Uses ~12 KB of RAM while it runs." },' +
-'     { n: "Random", d: "A different animation of this layout every time, picked at random (never the same one twice in a row). Styles that use extra RAM still need it while they run." }]];' +
+'     { n: "LED dots", d: "Each character becomes a matrix of tiny LEDs that shrink and go dark, then the new character lights up from small dots. Colour watches; keeps outlines. Uses ~12 KB of RAM while it runs." }]];' +
 '})();' +
 'function clockAnimStylesArray() {' +
 '  var parts = String(document.getElementById("clockAnimStyles").value || "").split(",");' +

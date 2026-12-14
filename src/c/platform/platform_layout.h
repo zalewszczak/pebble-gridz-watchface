@@ -44,10 +44,15 @@
 // Round Bar: its top edge is an arc (the limb of a planet in front of the background). The panel layer reaches
 // PL_BAR_CURVE px above the bar; PL_BAR_R is the radius of the circle for chord 260 and sagitta 14, the arc's apex is
 // the layer's top edge.
+#define PL_BAR_CURVE 14
+#define PL_BAR_R 611
 // Curvature of the arc follows the length of the complication on the bar (rendering/clock/bar_curve.c). Radii in px:
 // the larger the flatter. MIN is the most curved arc that still leaves no background behind the side complications
 // and the clock, MAX is nearly flat (for a text as wide as the screen), DEFAULT applies while that line is empty.
 // Tweak these to taste; TEXT_SAG is how far the ends of the text may reach below the apex, MARGIN extra half-width.
 // The whole bar (arc included) sits PL_BAR_DROP px lower than the nominal bar top, so the arc rises less into the sky.
+#define PL_BAR_DROP 20
 #else
+#define PL_BAR_CURVE 0
+#define PL_BAR_DROP 0
 #endif

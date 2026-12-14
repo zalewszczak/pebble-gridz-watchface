@@ -1,4 +1,5 @@
 #include "./feature_icon_atlas.h"
+#include "../power/battery_saver.h"
 #include "./feature_icon_assets.h"
 #include "./primitives/startup_flip.h"
 #include "../rendering/render_math.h"
@@ -72,6 +73,8 @@ static IconWindow track(IconAnim *a, uint8_t cell) {
   uint8_t cur = (uint8_t)(cell + 1), prev = a->cell;
   a->cell = cur;
   if (prev != cur) {
+    // Battery saver (resting): icons just change, no reel.
+    if (battery_saver_phase() != BATTERY_SAVER_AWAKE) { a->from = 0; return win; }
     // The very first paint just shows the icon, except while the start-up "animate complications" runs.
     if (prev == 0 && !startup_flip_active()) { a->from = 0; return win; }
     // The reel only runs inside the main strips: from/to an extra cell (another strip) the icon slides in from nothing.
@@ -140,6 +143,7 @@ static GPoint s_origin; // screen position of the layer being painted
 // Slide state of a position that shows a code-drawn icon: it slides in only at start-up ("animate complications"),
 // when its position is seen for the first time. Returns the part of the way still to go, 1000 .. 0.
 int16_t icon_atlas_blank_left(IconAnim *a) {
+  if (battery_saver_phase() != BATTERY_SAVER_AWAKE) { a->cell = ICON_ANIM_BLANK; a->from = 0; return 0; }
   if (a->cell != ICON_ANIM_BLANK) {
     bool startup = a->cell == 0 && startup_flip_active();
     a->cell = ICON_ANIM_BLANK;

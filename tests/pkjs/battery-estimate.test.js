@@ -133,3 +133,15 @@ test('emery shows about 50% where gabbro shows about 70% for the same load', () 
   const sumCuts = square.rows.reduce((a, r) => a + r.cut, 0);
   assert.ok(Math.abs(sumCuts - square.reduction) < 1e-6);
 });
+
+test('clock animation cost follows the Duration setting and the battery saver', () => {
+  const base = { CONFIG_STARTUP_CLOCK_ANIM_MODE: '4', CONFIG_CLOCK_ANIM_WHEN: '1' };
+  const cost = (extra) => row(run(Object.assign({}, base, extra)), 'clock_anim').raw;
+  const slow = cost({ CONFIG_CLOCK_ANIM_SPEED: '8' });
+  const normal = cost({ CONFIG_CLOCK_ANIM_SPEED: '4' });
+  const fast = cost({ CONFIG_CLOCK_ANIM_SPEED: '2' });
+  assert.ok(fast < normal && normal < slow);
+  assert.ok(Math.abs(slow / normal - 2) < 0.01);
+  assert.ok(cost({ CONFIG_CLOCK_ANIM_WHEN: '0' }) < normal);
+  assert.ok(cost({ CONFIG_BATTERY_SAVER_ENABLED: 'true' }) < normal);
+});

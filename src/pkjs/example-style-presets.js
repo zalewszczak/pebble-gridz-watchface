@@ -14,7 +14,7 @@ var BASE = {
   stepGoal: '10000', shakeLabelSeconds: '3',
   // Animation section: the clock animates on every minute with the light style of each layout
   // (Bar/Top count + slide, Big odometer, Grid letter scramble: no extra RAM).
-  startupClockAnimMode: '4', clockAnimCheck: true, startupFlipCheck: false, clockAnimStyles: '2', clockAnimWhen: '1', clockAnimSpeed: '4'
+  startupClockAnimMode: '4', clockAnimCheck: true, startupFlipCheck: false, clockAnimStyles: '3', clockAnimWhen: '1', clockAnimSpeed: '4'
 };
 var SLOT_KEYS = ['cornerTL', 'cornerTR', 'cornerBL', 'cornerBR', 'upperMiddleLine1', 'upperMiddleLine2',
   'bottomMiddleLine1', 'bottomMiddleLine2', 'middleLeftLine1', 'middleLeftLine2', 'middleRightLine1', 'middleRightLine2'];

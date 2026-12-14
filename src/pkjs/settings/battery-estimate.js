@@ -56,8 +56,9 @@ function estimateBatteryUsage(s, env) {
     SHAKE_SMOOTH_PER_S: 1,      // 30 fps full redraw
     SHAKE_TRANSLUCENT_PER_S: 0.15, // hands translucent alone: one redraw every 0.5 s
     SHAKE_ONLY_COMPLICATIONS: 0.3,
-    CLOCK_ANIM_START: 1.5,      // clock animation on start: 1-2.5 s of 30 fps redraws, once per watchface start
-    CLOCK_ANIM_HOUR: 1.5,       // ... and once per hour (per minute: x60), only the digits that change move
+    CLOCK_ANIM_START: 1.5,      // clock animation on start, for the 2 s default Duration (scales with the chosen Duration)
+    CLOCK_ANIM_EACH: 0.375,     // ... and each later run (hour or minute change), 2 s at 30 fps; only the digits that change move
+    CLOCK_ANIM_BASE_S: 2,       // the Duration the two figures above were estimated for (Duration setting 4 = 2 s)
     STARTUP_HANDS: 1.5, STARTUP_INDEX: 1.5,   // 1.4 s at 25 fps, once per watchface start
     BASE_MINUTE: 4,             // always: tick, layer invalidation, frame-buffer blit and push of the whole screen once a minute
     BASE_SENSORS: 1.5,          // always: the tap/shake service keeps the accelerometer running, plus battery and connection services
@@ -191,7 +192,7 @@ function estimateBatteryUsage(s, env) {
     var why = secondHand ? 'Showing seconds on the clock makes the watch redraw every second.' :
       (secondsCompVisible ? 'A seconds complication makes the watch redraw every second.' :
         'A seconds complication, even one shown only on shake, keeps the second-by-second redraw running all day.');
-    if (saver) why += ' Battery saver stops it after 2 h without a shake.';
+    if (saver) why += ' Battery saver stops it after 2 h without a shake (then the screen updates only every 5 minutes).';
     // The row of a seconds complication leads to the complications (and flashes its slot buttons), not to the clock style.
     add(secondHand ? 'seconds' : 'seconds_comp', secondHand ? 'Seconds on the clock' : 'Seconds complication', base * awake, why, STAR_SECONDS);
   }
@@ -282,8 +283,16 @@ function estimateBatteryUsage(s, env) {
       'The hands sweep in for 1.4 s at 25 frames per second.', STAR_LAUNCH);
   if (startupMode & 4) {
     var everyMinute = String(s.CONFIG_CLOCK_ANIM_WHEN) === '1';
-    add('clock_anim', 'Clock animation', K.CLOCK_ANIM_START + (everyMinute ? 60 : 1) * K.CLOCK_ANIM_HOUR / 4,
-        'About 1-2.5 s of 30 frames per second on start and ' + (everyMinute ? 'at every minute change' : 'at every hour change') + '.', STAR_LAUNCH);
+    var animSpeed = parseInt(s.CONFIG_CLOCK_ANIM_SPEED, 10);
+    if (isNaN(animSpeed)) animSpeed = 4;
+    animSpeed = Math.max(2, Math.min(16, animSpeed));
+    var animSecs = animSpeed * 0.5;               // the watch plays the animation for speed x 0.5 s
+    var animScale = animSecs / K.CLOCK_ANIM_BASE_S;
+    // Runs per hour: 60 or 1; while the battery saver rests the watch animations are off, so only the awake share counts.
+    var animRuns = (everyMinute ? 60 : 1) * awake;
+    add('clock_anim', 'Clock animation', animScale * (K.CLOCK_ANIM_START + animRuns * K.CLOCK_ANIM_EACH),
+        animSecs + ' s of 30 frames per second on start and ' + (everyMinute ? 'at every minute change' : 'at every hour change') +
+        '. A shorter Duration costs less.' + (saver ? ' Off while the battery saver rests the watch.' : ''), STAR_LAUNCH);
   }
   var markerStyle = parseInt(s.CONFIG_BIG_ANALOG_MARKER_STYLE, 10);
   var bitmapMarker = (markerStyle >= 3 && markerStyle <= 7) || (markerStyle >= 11 && markerStyle <= 20);
@@ -335,7 +344,7 @@ function estimateBatteryUsage(s, env) {
       'A pulse and a one-minute flashing Bluetooth icon each time the phone connection is lost.', STAR_EVENTS);
 
   if (!saver) add('no_saver', 'Battery saver is off', K.SAVER_OFF,
-      'Overnight the watch keeps drawing, refreshing and checking the location for nothing; with the saver on it rests after 2 hours without a shake.', STAR_NIGHT);
+      'Overnight the watch keeps drawing, refreshing and checking the location for nothing; with the saver on it rests after 2 hours without a shake: animations off, screen updated every 5 minutes (every 15 minutes after 4 hours).', STAR_NIGHT);
 
   // ---- totals -------------------------------------------------------------------------------------------
   if (secondsLive) {

@@ -390,7 +390,7 @@ var CLOCK_ANIM_LAYOUT_INDEX = { grid: 0 };
 // One more than the real styles: the last one is "Random" (a different style at every animation).
 var CLOCK_ANIM_STYLE_COUNT = [25];
 // The light style (no picture capture, no extra RAM): letter scramble.
-var CLOCK_ANIM_STYLE_DEFAULT = [2];
+var CLOCK_ANIM_STYLE_DEFAULT = [3];
 function clockAnimStylesList() {
   var parts = String(getSetting('CONFIG_CLOCK_ANIM_STYLES', '')).split(',');
   var out = [];

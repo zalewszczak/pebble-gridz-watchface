@@ -1,4 +1,5 @@
 #include "./startup_flip.h"
+#include "../../power/battery_saver.h"
 
 #define FLIP_FRAME_MS 50
 #define FLIP_ICON_ONLY_MS 450   // icons alone
@@ -40,6 +41,7 @@ static void frame(void *context) {
 }
 
 void startup_flip_start(const WatchData *data, Layer *features_layer) {
+  if (battery_saver_phase() != BATTERY_SAVER_AWAKE) return;   // resting: no animations
   if (s_played || !data || !(data->startup_clock_anim_mode & 2) || !features_layer) return;
   s_played = true;
   s_only_shake_slots = false;
@@ -54,7 +56,7 @@ void startup_flip_start(const WatchData *data, Layer *features_layer) {
 void startup_flip_set_slot(bool shake_only) { s_slot_is_shake = shake_only; }
 
 void startup_flip_trigger_ex(Layer *features_layer, bool only_shake_slots) {
-  if (!features_layer || s_active) return;
+  if (!features_layer || s_active || battery_saver_phase() != BATTERY_SAVER_AWAKE) return;
   s_only_shake_slots = only_shake_slots;
   if (s_timer) { app_timer_cancel(s_timer); s_timer = NULL; }
   s_active = true;

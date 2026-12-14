@@ -41,7 +41,7 @@
 #define CLOCK_ANIM_GRID_RIPPLE 22
 #define CLOCK_ANIM_GRID_LED 23
 #define CLOCK_ANIM_GRID_COUNT 24
-// The style number one past the last real style is "Random": every time an animation starts, a style
+// Style number 0 is "Random" (so adding styles never changes it); style n >= 1 is real style n-1. For Random: every time an animation starts, a style
 // other than the previous random pick is chosen from the real styles (see clock_anim_style()).
 #define CLOCK_ANIM_GRID_FLIP 0
 #define CLOCK_ANIM_GRID_DRUM 1

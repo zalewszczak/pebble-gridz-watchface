@@ -45,19 +45,20 @@ uint8_t clock_anim_style(void) {
   if (!s_data) return 0;
   if (s_run_valid) return s_run_style;
   uint8_t style = s_data->clock_anim_style;
-  return style < real_style_count() ? style : 0;
+  return (style >= 1 && style - 1 < real_style_count()) ? (uint8_t)(style - 1) : 0;
 }
 
 static void pick_run_style(void) {
   const uint8_t n = real_style_count();
-  uint8_t style = s_data->clock_anim_style;
-  if (style == n && n > 1) {
+  uint8_t wire = s_data->clock_anim_style;
+  uint8_t style;
+  if (wire == 0 && n > 1) {
     uint8_t idx = (uint8_t)(ca_hash32(now_ms() ^ 0x5bd1e995u) % (uint32_t)(n - 1));
     if (s_last_random < n && idx >= s_last_random) idx++;   // never the same one twice in a row
     s_last_random = idx;
     style = idx;
-  } else if (style >= n) {
-    style = 0;
+  } else {
+    style = (wire >= 1 && wire - 1 < n) ? (uint8_t)(wire - 1) : 0;
   }
   s_run_style = style;
   s_run_valid = true;

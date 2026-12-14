@@ -117,12 +117,14 @@ static void time_service_tick_handler(struct tm *tick_time, TimeUnits units_chan
   // before the deep-sleep skip below so it is evaluated every minute.
   comms_maybe_request_scheduled_style(&s_data);
 
-  // Deep sleep uses MINUTE_UNIT; process only five-minute boundaries.
+  // Resting uses MINUTE_UNIT ticks but redraws only every 5 minutes (sleep) / 15 minutes (deep sleep).
   // Clock animation (starts on the hour or every minute, see clock_anim.c). Before the clock layers are refreshed for
   // the new time: the Grid needs the characters it still shows to animate from them.
   clock_anim_on_tick(tick_time, units_changed);
 
-  bool deep_sleep_skip = (battery_saver_phase() == BATTERY_SAVER_DEEP_SLEEP) && (tick_time->tm_min % 5 != 0);
+  BatterySaverPhase rest = battery_saver_phase();
+  bool deep_sleep_skip = (rest == BATTERY_SAVER_DEEP_SLEEP && tick_time->tm_min % 15 != 0) ||
+                         (rest == BATTERY_SAVER_SLEEP && tick_time->tm_min % 5 != 0);
   if (!deep_sleep_skip) {
     layout_controller_mark_clock_dirty();
     watchface_ui_refresh_status();
