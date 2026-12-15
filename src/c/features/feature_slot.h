@@ -20,6 +20,7 @@ typedef struct FeatureSlot {
   bool active;
   bool shake_only;
   bool big_icons;      // icons drawn 2x (feature_icons_set_zoom)
+  bool icon_row_opt;   // the user wants the icons in a row of their own
   uint8_t color_mode;
 
   bool is_top;

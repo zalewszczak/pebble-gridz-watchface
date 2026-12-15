@@ -140,6 +140,7 @@ var middleRightLine2ContentCode = settingsCodecs.middleRightLine2ContentCode;
 var middleRightLine2ColorModeCode = settingsCodecs.middleRightLine2ColorModeCode;
 var drawDebugCode = settingsCodecs.drawDebugCode;
 var shakeOnlyMaskCode = settingsCodecs.shakeOnlyMaskCode;
+var iconRowMaskCode = settingsCodecs.iconRowMaskCode;
 var bigIconMaskCode = settingsCodecs.bigIconMaskCode;
 var bgImageSync = require('../bg-image/bg-image-sync');
 var hourlyVibeModeCode = settingsCodecs.hourlyVibeModeCode;
@@ -160,6 +161,8 @@ var clockAnimWhenCode = settingsCodecs.clockAnimWhenCode;
 var clockAnimSpeedCode = settingsCodecs.clockAnimSpeedCode;
 var gridRowCode = settingsCodecs.gridRowCode;
 var gridTzCode = settingsCodecs.gridTzCode;
+var gridColorCode = settingsCodecs.gridColorCode;
+var gridCustomCode = settingsCodecs.gridCustomCode;
 var bgAnimModeCode = settingsCodecs.bgAnimModeCode;
 var shakeAnimModeCode = settingsCodecs.shakeAnimModeCode;
 var outlineEnabledCode = settingsCodecs.outlineEnabledCode;
@@ -347,6 +350,7 @@ function populateSettingsFields(dict) {
   dict['SHAKE_ANIM_MODE'] = shakeAnimModeCode();
   dict['CORNER_COLOR_MODE'] = cornerColorModeBytes();
   dict['SHAKE_ONLY_MASK'] = shakeOnlyMaskCode();
+  dict['ICON_ROW_MASK'] = iconRowMaskCode();
   dict['BIG_ICON_MASK'] = bigIconMaskCode();
   dict['SETTINGS_U8_BLOB'] = [
     shakeSecondsCode(), startupClockAnimModeCode(),
@@ -364,7 +368,9 @@ function populateSettingsFields(dict) {
     bottomStyleCode(), clockFontCode(), incompatibleSlotsCode(),
     clockAnimStyleCode(), clockAnimWhenCode(), clockAnimSpeedCode(),
     gridRowCode(0), gridRowCode(1), gridRowCode(2), gridRowCode(3),
-    gridTzCode(0), gridTzCode(1), gridTzCode(2), gridTzCode(3) // keep last: matches the order of SETTINGS_BLOB_OFFSETS in comms_decoder.c
+    gridTzCode(0), gridTzCode(1), gridTzCode(2), gridTzCode(3),
+    gridColorCode(0), gridColorCode(1), gridColorCode(2), gridColorCode(3),
+    gridCustomCode(0), gridCustomCode(1), gridCustomCode(2), gridCustomCode(3) // keep last: matches the order of SETTINGS_BLOB_OFFSETS in comms_decoder.c
   ];
   populateFeatureFields(dict);
   dict['DAILY_STEP_GOAL'] = dailyStepGoalValue();

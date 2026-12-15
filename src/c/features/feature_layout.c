@@ -39,6 +39,22 @@ static void set_corner_slot(FeaturesState *state, int corner, bool is_top, bool 
   };
 }
 
+// Icon in a row of its own (a per-slot option, icon_row_opt). Round side slots already got an outward row from
+// round_stack_icons (kept only when the option is on); any other slot of a row pair whose partner row is empty puts
+// its icons into the partner's row: the first row of a pair downwards, the second upwards. Corners have no partner.
+static void apply_icon_rows(FeaturesState *state) {
+  static const int partner[8] = {1, 0, 3, 2, 5, 4, 7, 6};
+  for (int i = 0; i < FEATURES_MAX_SLOTS; i++) {
+    FeatureSlot *slot = &state->slots[i];
+    // read the option from the settings: the slot structs were just rebuilt by the layout and do not hold it yet
+    const bool wanted = state->data && ((state->data->icon_row_mask >> i) & 1u);
+    if (!slot->active || !wanted) { slot->icon_stack = ICON_STACK_NONE; continue; }
+    if (slot->icon_stack != ICON_STACK_NONE || i >= 8 || state->slots[partner[i]].active) continue;
+    const int8_t dir = (i & 1) ? ICON_STACK_ABOVE : ICON_STACK_BELOW;
+    if (icon_stack_fits(slot->top_offset - 2, dir, CORNER_ROW_H, 0, PBL_DISPLAY_HEIGHT)) slot->icon_stack = dir;
+  }
+}
+
 #ifdef PBL_ROUND
 // ---- round screen (260x260 circle) ------------------------------------------------------------------------------
 // Round layouts place every slot by an absolute row position (box_y, screen coordinates; the features layer covers the
@@ -127,6 +143,7 @@ static void round_layout_recompute(FeaturesState *state) {
     round_spread_group(state, up, r_up, 2, RSLOT_CENTER); round_spread_group(state, dn, r_dn, 2, RSLOT_CENTER);
     round_spread_group(state, lf, r_side, 2, RSLOT_LEFT); round_spread_group(state, rt, r_side, 2, RSLOT_RIGHT); }
   round_stack_icons(state, 0, PBL_DISPLAY_HEIGHT);   // the whole height is free
+  apply_icon_rows(state);
 }
 #endif // PBL_ROUND
 
@@ -153,4 +170,5 @@ void feature_layout_recompute(FeaturesState *state) {
   set_corner_slot(state, 1, true,  false, FEATURE_LAYOUT_CORNER_INSET_PX, 0);
   set_corner_slot(state, 2, false, true,  0, 0);
   set_corner_slot(state, 3, false, false, 0, 0);
+  apply_icon_rows(state);
 }

@@ -30,28 +30,40 @@ module.exports =
 '    CONFIG_NIGHT_CUSTOM_TEXT: document.getElementById("nightCustomTextValue").value,' +
 '    CONFIG_NIGHT_CUSTOM_ACCENT: document.getElementById("nightCustomAccentValue").value,' +
 '    CONFIG_UPPER_MIDDLE_LINE1_SHAKE: document.getElementById("upperMiddleLine1Shake").value,' +
+'    CONFIG_UPPER_MIDDLE_LINE1_ICON_ROW: document.getElementById("upperMiddleLine1IconRow").value,' +
 '    CONFIG_UPPER_MIDDLE_LINE1_BIG_ICON: document.getElementById("upperMiddleLine1BigIcon").value,' +
 '    CONFIG_UPPER_MIDDLE_LINE2_SHAKE: document.getElementById("upperMiddleLine2Shake").value,' +
+'    CONFIG_UPPER_MIDDLE_LINE2_ICON_ROW: document.getElementById("upperMiddleLine2IconRow").value,' +
 '    CONFIG_UPPER_MIDDLE_LINE2_BIG_ICON: document.getElementById("upperMiddleLine2BigIcon").value,' +
 '    CONFIG_BOTTOM_MIDDLE_LINE1_SHAKE: document.getElementById("bottomMiddleLine1Shake").value,' +
+'    CONFIG_BOTTOM_MIDDLE_LINE1_ICON_ROW: document.getElementById("bottomMiddleLine1IconRow").value,' +
 '    CONFIG_BOTTOM_MIDDLE_LINE1_BIG_ICON: document.getElementById("bottomMiddleLine1BigIcon").value,' +
 '    CONFIG_BOTTOM_MIDDLE_LINE2_SHAKE: document.getElementById("bottomMiddleLine2Shake").value,' +
+'    CONFIG_BOTTOM_MIDDLE_LINE2_ICON_ROW: document.getElementById("bottomMiddleLine2IconRow").value,' +
 '    CONFIG_BOTTOM_MIDDLE_LINE2_BIG_ICON: document.getElementById("bottomMiddleLine2BigIcon").value,' +
 '    CONFIG_MIDDLE_LEFT_LINE1_SHAKE: document.getElementById("middleLeftLine1Shake").value,' +
+'    CONFIG_MIDDLE_LEFT_LINE1_ICON_ROW: document.getElementById("middleLeftLine1IconRow").value,' +
 '    CONFIG_MIDDLE_LEFT_LINE1_BIG_ICON: document.getElementById("middleLeftLine1BigIcon").value,' +
 '    CONFIG_MIDDLE_LEFT_LINE2_SHAKE: document.getElementById("middleLeftLine2Shake").value,' +
+'    CONFIG_MIDDLE_LEFT_LINE2_ICON_ROW: document.getElementById("middleLeftLine2IconRow").value,' +
 '    CONFIG_MIDDLE_LEFT_LINE2_BIG_ICON: document.getElementById("middleLeftLine2BigIcon").value,' +
 '    CONFIG_MIDDLE_RIGHT_LINE1_SHAKE: document.getElementById("middleRightLine1Shake").value,' +
+'    CONFIG_MIDDLE_RIGHT_LINE1_ICON_ROW: document.getElementById("middleRightLine1IconRow").value,' +
 '    CONFIG_MIDDLE_RIGHT_LINE1_BIG_ICON: document.getElementById("middleRightLine1BigIcon").value,' +
 '    CONFIG_MIDDLE_RIGHT_LINE2_SHAKE: document.getElementById("middleRightLine2Shake").value,' +
+'    CONFIG_MIDDLE_RIGHT_LINE2_ICON_ROW: document.getElementById("middleRightLine2IconRow").value,' +
 '    CONFIG_MIDDLE_RIGHT_LINE2_BIG_ICON: document.getElementById("middleRightLine2BigIcon").value,' +
 '    CONFIG_CORNER_TL_SHAKE: document.getElementById("cornerTLShake").value,' +
+'    CONFIG_CORNER_TL_ICON_ROW: document.getElementById("cornerTLIconRow").value,' +
 '    CONFIG_CORNER_TL_BIG_ICON: document.getElementById("cornerTLBigIcon").value,' +
 '    CONFIG_CORNER_TR_SHAKE: document.getElementById("cornerTRShake").value,' +
+'    CONFIG_CORNER_TR_ICON_ROW: document.getElementById("cornerTRIconRow").value,' +
 '    CONFIG_CORNER_TR_BIG_ICON: document.getElementById("cornerTRBigIcon").value,' +
 '    CONFIG_CORNER_BL_SHAKE: document.getElementById("cornerBLShake").value,' +
+'    CONFIG_CORNER_BL_ICON_ROW: document.getElementById("cornerBLIconRow").value,' +
 '    CONFIG_CORNER_BL_BIG_ICON: document.getElementById("cornerBLBigIcon").value,' +
 '    CONFIG_CORNER_BR_SHAKE: document.getElementById("cornerBRShake").value,' +
+'    CONFIG_CORNER_BR_ICON_ROW: document.getElementById("cornerBRIconRow").value,' +
 '    CONFIG_CORNER_BR_BIG_ICON: document.getElementById("cornerBRBigIcon").value,' +
 '    CONFIG_USE_CUSTOM_BG: document.getElementById("useCustomBg").checked,' +
 '    CONFIG_BG_SOURCE: document.getElementById("bgSource").value,' +
@@ -91,6 +103,10 @@ module.exports =
 '    CONFIG_GRID_ROW_2: document.getElementById("gridRow2").value, CONFIG_GRID_ROW_3: document.getElementById("gridRow3").value,' +
 '    CONFIG_GRID_TZ_0: document.getElementById("gridTz0").value, CONFIG_GRID_TZ_1: document.getElementById("gridTz1").value,' +
 '    CONFIG_GRID_TZ_2: document.getElementById("gridTz2").value, CONFIG_GRID_TZ_3: document.getElementById("gridTz3").value,' +
+'    CONFIG_GRID_COLOR_0: document.getElementById("gridColor0").value, CONFIG_GRID_COLOR_1: document.getElementById("gridColor1").value,' +
+'    CONFIG_GRID_COLOR_2: document.getElementById("gridColor2").value, CONFIG_GRID_COLOR_3: document.getElementById("gridColor3").value,' +
+'    CONFIG_GRID_CUSTOM_0: document.getElementById("gridCustom0").value, CONFIG_GRID_CUSTOM_1: document.getElementById("gridCustom1").value,' +
+'    CONFIG_GRID_CUSTOM_2: document.getElementById("gridCustom2").value, CONFIG_GRID_CUSTOM_3: document.getElementById("gridCustom3").value,' +
 '    CONFIG_BG_ANIM_MODE: document.getElementById("bgAnimMode").value,' +
 '    CONFIG_SHAKE_ANIM_MODE: document.getElementById("shakeAnimMode").value,' +
 '    CONFIG_OUTLINE_ENABLED: document.getElementById("outlineStyle").value,' +

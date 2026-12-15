@@ -156,8 +156,8 @@ function script(platform, primitiveSequences) {
 '  complications: ["section", "corners", "slotPickerDiagram"], health: ["section", "corners", "slotPickerDiagram"], compass: ["section", "corners", "slotPickerDiagram"],\n' +
 '  plugin_text: ["section", "corners", "slotPickerDiagram"], phone_battery: ["section", "corners", "slotPickerDiagram"], music: ["section", "corners", "slotPickerDiagram"],\n' +
 '  comp_outline: ["section", "corners", "outlineStyleGroup"],\n' +
-'  shake_smooth: ["section", "animation", "shakeAnimModeGroup"], shake_translucent: ["section", "animation", "shakeAnimModeGroup"], shake_only: ["section", "animation", "shakeAnimModeGroup"],\n' +
-'  startup_flip: ["section", "animation", "startupClockAnimModeGroup"], clock_anim: ["section", "animation", "clockAnimCheck"], startup_hands: ["section", "animation", "startupClockAnimModeGroup"], startup_index: ["section", "animation", "startupClockAnimModeGroup"],\n' +
+'  shake_smooth: ["section", "animation", "shakeFlipAll"], shake_translucent: ["section", "animation", "shakeFlipAll"], shake_only: ["section", "animation", "shakeFlipAll"],\n' +
+'  startup_flip: ["section", "animation", "startupFlipCheck"], clock_anim: ["section", "animation", "clockAnimOptions"], startup_hands: ["section", "animation", "startupFlipCheck"], startup_index: ["section", "animation", "startupFlipCheck"],\n' +
 '  refresh: ["section", "updates", "updateMins"], refresh_extra: ["section", "updates", "updateMins"],\n' +
 '  vibe: ["section", "other", "hourlyVibeSubOptions"], bt_vibe: ["section", "other", "btLostVibeGroup"], no_saver: ["section", "updates", "batterySaverEnabled"]\n' +
 '};\n' +
@@ -176,14 +176,26 @@ function script(platform, primitiveSequences) {
 '  btns.forEach(function (b) { b.classList.remove("batt-flash"); void b.offsetWidth; b.classList.add("batt-flash"); });\n' +
 '  window.setTimeout(function () { btns.forEach(function (b) { b.classList.remove("batt-flash"); }); }, 3500);\n' +
 '}\n' +
+'// Opens every collapsed section / subsection that contains el, whatever the page layout is, so a jump target keeps working when settings are moved around.\n' +
+'function battReveal(el) {\n' +
+'  var node = el, top = null;\n' +
+'  while (node && node !== document.body) {\n' +
+'    var nid = node.id || "";\n' +
+'    if (nid.indexOf("section-") === 0 && node.style.display === "none") toggleSection(nid.slice(8));\n' +
+'    else if (nid.indexOf("subsec-") === 0 && node.style.display === "none") toggleSubsection(nid.slice(7));\n' +
+'    if (nid.indexOf("section-") === 0) top = node;\n' +
+'    node = node.parentNode;\n' +
+'  }\n' +
+'  return top || el;\n' +
+'}\n' +
 'function battJump(id) {\n' +
 '  var t = BATT_JUMP[id]; closeBatteryModal(); if (!t) return;\n' +
 '  window.setTimeout(function () {\n' +
-'    var body = document.getElementById("section-" + t[1]);\n' +
-'    if (body && body.style.display === "none") toggleSection(t[1]);\n' +
+'    var target = document.getElementById(t[2]);\n' +
+'    var body = target ? battReveal(target) : battReveal(document.getElementById("section-" + t[1]));\n' +
 '    window.setTimeout(function () {\n' +
 '      if (id === "seconds_comp" && BATT_LAST && BATT_LAST.secondsSlots && BATT_LAST.secondsSlots.length) battFlashSlots(BATT_LAST.secondsSlots);\n' +
-'      else battFlash(document.getElementById(t[2]) || body);\n' +
+'      else battFlash(target || body);\n' +
 '    }, 80);\n' +
 '  }, 60);\n' +
 '}\n' +

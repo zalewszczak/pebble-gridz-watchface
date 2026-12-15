@@ -28,7 +28,7 @@
 // un-pixelates the new one. TILE_ZIPPER: rows slide in alternately from the left and the right.
 typedef enum { TILE_IDLE = 0, TILE_FLIP, TILE_SLIDE, TILE_WOBBLE_IN, TILE_GLITCH, TILE_DEAL, TILE_RGB, TILE_DITHER, TILE_MOSAIC, TILE_ZIPPER,
                TILE_ROTO, TILE_MELT, TILE_IRIS, TILE_CRT, TILE_TWISTER, TILE_CHROMA, TILE_CMY, TILE_COPPER, TILE_SWEEP, TILE_PLASMA,
-               TILE_RAINBOW, TILE_POP, TILE_RAIN, TILE_RIPPLE, TILE_LED } TileMode;
+               TILE_RAINBOW, TILE_POP, TILE_RAIN, TILE_RIPPLE, TILE_LED, TILE_MATRIX } TileMode;
 // ROTO: rotozoomer. MELT: old columns drip down (Doom screen melt). IRIS: dithered circle opens. CRT: squashed to a
 // bright line and grown again. TWISTER: twisting ribbon turns old into new. CHROMA: per channel sine ripples.
 // CMY: red/green/blue wipe in from left/top/right. COPPER: coloured channel-mask bars sweep over the digit.
@@ -55,6 +55,8 @@ typedef struct {
 typedef struct TileEngine TileEngine;
 
 bool tile_engine_supported(void);
+// Matrix effect: draws the falling glyphs over the whole screen (call after tile_engine_draw). phase Q16, tick = frame counter.
+void tile_matrix_overlay(GContext *g, int32_t phase, uint32_t tick);
 // `rects` are the tiles in `layer` coordinates; they must not overlap. Returns NULL when unsupported or out of memory.
 TileEngine *tile_engine_create(Layer *layer, const GRect *rects, uint8_t count, const TileOps *ops, void *ctx);
 void tile_engine_destroy(TileEngine *engine);

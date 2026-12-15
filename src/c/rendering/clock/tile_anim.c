@@ -406,6 +406,58 @@ static void tile_rain(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, cons
   }
 }
 
+// Matrix effect inside a tile: below a column's head (screen coordinates) the old picture, behind it the new one with
+// its lit pixels tinted green. The glyphs themselves come from tile_matrix_overlay over the whole screen.
+static void tile_matrix(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
+  if (c->w > CARD_MAX_W) return;
+  const int sh = fbb.size.h, col0 = sp.x / CA_MX_COL, ncol = (sp.x + c->w - 1) / CA_MX_COL - col0 + 1;
+  int16_t head[CARD_MAX_W / CA_MX_COL + 3];
+  if (ncol > (int)(sizeof head / sizeof head[0])) return;
+  for (int i = 0; i < ncol; i++) head[i] = (int16_t)ca_mx_head(col0 + i, sh, st->phase);
+  const uint8_t bg1 = pic[1][0];
+  for (int16_t r = 0; r < c->h; r++) {
+    GBitmapDataRowInfo row; int16_t c0, c1;
+    tile_row_clip(fb, fbb, sp, r, &row, &c0, &c1, c->w);
+    if (c1 < c0) continue;
+    const int gy = sp.y + r;
+    size_t o = (size_t)r * c->w;
+    uint8_t *dst = row.data + sp.x;
+    for (int16_t x = c0; x <= c1; x++) {
+      const int d = head[(sp.x + x) / CA_MX_COL - col0] - gy;
+      uint8_t v;
+      if (d < 0) v = pic[0][o + x];
+      else {
+        v = pic[1][o + x];
+        if (d < CA_MX_TAIL && v != bg1) v = ca_mx_color(d);
+      }
+      dst[x] = v;
+    }
+  }
+}
+
+void tile_matrix_overlay(GContext *g, int32_t phase, uint32_t tick) {
+  GBitmap *fb = graphics_capture_frame_buffer(g);
+  if (!fb) return;
+  const GRect fbb = gbitmap_get_bounds(fb);
+  const int sh = fbb.size.h, ncol = (fbb.size.w + CA_MX_COL - 1) / CA_MX_COL;
+  for (int col = 0; col < ncol; col++) {
+    const int head = ca_mx_head(col, sh, phase);
+    int y0 = head - CA_MX_TAIL + 1, y1 = head;
+    if (y0 < 0) y0 = 0;
+    if (y1 >= sh) y1 = sh - 1;
+    for (int y = y0; y <= y1; y++) {
+      GBitmapDataRowInfo row = gbitmap_get_data_row_info(fb, (uint16_t)y);
+      const uint8_t color = ca_mx_color(head - y);
+      for (int gx = 0; gx < CA_MX_COL - 1; gx++) {
+        const int x = col * CA_MX_COL + gx;
+        if (x < row.min_x || x > row.max_x) continue;
+        if (head - y <= 2 || ca_mx_glyph_px(col, gx, y, tick >> 2)) row.data[x] = color;
+      }
+    }
+  }
+  graphics_release_frame_buffer(g, fb);
+}
+
 // Water ripple: ring from the centre, pixels along it pushed sideways.
 static void tile_ripple(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
   const int reach = ca_ripple_reach(c->w, c->h, st->phase);
@@ -466,6 +518,7 @@ static void tile_compose(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, c
     case TILE_RAIN: tile_rain(fb, fbb, sp, c, st, pic); return;
     case TILE_RIPPLE: tile_ripple(fb, fbb, sp, c, st, pic); return;
     case TILE_LED: tile_led(fb, fbb, sp, c, st, pic); return;
+    case TILE_MATRIX: tile_matrix(fb, fbb, sp, c, st, pic); return;
     case TILE_DEAL: {
       // The old picture is what the layout drew; the card (new picture) flies in from the left edge, mid height.
       CaCard cd = ca_deal(st->phase, (int16_t)(fbb.origin.x - c->w), (int16_t)(fbb.origin.y + fbb.size.h / 2 - c->h / 2), sp.x, sp.y, c->w, 18);

@@ -1,7 +1,7 @@
 // Derived settings-page state
 var presetsLookups = require('../presets-lookups');
 var CORNER_CATEGORIES = presetsLookups.CORNER_CATEGORIES;
-var EXAMPLE_STYLE_COUNT = 11;
+var EXAMPLE_STYLE_COUNT = Math.min(9, Object.keys(require('../example-style-presets')).length); // one button per preset, never more than 9
 var platform = require('../platform');
 var slotAvailability = require('../settings/slot-availability');
 var EXAMPLE_STYLE_IMAGES = platform.shapeImages(require('../data/generated/example-style-images'));

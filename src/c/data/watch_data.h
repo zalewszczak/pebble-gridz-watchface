@@ -82,6 +82,8 @@ typedef struct {
   uint16_t shake_only_mask;
   // Bit i set = the icons of feature slot i are drawn twice as large (same slot order as shake_only_mask).
   uint16_t big_icon_mask;
+  // Bit i set = the icons of feature slot i get a row of their own (above or below the text), where one is free.
+  uint16_t icon_row_mask;
   uint8_t startup_clock_anim_mode; // Bit mask: 1=hands sweep in on launch (unused in Gridz), 2=complications flip in on launch, 4=animate the clock, 0=off.
   // Clock animation (bit 4 above): the style number means something different per layout, see rendering/clock/clock_anim.h.
   uint8_t clock_anim_style;
@@ -92,6 +94,9 @@ typedef struct {
   // altitude, finished by the phone (comms/phone-slots.js) and shown as they are.
   uint8_t grid_row[4];
   uint8_t grid_tz[4];
+  // Colour of each Grid row: 0 main, 1 accent, 2 background, 3 = grid_custom[row] (a Pebble colour byte).
+  uint8_t grid_color[4];
+  uint8_t grid_custom[4];
   char grid_phone[12];
   uint8_t shake_anim_mode; // bit 0: smooth second hand on shake; bit 1: all complications flip on shake; bit 2: only the shown-on-shake ones flip.
 

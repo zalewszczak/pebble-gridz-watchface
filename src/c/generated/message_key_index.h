@@ -45,4 +45,5 @@
 #define MK_MEDIA_ART 37
 #define MK_BEEP_PREVIEW 38
 #define MK_BIG_ICON_MASK 39
-#define MK_GRID_PHONE 40
+#define MK_ICON_ROW_MASK 40
+#define MK_GRID_PHONE 41

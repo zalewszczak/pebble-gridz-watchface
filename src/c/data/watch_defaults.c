@@ -44,6 +44,7 @@ void watch_defaults_apply(WatchData *d) {
   d->clock_anim_style = 3;          // ... with the light style of the layout (wire number: 0 = Random, then the real styles) ...
   d->clock_anim_speed = 4;          // ... lasting 2 seconds
   d->clock_anim_when = 1;           // ... on every minute
+  for (int i = 0; i < 4; i++) d->grid_custom[i] = 0xFF;   // white until a row picks a custom colour
   for (int i = 0; i < 4; i++) d->grid_row[i] = (uint8_t)i;   // Grid: clock, weekday, day of month, month
   memset(d->grid_phone, '-', sizeof(d->grid_phone));
   d->outline_style = 1;

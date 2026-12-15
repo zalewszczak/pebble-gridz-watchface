@@ -141,6 +141,7 @@
       "MEDIA_ART",
       "BEEP_PREVIEW",
       "BIG_ICON_MASK",
+      "ICON_ROW_MASK",
       "GRID_PHONE"
     ],
     "resources": {

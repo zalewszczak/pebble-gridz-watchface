@@ -18,7 +18,7 @@ GBitmap *graphics_capture_frame_buffer(GContext*); bool graphics_release_frame_b
 void graphics_context_set_fill_color(GContext*, GColor); void graphics_context_set_text_color(GContext*, GColor);
 void graphics_fill_rect(GContext*, GRect, uint16_t, GCornerMask); void graphics_fill_circle(GContext*, GPoint, uint16_t);
 void graphics_draw_text(GContext*, const char*, GFont, GRect, GTextOverflowMode, GTextAlignment, void*);
-GPoint layer_convert_point_to_screen(const Layer*, GPoint); GRect layer_get_bounds(const Layer*);
+GPoint layer_convert_point_to_screen(const Layer*, GPoint); GRect layer_get_bounds(const Layer*); GRect layer_get_unobstructed_bounds(const Layer*); GColor *gbitmap_get_palette(GBitmap*);
 void layer_mark_dirty(Layer*); Layer *layer_create(GRect); void layer_destroy(Layer*); void layer_add_child(Layer*, Layer*);
 void layer_set_update_proc(Layer*, void (*)(Layer*, GContext*));
 bool clock_is_24h_style(void); void time_ms(time_t*, uint16_t*);
@@ -31,3 +31,4 @@ AppTimer *app_timer_register(uint32_t, void (*)(void*), void*); void app_timer_c
 #define GPoint(x, y) ((GPoint){(x), (y)})
 #define GPointZero ((GPoint){0, 0})
 enum { HealthMetricStepCount };
+typedef enum { GBitmapFormat1Bit = 0, GBitmapFormat8Bit, GBitmapFormat1BitPalette } GBitmapFormat; GBitmapFormat gbitmap_get_format(const GBitmap*); uint8_t *gbitmap_get_data(const GBitmap*); uint16_t gbitmap_get_bytes_per_row(const GBitmap*);

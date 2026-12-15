@@ -129,28 +129,40 @@ function buildCurrent() {
     clockFont: getSetting('CONFIG_CLOCK_FONT', '8'),
     incompatibleSlots: getSetting('CONFIG_INCOMPATIBLE_SLOTS', 'false') === 'true',
     upperMiddleLine1Shake: getSetting('CONFIG_UPPER_MIDDLE_LINE1_SHAKE', '0'),
+    upperMiddleLine1IconRow: getSetting('CONFIG_UPPER_MIDDLE_LINE1_ICON_ROW', ''),
     upperMiddleLine1BigIcon: getSetting('CONFIG_UPPER_MIDDLE_LINE1_BIG_ICON', '0'),
     upperMiddleLine2Shake: getSetting('CONFIG_UPPER_MIDDLE_LINE2_SHAKE', '0'),
+    upperMiddleLine2IconRow: getSetting('CONFIG_UPPER_MIDDLE_LINE2_ICON_ROW', ''),
     upperMiddleLine2BigIcon: getSetting('CONFIG_UPPER_MIDDLE_LINE2_BIG_ICON', '0'),
     bottomMiddleLine1Shake: getSetting('CONFIG_BOTTOM_MIDDLE_LINE1_SHAKE', '0'),
+    bottomMiddleLine1IconRow: getSetting('CONFIG_BOTTOM_MIDDLE_LINE1_ICON_ROW', ''),
     bottomMiddleLine1BigIcon: getSetting('CONFIG_BOTTOM_MIDDLE_LINE1_BIG_ICON', '0'),
     bottomMiddleLine2Shake: getSetting('CONFIG_BOTTOM_MIDDLE_LINE2_SHAKE', '0'),
+    bottomMiddleLine2IconRow: getSetting('CONFIG_BOTTOM_MIDDLE_LINE2_ICON_ROW', ''),
     bottomMiddleLine2BigIcon: getSetting('CONFIG_BOTTOM_MIDDLE_LINE2_BIG_ICON', '0'),
     middleLeftLine1Shake: getSetting('CONFIG_MIDDLE_LEFT_LINE1_SHAKE', '0'),
+    middleLeftLine1IconRow: getSetting('CONFIG_MIDDLE_LEFT_LINE1_ICON_ROW', ''),
     middleLeftLine1BigIcon: getSetting('CONFIG_MIDDLE_LEFT_LINE1_BIG_ICON', '0'),
     middleLeftLine2Shake: getSetting('CONFIG_MIDDLE_LEFT_LINE2_SHAKE', '0'),
+    middleLeftLine2IconRow: getSetting('CONFIG_MIDDLE_LEFT_LINE2_ICON_ROW', ''),
     middleLeftLine2BigIcon: getSetting('CONFIG_MIDDLE_LEFT_LINE2_BIG_ICON', '0'),
     middleRightLine1Shake: getSetting('CONFIG_MIDDLE_RIGHT_LINE1_SHAKE', '0'),
+    middleRightLine1IconRow: getSetting('CONFIG_MIDDLE_RIGHT_LINE1_ICON_ROW', ''),
     middleRightLine1BigIcon: getSetting('CONFIG_MIDDLE_RIGHT_LINE1_BIG_ICON', '0'),
     middleRightLine2Shake: getSetting('CONFIG_MIDDLE_RIGHT_LINE2_SHAKE', '0'),
+    middleRightLine2IconRow: getSetting('CONFIG_MIDDLE_RIGHT_LINE2_ICON_ROW', ''),
     middleRightLine2BigIcon: getSetting('CONFIG_MIDDLE_RIGHT_LINE2_BIG_ICON', '0'),
     cornerTLShake: getSetting('CONFIG_CORNER_TL_SHAKE', '0'),
+    cornerTLIconRow: getSetting('CONFIG_CORNER_TL_ICON_ROW', ''),
     cornerTLBigIcon: getSetting('CONFIG_CORNER_TL_BIG_ICON', '0'),
     cornerTRShake: getSetting('CONFIG_CORNER_TR_SHAKE', '0'),
+    cornerTRIconRow: getSetting('CONFIG_CORNER_TR_ICON_ROW', ''),
     cornerTRBigIcon: getSetting('CONFIG_CORNER_TR_BIG_ICON', '0'),
     cornerBLShake: getSetting('CONFIG_CORNER_BL_SHAKE', '0'),
+    cornerBLIconRow: getSetting('CONFIG_CORNER_BL_ICON_ROW', ''),
     cornerBLBigIcon: getSetting('CONFIG_CORNER_BL_BIG_ICON', '0'),
     cornerBRShake: getSetting('CONFIG_CORNER_BR_SHAKE', '0'),
+    cornerBRIconRow: getSetting('CONFIG_CORNER_BR_ICON_ROW', ''),
     cornerBRBigIcon: getSetting('CONFIG_CORNER_BR_BIG_ICON', '0'),
     useCustomBg: getSetting('CONFIG_USE_CUSTOM_BG', 'false') === 'true',
     bgSource: getSetting('CONFIG_BG_SOURCE', 'p:1'),
@@ -291,6 +303,10 @@ function buildCurrent() {
     gridRow2: getSetting('CONFIG_GRID_ROW_2', '2'), gridRow3: getSetting('CONFIG_GRID_ROW_3', '3'),
     gridTz0: getSetting('CONFIG_GRID_TZ_0', '0'), gridTz1: getSetting('CONFIG_GRID_TZ_1', '0'),
     gridTz2: getSetting('CONFIG_GRID_TZ_2', '0'), gridTz3: getSetting('CONFIG_GRID_TZ_3', '0'),
+    gridColor0: getSetting('CONFIG_GRID_COLOR_0', '0'), gridColor1: getSetting('CONFIG_GRID_COLOR_1', '0'),
+    gridColor2: getSetting('CONFIG_GRID_COLOR_2', '0'), gridColor3: getSetting('CONFIG_GRID_COLOR_3', '0'),
+    gridCustom0: getSetting('CONFIG_GRID_CUSTOM_0', '255'), gridCustom1: getSetting('CONFIG_GRID_CUSTOM_1', '255'),
+    gridCustom2: getSetting('CONFIG_GRID_CUSTOM_2', '255'), gridCustom3: getSetting('CONFIG_GRID_CUSTOM_3', '255'),
     bgAnimMode: getSetting('CONFIG_BG_ANIM_MODE', '0'),
     shakeAnimMode: getSetting('CONFIG_SHAKE_ANIM_MODE', '0'),
     shakeHandsTranslucent: getSetting('CONFIG_SHAKE_HANDS_TRANSLUCENT', 'false') === 'true',
@@ -446,28 +462,40 @@ function applySettingsObject(settings) {
   setSetting('CONFIG_INCOMPATIBLE_SLOTS', settings.CONFIG_INCOMPATIBLE_SLOTS ? 'true' : 'false');
   setSetting('CONFIG_CLOCK_FONT', settings.CONFIG_CLOCK_FONT || '8');
   setSetting('CONFIG_UPPER_MIDDLE_LINE1_SHAKE', settings.CONFIG_UPPER_MIDDLE_LINE1_SHAKE === '1' ? '1' : '0');
+    setSetting('CONFIG_UPPER_MIDDLE_LINE1_ICON_ROW', settings.CONFIG_UPPER_MIDDLE_LINE1_ICON_ROW === '1' ? '1' : (settings.CONFIG_UPPER_MIDDLE_LINE1_ICON_ROW === '0' ? '0' : ''));
   setSetting('CONFIG_UPPER_MIDDLE_LINE1_BIG_ICON', settings.CONFIG_UPPER_MIDDLE_LINE1_BIG_ICON === '1' ? '1' : '0');
   setSetting('CONFIG_UPPER_MIDDLE_LINE2_SHAKE', settings.CONFIG_UPPER_MIDDLE_LINE2_SHAKE === '1' ? '1' : '0');
+    setSetting('CONFIG_UPPER_MIDDLE_LINE2_ICON_ROW', settings.CONFIG_UPPER_MIDDLE_LINE2_ICON_ROW === '1' ? '1' : (settings.CONFIG_UPPER_MIDDLE_LINE2_ICON_ROW === '0' ? '0' : ''));
   setSetting('CONFIG_UPPER_MIDDLE_LINE2_BIG_ICON', settings.CONFIG_UPPER_MIDDLE_LINE2_BIG_ICON === '1' ? '1' : '0');
   setSetting('CONFIG_BOTTOM_MIDDLE_LINE1_SHAKE', settings.CONFIG_BOTTOM_MIDDLE_LINE1_SHAKE === '1' ? '1' : '0');
+    setSetting('CONFIG_BOTTOM_MIDDLE_LINE1_ICON_ROW', settings.CONFIG_BOTTOM_MIDDLE_LINE1_ICON_ROW === '1' ? '1' : (settings.CONFIG_BOTTOM_MIDDLE_LINE1_ICON_ROW === '0' ? '0' : ''));
   setSetting('CONFIG_BOTTOM_MIDDLE_LINE1_BIG_ICON', settings.CONFIG_BOTTOM_MIDDLE_LINE1_BIG_ICON === '1' ? '1' : '0');
   setSetting('CONFIG_BOTTOM_MIDDLE_LINE2_SHAKE', settings.CONFIG_BOTTOM_MIDDLE_LINE2_SHAKE === '1' ? '1' : '0');
+    setSetting('CONFIG_BOTTOM_MIDDLE_LINE2_ICON_ROW', settings.CONFIG_BOTTOM_MIDDLE_LINE2_ICON_ROW === '1' ? '1' : (settings.CONFIG_BOTTOM_MIDDLE_LINE2_ICON_ROW === '0' ? '0' : ''));
   setSetting('CONFIG_BOTTOM_MIDDLE_LINE2_BIG_ICON', settings.CONFIG_BOTTOM_MIDDLE_LINE2_BIG_ICON === '1' ? '1' : '0');
   setSetting('CONFIG_MIDDLE_LEFT_LINE1_SHAKE', settings.CONFIG_MIDDLE_LEFT_LINE1_SHAKE === '1' ? '1' : '0');
+    setSetting('CONFIG_MIDDLE_LEFT_LINE1_ICON_ROW', settings.CONFIG_MIDDLE_LEFT_LINE1_ICON_ROW === '1' ? '1' : (settings.CONFIG_MIDDLE_LEFT_LINE1_ICON_ROW === '0' ? '0' : ''));
   setSetting('CONFIG_MIDDLE_LEFT_LINE1_BIG_ICON', settings.CONFIG_MIDDLE_LEFT_LINE1_BIG_ICON === '1' ? '1' : '0');
   setSetting('CONFIG_MIDDLE_LEFT_LINE2_SHAKE', settings.CONFIG_MIDDLE_LEFT_LINE2_SHAKE === '1' ? '1' : '0');
+    setSetting('CONFIG_MIDDLE_LEFT_LINE2_ICON_ROW', settings.CONFIG_MIDDLE_LEFT_LINE2_ICON_ROW === '1' ? '1' : (settings.CONFIG_MIDDLE_LEFT_LINE2_ICON_ROW === '0' ? '0' : ''));
   setSetting('CONFIG_MIDDLE_LEFT_LINE2_BIG_ICON', settings.CONFIG_MIDDLE_LEFT_LINE2_BIG_ICON === '1' ? '1' : '0');
   setSetting('CONFIG_MIDDLE_RIGHT_LINE1_SHAKE', settings.CONFIG_MIDDLE_RIGHT_LINE1_SHAKE === '1' ? '1' : '0');
+    setSetting('CONFIG_MIDDLE_RIGHT_LINE1_ICON_ROW', settings.CONFIG_MIDDLE_RIGHT_LINE1_ICON_ROW === '1' ? '1' : (settings.CONFIG_MIDDLE_RIGHT_LINE1_ICON_ROW === '0' ? '0' : ''));
   setSetting('CONFIG_MIDDLE_RIGHT_LINE1_BIG_ICON', settings.CONFIG_MIDDLE_RIGHT_LINE1_BIG_ICON === '1' ? '1' : '0');
   setSetting('CONFIG_MIDDLE_RIGHT_LINE2_SHAKE', settings.CONFIG_MIDDLE_RIGHT_LINE2_SHAKE === '1' ? '1' : '0');
+    setSetting('CONFIG_MIDDLE_RIGHT_LINE2_ICON_ROW', settings.CONFIG_MIDDLE_RIGHT_LINE2_ICON_ROW === '1' ? '1' : (settings.CONFIG_MIDDLE_RIGHT_LINE2_ICON_ROW === '0' ? '0' : ''));
   setSetting('CONFIG_MIDDLE_RIGHT_LINE2_BIG_ICON', settings.CONFIG_MIDDLE_RIGHT_LINE2_BIG_ICON === '1' ? '1' : '0');
   setSetting('CONFIG_CORNER_TL_SHAKE', settings.CONFIG_CORNER_TL_SHAKE === '1' ? '1' : '0');
+    setSetting('CONFIG_CORNER_TL_ICON_ROW', settings.CONFIG_CORNER_TL_ICON_ROW === '1' ? '1' : (settings.CONFIG_CORNER_TL_ICON_ROW === '0' ? '0' : ''));
   setSetting('CONFIG_CORNER_TL_BIG_ICON', settings.CONFIG_CORNER_TL_BIG_ICON === '1' ? '1' : '0');
   setSetting('CONFIG_CORNER_TR_SHAKE', settings.CONFIG_CORNER_TR_SHAKE === '1' ? '1' : '0');
+    setSetting('CONFIG_CORNER_TR_ICON_ROW', settings.CONFIG_CORNER_TR_ICON_ROW === '1' ? '1' : (settings.CONFIG_CORNER_TR_ICON_ROW === '0' ? '0' : ''));
   setSetting('CONFIG_CORNER_TR_BIG_ICON', settings.CONFIG_CORNER_TR_BIG_ICON === '1' ? '1' : '0');
   setSetting('CONFIG_CORNER_BL_SHAKE', settings.CONFIG_CORNER_BL_SHAKE === '1' ? '1' : '0');
+    setSetting('CONFIG_CORNER_BL_ICON_ROW', settings.CONFIG_CORNER_BL_ICON_ROW === '1' ? '1' : (settings.CONFIG_CORNER_BL_ICON_ROW === '0' ? '0' : ''));
   setSetting('CONFIG_CORNER_BL_BIG_ICON', settings.CONFIG_CORNER_BL_BIG_ICON === '1' ? '1' : '0');
   setSetting('CONFIG_CORNER_BR_SHAKE', settings.CONFIG_CORNER_BR_SHAKE === '1' ? '1' : '0');
+    setSetting('CONFIG_CORNER_BR_ICON_ROW', settings.CONFIG_CORNER_BR_ICON_ROW === '1' ? '1' : (settings.CONFIG_CORNER_BR_ICON_ROW === '0' ? '0' : ''));
   setSetting('CONFIG_CORNER_BR_BIG_ICON', settings.CONFIG_CORNER_BR_BIG_ICON === '1' ? '1' : '0');
   setSetting('CONFIG_USE_CUSTOM_BG', settings.CONFIG_USE_CUSTOM_BG ? 'true' : 'false');
   setSetting('CONFIG_BG_SOURCE', settings.CONFIG_BG_SOURCE || 'p:1');
@@ -527,6 +555,8 @@ function applySettingsObject(settings) {
   for (var gi = 0; gi < 4; gi++) {
     setSetting('CONFIG_GRID_ROW_' + gi, String(settings['CONFIG_GRID_ROW_' + gi] !== undefined ? settings['CONFIG_GRID_ROW_' + gi] : gi));
     setSetting('CONFIG_GRID_TZ_' + gi, String(settings['CONFIG_GRID_TZ_' + gi] || '0'));
+    setSetting('CONFIG_GRID_COLOR_' + gi, String(settings['CONFIG_GRID_COLOR_' + gi] || '0'));
+    setSetting('CONFIG_GRID_CUSTOM_' + gi, String(settings['CONFIG_GRID_CUSTOM_' + gi] || '255'));
   }
   setSetting('CONFIG_BG_ANIM_MODE', settings.CONFIG_BG_ANIM_MODE || '0');
   setSetting('CONFIG_SHAKE_ANIM_MODE', settings.CONFIG_SHAKE_ANIM_MODE || '0');

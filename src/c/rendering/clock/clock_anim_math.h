@@ -602,3 +602,35 @@ static inline CaLed ca_led(int32_t phase) {
   return r;
 }
 static inline bool ca_led_lit(int x, int y, uint8_t k) { return CA_LED_RING[((y & 3) << 2) | (x & 3)] < k; }
+
+// ---- Matrix effect (CLOCK_ANIM_GRID_MATRIX) -------------------------------------------------------------------------
+// A rain of green glyphs over the whole screen like the film: every 6 px wide column has a head that falls from above
+// the screen to below it, followed by a tail of 5x7 katakana-like glyphs that fade from bright to dark green and keep
+// changing. Heads are in screen coordinates, so a tile (tile_matrix) and the full screen pass (tile_matrix_overlay)
+// line up. Below a column's head is still the old picture, behind it the new one.
+#define CA_MX_COL 6
+#define CA_MX_ROW 8
+#define CA_MX_TAIL 72
+static const uint8_t CA_MX_GLYPH[16][7] = {
+  {0x1F,0x04,0x1F,0x04,0x0E,0x15,0x04}, {0x04,0x1F,0x04,0x0E,0x15,0x0E,0x04}, {0x1F,0x01,0x02,0x04,0x0A,0x11,0x00},
+  {0x0E,0x01,0x01,0x1F,0x05,0x09,0x11}, {0x04,0x04,0x1F,0x04,0x0A,0x11,0x01}, {0x1F,0x11,0x01,0x02,0x04,0x04,0x08},
+  {0x0A,0x1F,0x0A,0x0A,0x02,0x04,0x08}, {0x04,0x0E,0x15,0x04,0x04,0x04,0x04}, {0x1E,0x02,0x02,0x1F,0x02,0x02,0x1E},
+  {0x11,0x11,0x0A,0x04,0x0A,0x11,0x11}, {0x0E,0x11,0x01,0x06,0x04,0x00,0x04}, {0x1F,0x01,0x05,0x0A,0x04,0x0A,0x10},
+  {0x04,0x08,0x1F,0x08,0x0E,0x09,0x06}, {0x02,0x1F,0x02,0x0E,0x12,0x0A,0x04}, {0x1F,0x01,0x01,0x01,0x01,0x01,0x1F},
+  {0x04,0x1F,0x15,0x1F,0x04,0x04,0x08} };
+static inline int ca_mx_head(int col, int screen_h, int32_t phase) {
+  int32_t off = (int32_t)(ca_hash32((uint32_t)col * 2246822519u + 5u) % 38u) * (CA_ONE / 100);
+  int32_t q = ca_clamp_q16(ca_ratio_q16(ca_clamp_q16(phase) - off, CA_ONE * 62 / 100));
+  return (int)(((int64_t)(screen_h + CA_MX_TAIL + 4) * q) >> 16) - 2;
+}
+// Is glyph pixel (gx 0..5 inside the column, screen row gy) lit? `bucket` makes the glyphs change over time.
+static inline bool ca_mx_glyph_px(int col, int gx, int gy, uint32_t bucket) {
+  int py = gy % CA_MX_ROW, row = gy / CA_MX_ROW;
+  if (gx > 4 || py > 6) return false;
+  uint32_t g = ca_hash32((uint32_t)col * 7919u + (uint32_t)row * 104729u + (bucket + (uint32_t)row) / (1u + (uint32_t)(row % 3))) & 15u;
+  return (CA_MX_GLYPH[g][py] >> (4 - gx)) & 1u;
+}
+// Colour byte d pixels behind the head: pale head, then bright, mid and dark green.
+static inline uint8_t ca_mx_color(int d) {
+  return d <= 2 ? 0xEF : (d < CA_MX_TAIL / 5 ? 0xCC : (d < CA_MX_TAIL * 3 / 5 ? 0xC8 : 0xC4));
+}

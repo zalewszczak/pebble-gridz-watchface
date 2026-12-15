@@ -469,8 +469,13 @@ module.exports =
 '  ctx.textAlign = "center"; ctx.textBaseline = "middle";' +
 '  var rows = [];' +
 '  for (var gr = 0; gr < 4; gr++) rows.push(gridPreviewRow(parseInt(document.getElementById("gridRow" + gr).value, 10) || 0, now));' +
-'  for (var r = 0; r < 4; r++) for (var c = 0; c < 4; c++) {' +
-'    fillTextOutlined(ctx, rows[r].charAt(c), PV.gridPadS + c * cellW + cellW / 2, PV.gridPadTB + r * cellH + cellH / 2, colors, 0);' +
+'  for (var r = 0; r < 4; r++) {' +
+'    var rowRole = parseInt(document.getElementById("gridColor" + r).value, 10) || 0;' +
+'    var rowText = rowRole === 3 ? hexFromByte(parseInt(document.getElementById("gridCustom" + r).value, 10) & 255) : (rowRole === 1 ? colors.accent : (rowRole === 2 ? colors.bg : colors.text));' +
+'    var rowColors = { bg: colors.bg, text: rowText, accent: colors.accent };' +
+'    for (var c = 0; c < 4; c++) {' +
+'      fillTextOutlined(ctx, rows[r].charAt(c), PV.gridPadS + c * cellW + cellW / 2, PV.gridPadTB + r * cellH + cellH / 2, rowColors, 0);' +
+'    }' +
 '  }' +
 '}' +
 

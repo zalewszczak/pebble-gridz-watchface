@@ -566,7 +566,7 @@ configChangelog.css() +
 '  .section-legend-title { font-size: 15px; font-weight: 700; line-height: 1.15; }' +
 '  .section-legend-sub { font-size: 11.2px; line-height: 1.25; color: var(--text-faint); margin-top: 1px; min-width: 0; white-space: nowrap; overflow: hidden; position: relative; }' +
 '  .anim-group { border: 1px solid var(--border); border-radius: 8px; padding: 2px 10px 8px; margin: 12px 0 0; background: var(--card-bg); }' +
-'  .anim-group-title { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin: 8px 0 2px; color: var(--text-strong); }' +
+'  .font-pair { display: flex; gap: 10px; }\n.font-pair .font-col { flex: 1 1 0; min-width: 0; }\n.font-pair .font-col .subsection { border: 0; padding: 0; margin: 0; }\n.anim-group-title { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin: 8px 0 2px; color: var(--text-strong); }' +
 '  .subsection-legend { cursor: pointer; display: flex; align-items: center; gap: 10px; width: 100%; box-sizing: border-box; margin: 12px 0 0; padding: 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--btn-bg); user-select: none; color: var(--text-strong); }' +
 '  .subsection-legend-preview { width: 34px; height: 34px; border-radius: 6px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--card-bg); border: 1px solid var(--border-light); }' +
 '  .subsection-legend-preview img { max-width: 100%; max-height: 100%; display: block; }' +
@@ -748,6 +748,13 @@ configChangelog.modalHtml() +
 '      <label for="slotEditBigIcon" style="margin:0;">Large icons (2&times;)</label>' +
 '      <button type="button" class="help-btn" onclick="toggleHelp(\'help-slotEditBigIcon\')">?</button>' +
 '    </div>' +
+'    <div class="checkbox-row" style="margin-top:8px;">' +
+'      <input type="checkbox" id="slotEditIconRow" onchange="renderSlotEditPreview()">' +
+'      <label for="slotEditIconRow" style="margin:0;">Icon in its own row</label>' +
+'      <button type="button" class="help-btn" onclick="toggleHelp(\'help-slotEditIconRow\')">?</button>' +
+'    </div>' +
+'    <div class="help" id="slotEditIconRowNote" style="display:none;"></div>' +
+'    <div class="help" id="help-slotEditIconRow" style="display:none;">Draws the icons in a row of their own, centred above or below the text, instead of beside it. It needs a free row to use: the neighbouring complication in the same pair of rows has to be empty (or, on the round watch, the row beyond the pair has to be free). Without free room the option is grayed out.</div>' +
 '    <div class="help" id="help-slotEditBigIcon" style="display:none;">Draws every icon of this complication twice as large, the bitmap icons and the drawn ones alike. The text moves aside to make room, but a large icon is taller than a row, so it can overlap complications next to or above and below it.</div>' +
 '    <div class="checkbox-row" id="slotEditOddRow" style="margin-top:8px; display:none;">' +
 '      <input type="checkbox" id="slotEditOdd" onchange="renderSlotEditPreview()">' +
@@ -755,10 +762,6 @@ configChangelog.modalHtml() +
 '      <button type="button" class="help-btn" onclick="toggleHelp(\'help-slotEditOdd\')">?</button>' +
 '    </div>' +
 '    <div class="help" id="help-slotEditOdd" style="display:none;">The icon appears only when something needs your attention, and leaves empty space otherwise: <b>Battery</b> when the charge drops below 20%, <b>Bluetooth</b> when the connection to your phone is lost, <b>Quiet Time</b> while it is switched on. In combinations, every icon that has no % or ON/OFF text beside it behaves this way.</div>' +
-'    </div>' +
-'    <div id="slotEditStepGoalRow" style="margin-top:12px;">' +
-'      <label for="dupSlotStepGoal">Daily step goal (for "Step goal %")</label>' +
-'      <input type="number" id="dupSlotStepGoal" min="1000" max="60000" step="500" oninput="dupStepGoalInput(this)">' +
 '    </div>' +
 '    <div class="slot-edit-footer">' +
 '      <button type="button" onclick="saveSlotEditor()" style="width:100%; box-sizing:border-box; padding:14px; font-size:16px; font-weight:600; color:#fff; background:#ff9200; border:none; border-radius:8px;">OK</button>' +
@@ -895,53 +898,7 @@ configPluginStyles.warningBoxHtml() +
 '  <fieldset>' +
     sectionLegendHtml('style', 'Style') +
 '    <div class="section-body" id="section-style" style="display:none;">' +
-'    <div class="subsection"></div>' +
-'    <div class="field-label-row" style="display:none;"><label>Layout</label><button type="button" class="help-btn" onclick="toggleHelp(\'help-bottomStyle\')">?</button></div>' +
-'    <div class="mode-btn-group" id="bottomStyleGroup" style="display:none;">' +
-'      <button type="button" class="mode-btn' + (bottomStyleVal === 'digital' ? ' active' : '') + '" onclick="selectBottomStyle(\'digital\')">' + MODE_BTN_ICONS.digital + '<span>BAR</span></button>' +
-'      <button type="button" class="mode-btn' + (bottomStyleVal === 'digitalTop' ? ' active' : '') + '" onclick="selectBottomStyle(\'digitalTop\')">' + MODE_BTN_ICONS.digitalTop + '<span>TOP</span></button>' +
-('      <button type="button" class="mode-btn' + (bottomStyleVal === 'bigDigital' ? ' active' : '') + '" onclick="selectBottomStyle(\'bigDigital\')">' + MODE_BTN_ICONS.bigDigital + '<span>BIG</span></button>') +
-'      <button type="button" class="mode-btn' + (bottomStyleVal === 'grid' ? ' active' : '') + '" onclick="selectBottomStyle(\'grid\')">' + MODE_BTN_ICONS.grid + '<span>GRID</span></button>' +
-'    </div>' +
-'    <input type="hidden" id="bottomStyleValue" value="' + esc(bottomStyleVal) + '">' +
-'    <div class="help" id="help-bottomStyle" style="display:none;">Layout: GRID (a 4x4 character grid: time, weekday, date, month).</div>' +
-
-'    <div class="subsection">' +
-'      <label for="clockFont">Clock font</label>' +
-'      <select id="clockFont" onchange="onClockFontChange()" style="display:none;">' + fontOptionsHtml(clockFontId, false) + '</select>' +
-'      <button type="button" class="font-picker-btn font-picker-trigger" id="clockFontTrigger" onclick="openFontPicker(\'clock\')">' +
-'        <span class="font-picker-preview" id="clockFontTriggerPreview"></span>' +
-'        <span class="font-picker-name" id="clockFontTriggerName"></span>' +
-'      </button>' +
-'    </div>' +
-'    <div id="gridRowsSection" style="' + (bottomStyleVal === 'grid' ? '' : 'display:none;') + '">' +
-configGrid.gridSectionHtml(current, esc, subsectionLegendHtml) +
-'    </div>' +
-
-
-'    <div id="showSecondsRow">' +
-'    <div class="checkbox-row subsection">' +
-'      <input type="checkbox" id="showSeconds" ' + secondsChecked + ' onchange="onShowSecondsChange()">' +
-'      <label for="showSeconds" style="margin:0;">Show seconds</label>' +
-'      <button type="button" class="help-btn" onclick="toggleHelp(\'help-showSeconds\')">?</button>' +
-'    </div>' +
-'    <div class="help" id="help-showSeconds" style="display:none;">Shows seconds on the Bar and Top clocks (not with Big or Grid layouts). Wide fonts fall back to hours and minutes.</div>' +
-'    </div>' +
-
-'    <div>' +
-      subsectionLegendHtml('background', 'Background style', '', 'openRelocPopup(\'background\')') +
-'      <div class="subsection-body" id="subsec-background" style="display:none;">' +
-        configBackground.backgroundSectionHtml(current) +
-'      </div>' +
-'    </div>' +
-'  </fieldset>' +
-
-'  <fieldset id="cornersFieldset">' +
-    sectionLegendHtml('corners', 'Complications') +
-'    <div class="section-body" id="section-corners" style="display:none;">' +
-'    <div class="subsection"></div>' +
 '    <div class="help section-intro" onclick="toggleSectionIntro(this)">Complications are small info readouts (weather, health, date/time, and more) placed around your watch face. Tap a slot on the diagram below to pick what it shows and how it\'s colored -- grayed-out slots aren\'t available for your current style.</div>' +
-
 '    <div id="slotPickerDiagram">' +
 '      <button type="button" class="slot-btn slot-corner-tl" id="slotBtn-cornerTL" onclick="openSlotEditor(\'cornerTL\')"></button>' +
 '      <button type="button" class="slot-btn slot-corner-tr" id="slotBtn-cornerTR" onclick="openSlotEditor(\'cornerTR\')"></button>' +
@@ -958,15 +915,20 @@ configGrid.gridSectionHtml(current, esc, subsectionLegendHtml) +
 '    </div>' +
 '    <div class="perm-warning tappable" id="extrasNotice" style="display:none;" onclick="openExtrasInfo()"></div>' +
 '    <div class="slot-legend" id="slotShakeLegend" style="display:none;"><span class="slot-legend-sample">&nbsp;&nbsp;&nbsp;</span> Complications with an orange dashed border are hidden until you shake the watch.</div>' +
-
-
-'    <div class="checkbox-row" id="incompatibleSlotsRow" style="margin-top:12px;' + (platform.round ? 'display:none;' : '') + '">' +
-'      <input type="checkbox" id="incompatibleSlots" ' + (current.incompatibleSlots ? 'checked' : '') + ' onchange="onLayoutRefresh()">' +
-'      <label for="incompatibleSlots" style="margin:0;">Incompatible complications (may overlap the clock)</label>' +
-'      <button type="button" class="help-btn" onclick="toggleHelp(\'help-incompatibleSlots\')">?</button>' +
+'    <div class="anim-group"><div class="anim-group-title">Layout</div>' +
+'    <div class="field-label-row" style="display:none;"><label>Layout</label><button type="button" class="help-btn" onclick="toggleHelp(\'help-bottomStyle\')">?</button></div>' +
+'    <div class="mode-btn-group" id="bottomStyleGroup" style="display:none;">' +
+'      <button type="button" class="mode-btn' + (bottomStyleVal === 'digital' ? ' active' : '') + '" onclick="selectBottomStyle(\'digital\')">' + MODE_BTN_ICONS.digital + '<span>BAR</span></button>' +
+'      <button type="button" class="mode-btn' + (bottomStyleVal === 'digitalTop' ? ' active' : '') + '" onclick="selectBottomStyle(\'digitalTop\')">' + MODE_BTN_ICONS.digitalTop + '<span>TOP</span></button>' +
+('      <button type="button" class="mode-btn' + (bottomStyleVal === 'bigDigital' ? ' active' : '') + '" onclick="selectBottomStyle(\'bigDigital\')">' + MODE_BTN_ICONS.bigDigital + '<span>BIG</span></button>') +
+'      <button type="button" class="mode-btn' + (bottomStyleVal === 'grid' ? ' active' : '') + '" onclick="selectBottomStyle(\'grid\')">' + MODE_BTN_ICONS.grid + '<span>GRID</span></button>' +
 '    </div>' +
-'    <div class="help" id="help-incompatibleSlots" style="display:none;">Lets the Grid layout also show the top-centre and bottom-centre complication lines, which sit on top of the grid characters.</div>' +
-
+'    <input type="hidden" id="bottomStyleValue" value="' + esc(bottomStyleVal) + '">' +
+'    <div class="help" id="help-bottomStyle" style="display:none;">Layout: GRID (a 4x4 character grid: time, weekday, date, month).</div>' +
+'    <div id="gridRowsSection" style="' + (bottomStyleVal === 'grid' ? '' : 'display:none;') + '">' +
+configGrid.gridSectionHtml(current, esc, subsectionLegendHtml) +
+configGrid.gridColorsSectionHtml(current, esc, subsectionLegendHtml) +
+'    </div>' +
 '    <div class="subsection" id="digitalSidesSection">' +
 '      <div class="field-label-row"><label>Side columns</label><button type="button" class="help-btn" onclick="toggleHelp(\'help-digitalSides\')">?</button></div>' +
 '      <div class="mode-btn-group" id="digitalSidesGroup">' +
@@ -977,8 +939,33 @@ configGrid.gridSectionHtml(current, esc, subsectionLegendHtml) +
 '      <div class="help tooltip-warning" id="digitalSidesTip" style="display:none;"></div>' +
 '      <div class="help" id="help-digitalSides" style="display:none;">Adds up to three complication rows on the left and/or right of the clock (Bar and Top layouts). The clock narrows to make room, so wide fonts allow only one side or none.</div>' +
 '    </div>' +
-
-'    <div class="field-label-row"><label for="cornerFont">Font</label><button type="button" class="help-btn" onclick="toggleHelp(\'help-cornerFont\')">?</button></div>' +
+'    <div class="checkbox-row" id="incompatibleSlotsRow" style="margin-top:12px;' + (platform.round ? 'display:none;' : '') + '">' +
+'      <input type="checkbox" id="incompatibleSlots" ' + (current.incompatibleSlots ? 'checked' : '') + ' onchange="onLayoutRefresh()">' +
+'      <label for="incompatibleSlots" style="margin:0;">Incompatible complications (may overlap the clock)</label>' +
+'      <button type="button" class="help-btn" onclick="toggleHelp(\'help-incompatibleSlots\')">?</button>' +
+'    </div>' +
+'    <div class="help" id="help-incompatibleSlots" style="display:none;">Lets the Grid layout also show the top-centre and bottom-centre complication lines, which sit on top of the grid characters.</div>' +
+'    <div id="showSecondsRow">' +
+'    <div class="checkbox-row subsection">' +
+'      <input type="checkbox" id="showSeconds" ' + secondsChecked + ' onchange="onShowSecondsChange()">' +
+'      <label for="showSeconds" style="margin:0;">Show seconds</label>' +
+'      <button type="button" class="help-btn" onclick="toggleHelp(\'help-showSeconds\')">?</button>' +
+'    </div>' +
+'    <div class="help" id="help-showSeconds" style="display:none;">Shows seconds on the Bar and Top clocks (not with Big or Grid layouts). Wide fonts fall back to hours and minutes.</div>' +
+'    </div>' +
+'    </div>' +
+'    <div class="anim-group"><div class="anim-group-title">Fonts</div>' +
+'    <div class="font-pair"><div class="font-col">' +
+'    <div class="subsection">' +
+'      <label for="clockFont">Clock font</label>' +
+'      <select id="clockFont" onchange="onClockFontChange()" style="display:none;">' + fontOptionsHtml(clockFontId, false) + '</select>' +
+'      <button type="button" class="font-picker-btn font-picker-trigger" id="clockFontTrigger" onclick="openFontPicker(\'clock\')">' +
+'        <span class="font-picker-preview" id="clockFontTriggerPreview"></span>' +
+'        <span class="font-picker-name" id="clockFontTriggerName"></span>' +
+'      </button>' +
+'    </div>' +
+'    </div><div class="font-col">' +
+'    <div class="field-label-row"><label for="cornerFont">Complication font</label><button type="button" class="help-btn" onclick="toggleHelp(\'help-cornerFont\')">?</button></div>' +
 
 '    <select id="cornerFont" onchange="onCornerFontChange()" style="display:none;">' + fontOptionsHtml(cornerFontId, false) + '</select>' +
 '    <button type="button" class="font-picker-btn font-picker-trigger" id="cornerFontTrigger" onclick="openFontPicker(\'cornerFont\')">' +
@@ -986,17 +973,15 @@ configGrid.gridSectionHtml(current, esc, subsectionLegendHtml) +
 '      <span class="font-picker-name" id="cornerFontTriggerName"></span>' +
 '    </button>' +
 '    <div class="help" id="help-cornerFont" style="display:none;">Sets the font used for complication text and the analog date.</div>' +
-
-'    <div class="subsection">' +
-'      <div class="field-label-row"><label>Outline for contrast (complications, Top clock, Big and Grid digits)</label><button type="button" class="help-btn" onclick="toggleHelp(\'help-outlineStyle\')">?</button></div>' +
-      modeButtonGroupHtml('outlineStyleGroup', 'outlineStyle', [
-        { value: '0', label: 'None' },
-        { value: '1', label: 'Thin' },
-        { value: '2', label: 'Thick' }
-      ], current.outlineStyle || '1', 'onOutlineStyleChange') +
+'    </div></div>' +
 '    </div>' +
-'    <div class="help" id="help-outlineStyle" style="display:none;">Adds an outline to complication text and icons, the Top clock, and the Big and Grid digits so they stay readable over the background. Thin is 1 px, Thick is 2 px. Big digits are outlined in the background colour.</div>' +
-
+'    <div class="anim-group"><div class="anim-group-title">Background and icons</div>' +
+'    <div>' +
+      subsectionLegendHtml('background', 'Background style', '', 'openRelocPopup(\'background\')') +
+'      <div class="subsection-body" id="subsec-background" style="display:none;">' +
+        configBackground.backgroundSectionHtml(current) +
+'      </div>' +
+'    </div>' +
 '    <div id="weatherIconStyleRow">' +
 '      <div class="field-label-row"><label>Icons style</label><button type="button" class="help-btn" onclick="toggleHelp(\'help-weatherIconStyle\')">?</button></div>' +
 '      <select id="weatherIconStyle" style="display:none;">' +
@@ -1010,84 +995,106 @@ configGrid.gridSectionHtml(current, esc, subsectionLegendHtml) +
 '      </button>' +
 '      <div class="help" id="help-weatherIconStyle" style="display:none;">Choose how weather and complication icons are drawn in complication slots.</div>' +
 '    </div>' +
-
-'    <div style="display:none;" id="slotDataStore">' +
-'      <select id="cornerTL">' + cornerContentOptionsHtml(current.cornerTL) + '</select>' +
-'      <input type="hidden" id="cornerTLColor" value="' + esc(current.cornerTLColor || '0') + '">' +
-'      <input type="hidden" id="cornerTLCustomPrims" value="' + esc(current.cornerTLCustomPrims || '') + '">' +
-'      <input type="hidden" id="cornerTLShake" value="' + (current.cornerTLShake === '1' ? '1' : '0') + '">' +
-'      <input type="hidden" id="cornerTLBigIcon" value="' + (current.cornerTLBigIcon === '1' ? '1' : '0') + '">' +
-'      <select id="cornerTR">' + cornerContentOptionsHtml(current.cornerTR) + '</select>' +
-'      <input type="hidden" id="cornerTRColor" value="' + esc(current.cornerTRColor || '0') + '">' +
-'      <input type="hidden" id="cornerTRCustomPrims" value="' + esc(current.cornerTRCustomPrims || '') + '">' +
-'      <input type="hidden" id="cornerTRShake" value="' + (current.cornerTRShake === '1' ? '1' : '0') + '">' +
-'      <input type="hidden" id="cornerTRBigIcon" value="' + (current.cornerTRBigIcon === '1' ? '1' : '0') + '">' +
-'      <select id="cornerBL">' + cornerContentOptionsHtml(current.cornerBL) + '</select>' +
-'      <input type="hidden" id="cornerBLColor" value="' + esc(current.cornerBLColor || '0') + '">' +
-'      <input type="hidden" id="cornerBLCustomPrims" value="' + esc(current.cornerBLCustomPrims || '') + '">' +
-'      <input type="hidden" id="cornerBLShake" value="' + (current.cornerBLShake === '1' ? '1' : '0') + '">' +
-'      <input type="hidden" id="cornerBLBigIcon" value="' + (current.cornerBLBigIcon === '1' ? '1' : '0') + '">' +
-'      <select id="cornerBR">' + cornerContentOptionsHtml(current.cornerBR) + '</select>' +
-'      <input type="hidden" id="cornerBRColor" value="' + esc(current.cornerBRColor || '0') + '">' +
-'      <input type="hidden" id="cornerBRCustomPrims" value="' + esc(current.cornerBRCustomPrims || '') + '">' +
-'      <input type="hidden" id="cornerBRShake" value="' + (current.cornerBRShake === '1' ? '1' : '0') + '">' +
-'      <input type="hidden" id="cornerBRBigIcon" value="' + (current.cornerBRBigIcon === '1' ? '1' : '0') + '">' +
-'      <select id="upperMiddleLine1Content">' + cornerContentOptionsHtml(current.upperMiddleLine1ContentAnalog) + '</select>' +
-'      <input type="hidden" id="upperMiddleLine1Color" value="' + esc(current.upperMiddleLine1ColorAnalog || '0') + '">' +
-'      <input type="hidden" id="upperMiddleLine1CustomPrims" value="' + esc(current.upperMiddleLine1CustomPrimsAnalog || '') + '">' +
-'      <input type="hidden" id="upperMiddleLine1Shake" value="' + (current.upperMiddleLine1Shake === '1' ? '1' : '0') + '">' +
-'      <input type="hidden" id="upperMiddleLine1BigIcon" value="' + (current.upperMiddleLine1BigIcon === '1' ? '1' : '0') + '">' +
-'      <select id="upperMiddleLine2Content">' + cornerContentOptionsHtml(current.upperMiddleLine2ContentAnalog) + '</select>' +
-'      <input type="hidden" id="upperMiddleLine2Color" value="' + esc(current.upperMiddleLine2ColorAnalog || '0') + '">' +
-'      <input type="hidden" id="upperMiddleLine2CustomPrims" value="' + esc(current.upperMiddleLine2CustomPrimsAnalog || '') + '">' +
-'      <input type="hidden" id="upperMiddleLine2Shake" value="' + (current.upperMiddleLine2Shake === '1' ? '1' : '0') + '">' +
-'      <input type="hidden" id="upperMiddleLine2BigIcon" value="' + (current.upperMiddleLine2BigIcon === '1' ? '1' : '0') + '">' +
-'      <select id="bottomMiddleLine1Content">' + cornerContentOptionsHtml(current.bottomMiddleLine1ContentAnalog) + '</select>' +
-'      <input type="hidden" id="bottomMiddleLine1Color" value="' + esc(current.bottomMiddleLine1ColorAnalog || '0') + '">' +
-'      <input type="hidden" id="bottomMiddleLine1CustomPrims" value="' + esc(current.bottomMiddleLine1CustomPrimsAnalog || '') + '">' +
-'      <input type="hidden" id="bottomMiddleLine1Shake" value="' + (current.bottomMiddleLine1Shake === '1' ? '1' : '0') + '">' +
-'      <input type="hidden" id="bottomMiddleLine1BigIcon" value="' + (current.bottomMiddleLine1BigIcon === '1' ? '1' : '0') + '">' +
-'      <select id="bottomMiddleLine2Content">' + cornerContentOptionsHtml(current.bottomMiddleLine2Content) + '</select>' +
-'      <input type="hidden" id="bottomMiddleLine2Color" value="' + esc(current.bottomMiddleLine2Color || '0') + '">' +
-'      <input type="hidden" id="bottomMiddleLine2CustomPrims" value="' + esc(current.bottomMiddleLine2CustomPrims || '') + '">' +
-'      <input type="hidden" id="bottomMiddleLine2Shake" value="' + (current.bottomMiddleLine2Shake === '1' ? '1' : '0') + '">' +
-'      <input type="hidden" id="bottomMiddleLine2BigIcon" value="' + (current.bottomMiddleLine2BigIcon === '1' ? '1' : '0') + '">' +
-'      <select id="middleLeftLine1Content">' + cornerContentOptionsHtml(current.middleLeftLine1ContentAnalog) + '</select>' +
-'      <input type="hidden" id="middleLeftLine1Color" value="' + esc(current.middleLeftLine1ColorAnalog || '0') + '">' +
-'      <input type="hidden" id="middleLeftLine1CustomPrims" value="' + esc(current.middleLeftLine1CustomPrimsAnalog || '') + '">' +
-'      <input type="hidden" id="middleLeftLine1Shake" value="' + (current.middleLeftLine1Shake === '1' ? '1' : '0') + '">' +
-'      <input type="hidden" id="middleLeftLine1BigIcon" value="' + (current.middleLeftLine1BigIcon === '1' ? '1' : '0') + '">' +
-'      <select id="middleLeftLine2Content">' + cornerContentOptionsHtml(current.middleLeftLine2ContentAnalog) + '</select>' +
-'      <input type="hidden" id="middleLeftLine2Color" value="' + esc(current.middleLeftLine2ColorAnalog || '0') + '">' +
-'      <input type="hidden" id="middleLeftLine2CustomPrims" value="' + esc(current.middleLeftLine2CustomPrimsAnalog || '') + '">' +
-'      <input type="hidden" id="middleLeftLine2Shake" value="' + (current.middleLeftLine2Shake === '1' ? '1' : '0') + '">' +
-'      <input type="hidden" id="middleLeftLine2BigIcon" value="' + (current.middleLeftLine2BigIcon === '1' ? '1' : '0') + '">' +
-'      <select id="middleRightLine1Content">' + cornerContentOptionsHtml(current.middleRightLine1ContentAnalog) + '</select>' +
-'      <input type="hidden" id="middleRightLine1Color" value="' + esc(current.middleRightLine1ColorAnalog || '0') + '">' +
-'      <input type="hidden" id="middleRightLine1CustomPrims" value="' + esc(current.middleRightLine1CustomPrimsAnalog || '') + '">' +
-'      <input type="hidden" id="middleRightLine1Shake" value="' + (current.middleRightLine1Shake === '1' ? '1' : '0') + '">' +
-'      <input type="hidden" id="middleRightLine1BigIcon" value="' + (current.middleRightLine1BigIcon === '1' ? '1' : '0') + '">' +
-'      <select id="middleRightLine2Content">' + cornerContentOptionsHtml(current.middleRightLine2ContentAnalog) + '</select>' +
-'      <input type="hidden" id="middleRightLine2Color" value="' + esc(current.middleRightLine2ColorAnalog || '0') + '">' +
-'      <input type="hidden" id="middleRightLine2CustomPrims" value="' + esc(current.middleRightLine2CustomPrimsAnalog || '') + '">' +
-'      <input type="hidden" id="middleRightLine2Shake" value="' + (current.middleRightLine2Shake === '1' ? '1' : '0') + '">' +
-'      <input type="hidden" id="middleRightLine2BigIcon" value="' + (current.middleRightLine2BigIcon === '1' ? '1' : '0') + '">' +
+'    <div class="subsection">' +
+'      <div class="field-label-row"><label>Text outline (legibility)</label><button type="button" class="help-btn" onclick="toggleHelp(\'help-outlineStyle\')">?</button></div>' +
+      modeButtonGroupHtml('outlineStyleGroup', 'outlineStyle', [
+        { value: '0', label: 'None' },
+        { value: '1', label: 'Thin' },
+        { value: '2', label: 'Thick' }
+      ], current.outlineStyle || '1', 'onOutlineStyleChange') +
 '    </div>' +
-
+'    <div class="help" id="help-outlineStyle" style="display:none;">Draws an outline around text, icons and digits on the watch face so they stay readable over the background. Thin is 1 px, Thick is 2 px. The outline takes extra drawing time, so it uses a little more battery when enabled. This is the same setting in the Style and Complications sections.</div>' +
+'    </div>' +
+'    <div class="anim-group"><div class="anim-group-title">Complication data</div>' +
 '    <div class="subsection">' +
 '      <div class="field-label-row"><label for="stepGoal">Daily step goal (used by "Step goal %")</label><button type="button" class="help-btn" onclick="toggleHelp(\'help-stepGoal\')">?</button></div>' +
 '      <input type="number" id="stepGoal" min="1000" max="60000" step="500" value="' + esc(current.stepGoal || '10000') + '">' +
 '      <div class="help" id="help-stepGoal" style="display:none;">Sets the step target used by the Steps complication.</div>' +
 '    </div>' +
-
 '    <div class="field-label-row" style="margin-top:12px;"><button type="button" class="secondary-btn" id="loadPrefFeaturesBtn" onclick="loadPreferredFeatures()">Load user preferences</button><button type="button" class="help-btn" onclick="toggleHelp(\'help-loadPrefFeatures\')">?</button></div>' +
 '    <div class="help" id="help-loadPrefFeatures" style="display:none;">Fills Upper-middle line 2, Bottom-middle line 1 and the first line on the left and on the right with the readings you chose in the Pebble app (Settings &rarr; Plugins &rarr; Complications), in that order. They replace what those four slots show now; the change is only kept when you save.</div>' +
 '    <div class="help" id="prefFeaturesStatus" style="display:none;"></div>' +
+'    </div>' +
+'    <div style="display:none;" id="slotDataStore">' +
+'      <select id="cornerTL">' + cornerContentOptionsHtml(current.cornerTL) + '</select>' +
+'      <input type="hidden" id="cornerTLColor" value="' + esc(current.cornerTLColor || '0') + '">' +
+'      <input type="hidden" id="cornerTLCustomPrims" value="' + esc(current.cornerTLCustomPrims || '') + '">' +
+'      <input type="hidden" id="cornerTLShake" value="' + (current.cornerTLShake === '1' ? '1' : '0') + '">' +
+'      <input type="hidden" id="cornerTLIconRow" value="' + (current.cornerTLIconRow === '1' ? '1' : (current.cornerTLIconRow === '0' ? '0' : '')) + '">' +
+'      <input type="hidden" id="cornerTLBigIcon" value="' + (current.cornerTLBigIcon === '1' ? '1' : '0') + '">' +
+'      <select id="cornerTR">' + cornerContentOptionsHtml(current.cornerTR) + '</select>' +
+'      <input type="hidden" id="cornerTRColor" value="' + esc(current.cornerTRColor || '0') + '">' +
+'      <input type="hidden" id="cornerTRCustomPrims" value="' + esc(current.cornerTRCustomPrims || '') + '">' +
+'      <input type="hidden" id="cornerTRShake" value="' + (current.cornerTRShake === '1' ? '1' : '0') + '">' +
+'      <input type="hidden" id="cornerTRIconRow" value="' + (current.cornerTRIconRow === '1' ? '1' : (current.cornerTRIconRow === '0' ? '0' : '')) + '">' +
+'      <input type="hidden" id="cornerTRBigIcon" value="' + (current.cornerTRBigIcon === '1' ? '1' : '0') + '">' +
+'      <select id="cornerBL">' + cornerContentOptionsHtml(current.cornerBL) + '</select>' +
+'      <input type="hidden" id="cornerBLColor" value="' + esc(current.cornerBLColor || '0') + '">' +
+'      <input type="hidden" id="cornerBLCustomPrims" value="' + esc(current.cornerBLCustomPrims || '') + '">' +
+'      <input type="hidden" id="cornerBLShake" value="' + (current.cornerBLShake === '1' ? '1' : '0') + '">' +
+'      <input type="hidden" id="cornerBLIconRow" value="' + (current.cornerBLIconRow === '1' ? '1' : (current.cornerBLIconRow === '0' ? '0' : '')) + '">' +
+'      <input type="hidden" id="cornerBLBigIcon" value="' + (current.cornerBLBigIcon === '1' ? '1' : '0') + '">' +
+'      <select id="cornerBR">' + cornerContentOptionsHtml(current.cornerBR) + '</select>' +
+'      <input type="hidden" id="cornerBRColor" value="' + esc(current.cornerBRColor || '0') + '">' +
+'      <input type="hidden" id="cornerBRCustomPrims" value="' + esc(current.cornerBRCustomPrims || '') + '">' +
+'      <input type="hidden" id="cornerBRShake" value="' + (current.cornerBRShake === '1' ? '1' : '0') + '">' +
+'      <input type="hidden" id="cornerBRIconRow" value="' + (current.cornerBRIconRow === '1' ? '1' : (current.cornerBRIconRow === '0' ? '0' : '')) + '">' +
+'      <input type="hidden" id="cornerBRBigIcon" value="' + (current.cornerBRBigIcon === '1' ? '1' : '0') + '">' +
+'      <select id="upperMiddleLine1Content">' + cornerContentOptionsHtml(current.upperMiddleLine1ContentAnalog) + '</select>' +
+'      <input type="hidden" id="upperMiddleLine1Color" value="' + esc(current.upperMiddleLine1ColorAnalog || '0') + '">' +
+'      <input type="hidden" id="upperMiddleLine1CustomPrims" value="' + esc(current.upperMiddleLine1CustomPrimsAnalog || '') + '">' +
+'      <input type="hidden" id="upperMiddleLine1Shake" value="' + (current.upperMiddleLine1Shake === '1' ? '1' : '0') + '">' +
+'      <input type="hidden" id="upperMiddleLine1IconRow" value="' + (current.upperMiddleLine1IconRow === '1' ? '1' : (current.upperMiddleLine1IconRow === '0' ? '0' : '')) + '">' +
+'      <input type="hidden" id="upperMiddleLine1BigIcon" value="' + (current.upperMiddleLine1BigIcon === '1' ? '1' : '0') + '">' +
+'      <select id="upperMiddleLine2Content">' + cornerContentOptionsHtml(current.upperMiddleLine2ContentAnalog) + '</select>' +
+'      <input type="hidden" id="upperMiddleLine2Color" value="' + esc(current.upperMiddleLine2ColorAnalog || '0') + '">' +
+'      <input type="hidden" id="upperMiddleLine2CustomPrims" value="' + esc(current.upperMiddleLine2CustomPrimsAnalog || '') + '">' +
+'      <input type="hidden" id="upperMiddleLine2Shake" value="' + (current.upperMiddleLine2Shake === '1' ? '1' : '0') + '">' +
+'      <input type="hidden" id="upperMiddleLine2IconRow" value="' + (current.upperMiddleLine2IconRow === '1' ? '1' : (current.upperMiddleLine2IconRow === '0' ? '0' : '')) + '">' +
+'      <input type="hidden" id="upperMiddleLine2BigIcon" value="' + (current.upperMiddleLine2BigIcon === '1' ? '1' : '0') + '">' +
+'      <select id="bottomMiddleLine1Content">' + cornerContentOptionsHtml(current.bottomMiddleLine1ContentAnalog) + '</select>' +
+'      <input type="hidden" id="bottomMiddleLine1Color" value="' + esc(current.bottomMiddleLine1ColorAnalog || '0') + '">' +
+'      <input type="hidden" id="bottomMiddleLine1CustomPrims" value="' + esc(current.bottomMiddleLine1CustomPrimsAnalog || '') + '">' +
+'      <input type="hidden" id="bottomMiddleLine1Shake" value="' + (current.bottomMiddleLine1Shake === '1' ? '1' : '0') + '">' +
+'      <input type="hidden" id="bottomMiddleLine1IconRow" value="' + (current.bottomMiddleLine1IconRow === '1' ? '1' : (current.bottomMiddleLine1IconRow === '0' ? '0' : '')) + '">' +
+'      <input type="hidden" id="bottomMiddleLine1BigIcon" value="' + (current.bottomMiddleLine1BigIcon === '1' ? '1' : '0') + '">' +
+'      <select id="bottomMiddleLine2Content">' + cornerContentOptionsHtml(current.bottomMiddleLine2Content) + '</select>' +
+'      <input type="hidden" id="bottomMiddleLine2Color" value="' + esc(current.bottomMiddleLine2Color || '0') + '">' +
+'      <input type="hidden" id="bottomMiddleLine2CustomPrims" value="' + esc(current.bottomMiddleLine2CustomPrims || '') + '">' +
+'      <input type="hidden" id="bottomMiddleLine2Shake" value="' + (current.bottomMiddleLine2Shake === '1' ? '1' : '0') + '">' +
+'      <input type="hidden" id="bottomMiddleLine2IconRow" value="' + (current.bottomMiddleLine2IconRow === '1' ? '1' : (current.bottomMiddleLine2IconRow === '0' ? '0' : '')) + '">' +
+'      <input type="hidden" id="bottomMiddleLine2BigIcon" value="' + (current.bottomMiddleLine2BigIcon === '1' ? '1' : '0') + '">' +
+'      <select id="middleLeftLine1Content">' + cornerContentOptionsHtml(current.middleLeftLine1ContentAnalog) + '</select>' +
+'      <input type="hidden" id="middleLeftLine1Color" value="' + esc(current.middleLeftLine1ColorAnalog || '0') + '">' +
+'      <input type="hidden" id="middleLeftLine1CustomPrims" value="' + esc(current.middleLeftLine1CustomPrimsAnalog || '') + '">' +
+'      <input type="hidden" id="middleLeftLine1Shake" value="' + (current.middleLeftLine1Shake === '1' ? '1' : '0') + '">' +
+'      <input type="hidden" id="middleLeftLine1IconRow" value="' + (current.middleLeftLine1IconRow === '1' ? '1' : (current.middleLeftLine1IconRow === '0' ? '0' : '')) + '">' +
+'      <input type="hidden" id="middleLeftLine1BigIcon" value="' + (current.middleLeftLine1BigIcon === '1' ? '1' : '0') + '">' +
+'      <select id="middleLeftLine2Content">' + cornerContentOptionsHtml(current.middleLeftLine2ContentAnalog) + '</select>' +
+'      <input type="hidden" id="middleLeftLine2Color" value="' + esc(current.middleLeftLine2ColorAnalog || '0') + '">' +
+'      <input type="hidden" id="middleLeftLine2CustomPrims" value="' + esc(current.middleLeftLine2CustomPrimsAnalog || '') + '">' +
+'      <input type="hidden" id="middleLeftLine2Shake" value="' + (current.middleLeftLine2Shake === '1' ? '1' : '0') + '">' +
+'      <input type="hidden" id="middleLeftLine2IconRow" value="' + (current.middleLeftLine2IconRow === '1' ? '1' : (current.middleLeftLine2IconRow === '0' ? '0' : '')) + '">' +
+'      <input type="hidden" id="middleLeftLine2BigIcon" value="' + (current.middleLeftLine2BigIcon === '1' ? '1' : '0') + '">' +
+'      <select id="middleRightLine1Content">' + cornerContentOptionsHtml(current.middleRightLine1ContentAnalog) + '</select>' +
+'      <input type="hidden" id="middleRightLine1Color" value="' + esc(current.middleRightLine1ColorAnalog || '0') + '">' +
+'      <input type="hidden" id="middleRightLine1CustomPrims" value="' + esc(current.middleRightLine1CustomPrimsAnalog || '') + '">' +
+'      <input type="hidden" id="middleRightLine1Shake" value="' + (current.middleRightLine1Shake === '1' ? '1' : '0') + '">' +
+'      <input type="hidden" id="middleRightLine1IconRow" value="' + (current.middleRightLine1IconRow === '1' ? '1' : (current.middleRightLine1IconRow === '0' ? '0' : '')) + '">' +
+'      <input type="hidden" id="middleRightLine1BigIcon" value="' + (current.middleRightLine1BigIcon === '1' ? '1' : '0') + '">' +
+'      <select id="middleRightLine2Content">' + cornerContentOptionsHtml(current.middleRightLine2ContentAnalog) + '</select>' +
+'      <input type="hidden" id="middleRightLine2Color" value="' + esc(current.middleRightLine2ColorAnalog || '0') + '">' +
+'      <input type="hidden" id="middleRightLine2CustomPrims" value="' + esc(current.middleRightLine2CustomPrimsAnalog || '') + '">' +
+'      <input type="hidden" id="middleRightLine2Shake" value="' + (current.middleRightLine2Shake === '1' ? '1' : '0') + '">' +
+'      <input type="hidden" id="middleRightLine2IconRow" value="' + (current.middleRightLine2IconRow === '1' ? '1' : (current.middleRightLine2IconRow === '0' ? '0' : '')) + '">' +
+'      <input type="hidden" id="middleRightLine2BigIcon" value="' + (current.middleRightLine2BigIcon === '1' ? '1' : '0') + '">' +
+'    </div>' +
 '    </div>' +
 '  </fieldset>' +
 '  <fieldset>' +
     sectionLegendHtml('colors', 'Colors') +
 '    <div class="section-body" id="section-colors" style="display:none;">' +
+'    <div class="anim-group"><div class="anim-group-title">Day colors</div>' +
 '    <div class="checkbox-row" id="colorsAutoSchemeHint" style="margin-top:6px;">' +
 '      <input type="checkbox" id="dupBgAutoScheme" onchange="dupBgAutoSchemeChange(this.checked)">' +
 '      <label for="dupBgAutoScheme" style="margin:0;">Day/night colors from picture brightness</label>' +
@@ -1156,6 +1163,8 @@ configGrid.gridSectionHtml(current, esc, subsectionLegendHtml) +
 '        </div>' +
 '      </div>' +
 '    </div>' +
+'    </div>' +
+'    <div class="anim-group"><div class="anim-group-title">Night colors</div>' +
 '    <div class="checkbox-row subsection">' +
 '      <input type="checkbox" id="nightEnabled" ' + (current.nightEnabled ? 'checked' : '') + ' onchange="onNightToggle()">' +
 '      <label for="nightEnabled" style="margin:0;">Use different colors at night</label>' +
@@ -1192,6 +1201,7 @@ configGrid.gridSectionHtml(current, esc, subsectionLegendHtml) +
 '      <input type="hidden" id="nightCustomAccentValue" value="' + esc(current.nightCustomAccent || '255') + '">' +
 '    </div>' +
 '    <div class="help section-intro" onclick="toggleSectionIntro(this)">Battery and Moon phase are now pickable as Complications content below, with their own color style.</div>' +
+'    </div>' +
 '    </div>' +
 '  </fieldset>' +
 
@@ -1262,8 +1272,6 @@ configGrid.gridSectionHtml(current, esc, subsectionLegendHtml) +
 '    <div class="help" id="help-shakeLabelSeconds" style="display:none;">Sets how long complications that are shown only on shake (orange dashed border) stay visible after a shake.</div>' +
 '    </div>' +
 '    </div>' +
-
-'    </div>' +
 '  </fieldset>' +
 
 '  <fieldset>' +
@@ -1292,12 +1300,17 @@ configGrid.gridSectionHtml(current, esc, subsectionLegendHtml) +
     sectionLegendHtml('weather', 'Weather') +
 '    <div class="section-body" id="section-weather" style="display:none;">' +
 '    <div class="subsection"></div>' +
+'    <div class="anim-group"><div class="anim-group-title">Icons</div>' +
 '    <label>Icons style</label>' +
 '    <button type="button" class="font-picker-btn font-picker-trigger" id="weatherIconStyleTrigger2" onclick="openWeatherIconStylePicker()"></button>' +
 '    <div class="help">Same choice as in Complications.</div>' +
+'    </div>' +
+'    <div class="anim-group"><div class="anim-group-title">Weather data</div>' +
 '    <div class="help section-intro" onclick="toggleSectionIntro(this)">Cloud cover comes from the optional Modern extras plugin (Pebble app plugins).</div>' +
     configPlugins.weatherSourceHtml(current) +
 
+'    </div>' +
+'    <div class="anim-group"><div class="anim-group-title">Units</div>' +
 '    <div class="field-label-row"><label style="margin-top:10px;">Temperature unit</label><button type="button" class="help-btn" onclick="toggleHelp(\'help-tempUnit\')">?</button></div>' +
       modeButtonGroupHtml('tempUnitGroup', 'tempUnit', [
         { value: 'C', label: '\u00b0C' },
@@ -1334,18 +1347,22 @@ configGrid.gridSectionHtml(current, esc, subsectionLegendHtml) +
 '    <div class="help" id="prefUnitsStatus" style="display:none;"></div>' +
 
 '    </div>' +
+'    </div>' +
 '  </fieldset>' +
 
 '  <fieldset>' +
     sectionLegendHtml('updates', 'Updates') +
 '    <div class="section-body" id="section-updates" style="display:none;">' +
 '    <div class="subsection"></div>' +
+'    <div class="anim-group"><div class="anim-group-title">Battery saver</div>' +
 '    <div class="checkbox-row">' +
 '      <input type="checkbox" id="batterySaverEnabled" ' + (current.batterySaverEnabled ? 'checked' : '') + '>' +
 '      <label for="batterySaverEnabled" style="margin:0;">Preserve battery when watch is not in use</label>' +
 '      <button type="button" class="help-btn" onclick="toggleHelp(\'help-batterySaverEnabled\')">?</button>' +
 '    </div>' +
 '    <div class="help" id="help-batterySaverEnabled" style="display:none;">After 2 hours without interaction the watch shows "Zzz": all animations are off (clock, complications, icons, shake) and the clock and complications update only every 5 minutes (no seconds); after 4 hours it shows "Zzzzzzz" and updates only every 15 minutes. Shake the watch to leave battery saver, it wakes up immediately.</div>' +
+'    </div>' +
+'    <div class="anim-group"><div class="anim-group-title">Refresh</div>' +
 '    <div class="slider-row">' +
 '      <div class="field-label-row"><label for="updateMins">Refresh interval <span class="val" id="updateMinsVal">' + esc(current.updateMins) + ' min</span></label><button type="button" class="help-btn" onclick="toggleHelp(\'help-updateMins\')">?</button></div>' +
 '      <div class="slider-with-buttons">' +
@@ -1361,10 +1378,13 @@ configGrid.gridSectionHtml(current, esc, subsectionLegendHtml) +
 '    </div>' +
 '    <div class="help" id="help-forceRefresh" style="display:none;">Fetches fresh data now instead of waiting for the normal refresh interval.</div>' +
 
+'    </div>' +
+'    <div class="anim-group"><div class="anim-group-title">Service status</div>' +
 '    <div class="field-label-row" style="margin-top:14px;"><label style="margin:0;">Service status</label><button type="button" class="help-btn" onclick="toggleHelp(\'help-serviceStatus\')">?</button></div>' +
 '    <div class="help" id="help-serviceStatus" style="display:none;">Shows the recent result of each data service. Tap a warning or error for details.</div>' +
       serviceStatusRowsHtml(current) +
 '    <input type="hidden" id="serviceLogsJson" value="' + esc(JSON.stringify(current.serviceLogs || {})) + '">' +
+'    </div>' +
 '    </div>' +
 '  </fieldset>' +
 
@@ -1373,6 +1393,7 @@ configGrid.gridSectionHtml(current, esc, subsectionLegendHtml) +
 '    <div class="section-body" id="section-other" style="display:none;">' +
 '    <div class="subsection"></div>' +
 
+'    <div class="anim-group"><div class="anim-group-title">Hourly indications</div>' +
 '    <label>Hourly indications</label>' +
       verticalButtonGroupHtml('hourlyVibeModeGroup', 'hourlyVibeMode', [
         { value: '0', label: 'Off' },
@@ -1436,6 +1457,8 @@ configGrid.gridSectionHtml(current, esc, subsectionLegendHtml) +
 '    <div class="help" id="help-hourlyVibeOverrideQuiet" style="display:none;">When enabled, hourly vibrations continue during Quiet Time.</div>'
     ) : '') +
 
+'    </div>' +
+'    <div class="anim-group"><div class="anim-group-title">Bluetooth connection</div>' +
 '    <div class="field-label-row"><label style="margin-top:16px;">Vibrate when Bluetooth connection is lost</label><button type="button" class="help-btn" onclick="toggleHelp(\'help-btLostVibe\')">?</button></div>' +
       verticalButtonGroupHtml('btLostVibeGroup', 'btLostVibe', [
         { value: '0', label: 'Off' },
@@ -1451,6 +1474,7 @@ configGrid.gridSectionHtml(current, esc, subsectionLegendHtml) +
 '    <div class="help" id="help-btLostBeep" style="display:none;">Beeps once when the watch loses its connection to the phone. Needs a watch with a speaker; silent during Quiet Time.</div>'
 ) : '    <input type="hidden" id="btLostBeep" value="' + esc(current.btLostBeep || '0') + '">') +
 
+'    </div>' +
 '    </div>' +
 '  </fieldset>' +
 
@@ -2415,6 +2439,30 @@ configPluginStyles.script() +
 '  document.getElementById("slotEditOddRow").style.display = has ? "flex" : "none";' +
 '  if (!has) document.getElementById("slotEditOdd").checked = false;' +
 '}' +
+'var ICON_ROW_PARTNER = { upperMiddleLine1: "upperMiddleLine2", upperMiddleLine2: "upperMiddleLine1", bottomMiddleLine1: "bottomMiddleLine2", bottomMiddleLine2: "bottomMiddleLine1", middleLeftLine1: "middleLeftLine2", middleLeftLine2: "middleLeftLine1", middleRightLine1: "middleRightLine2", middleRightLine2: "middleRightLine1" };' +
+'var ICON_ROW_AUTO = { middleLeftLine1: 1, middleLeftLine2: 1, middleRightLine1: 1, middleRightLine2: 1 };' +
+'function iconRowFreeRow(slotKey) {' +
+'  var partner = ICON_ROW_PARTNER[slotKey];' +
+'  if (!partner) return "Corner complications have no free row beside them.";' +
+'  if (SCREEN_ROUND && ICON_ROW_AUTO[slotKey]) return "";' +
+'  var pc = document.getElementById(SLOT_DEFS[partner].contentId).value;' +
+'  if (pc === "" || pc === "0") return "";' +
+'  return "The neighbouring complication fills the row above or below.";' +
+'}' +
+'function iconRowEditorLoad(slotKey) {' +
+'  var box = document.getElementById("slotEditIconRow"), note = document.getElementById("slotEditIconRowNote");' +
+'  var raw = document.getElementById(slotKey + "IconRow").value;' +
+'  var why = iconRowFreeRow(slotKey);' +
+'  box.checked = raw === "1" || (raw === "" && SCREEN_ROUND && !!ICON_ROW_AUTO[slotKey]);' +
+'  box.disabled = !!why;' +
+'  if (why) box.checked = false;' +
+'  note.textContent = why; note.style.display = why ? "" : "none";' +
+'  box.parentNode.style.opacity = why ? "0.45" : "1";' +
+'}' +
+'function iconRowEditorSave(slotKey) {' +
+'  var box = document.getElementById("slotEditIconRow");' +
+'  document.getElementById(slotKey + "IconRow").value = box.disabled ? "0" : (box.checked ? "1" : "0");' +
+'}' +
 'function openSlotEditor(slotKey) {' +
 '  syncDupControls();' +
 '  window.setTimeout(refreshSlotExtrasWarn, 50);' +
@@ -2439,6 +2487,7 @@ configPluginStyles.script() +
 '  composerOpen(def);' +
 '  document.getElementById("slotEditShake").checked = document.getElementById(slotKey + "Shake").value === "1";' +
 '  document.getElementById("slotEditBigIcon").checked = document.getElementById(slotKey + "BigIcon").value === "1";' +
+'  iconRowEditorLoad(slotKey);' +
 '  slotEditOddUpdate();' +
 '  permissionWarningUpdate();' +
 '  document.getElementById("slotEditOdd").checked = oddOn && !!BASE_TO_ODD[contentVal];' +
@@ -2458,6 +2507,7 @@ configPluginStyles.script() +
 '  document.getElementById(def.colorId).value = String(SLOT_EDITOR_DRAFT_COLOR);' +
 '  document.getElementById(CURRENT_SLOT_KEY + "Shake").value = document.getElementById("slotEditShake").checked ? "1" : "0";' +
 '  document.getElementById(CURRENT_SLOT_KEY + "BigIcon").value = document.getElementById("slotEditBigIcon").checked ? "1" : "0";' +
+'  iconRowEditorSave(CURRENT_SLOT_KEY);' +
 '  if (def.customPrimsId) {' +
 '    var committed = composerCommitValue();' +
 '    if (committed === null) return;' +
@@ -2613,6 +2663,7 @@ configPluginStyles.script() +
 '    document.getElementById(clearIds[ci] + "CustomPrims").value = "";' +
 '    document.getElementById(clearIds[ci] + "Shake").value = "0";' +
 '    document.getElementById(clearIds[ci] + "BigIcon").value = "0";' +
+'    document.getElementById(clearIds[ci] + "IconRow").value = "";' +
 '  }' +
 '  if (!avail.left) {' +
 '    document.getElementById("middleLeftLine1Content").value = "0";' +
@@ -2621,8 +2672,10 @@ configPluginStyles.script() +
 '    document.getElementById("middleLeftLine2CustomPrims").value = "";' +
 '    document.getElementById("middleLeftLine1Shake").value = "0";' +
 '    document.getElementById("middleLeftLine1BigIcon").value = "0";' +
+'    document.getElementById("middleLeftLine1IconRow").value = "";' +
 '    document.getElementById("middleLeftLine2Shake").value = "0";' +
 '    document.getElementById("middleLeftLine2BigIcon").value = "0";' +
+'    document.getElementById("middleLeftLine2IconRow").value = "";' +
 '  }' +
 '  if (!avail.right) {' +
 '    document.getElementById("middleRightLine1Content").value = "0";' +
@@ -2631,8 +2684,10 @@ configPluginStyles.script() +
 '    document.getElementById("middleRightLine2CustomPrims").value = "";' +
 '    document.getElementById("middleRightLine1Shake").value = "0";' +
 '    document.getElementById("middleRightLine1BigIcon").value = "0";' +
+'    document.getElementById("middleRightLine1IconRow").value = "";' +
 '    document.getElementById("middleRightLine2Shake").value = "0";' +
 '    document.getElementById("middleRightLine2BigIcon").value = "0";' +
+'    document.getElementById("middleRightLine2IconRow").value = "";' +
 '  }' +
 '}' +
 'function setPreviewThumbnail(elId, html) {' +
@@ -2640,7 +2695,7 @@ configPluginStyles.script() +
 '  if (!el || el.innerHTML === html) return;' +
 '  el.innerHTML = html;' +
 '}' +
-'var PRESET_SCOPE_IDS = ["section-style", "section-colors", "section-corners", "section-animation"];' +
+'var PRESET_SCOPE_IDS = ["section-style", "section-colors", "section-animation"];' +
 // Style controls that live in popups outside those sections (so the scan above never sees them).
 'var PRESET_EXTRA_IDS = [];' +
 'function collectStyleCornersJson() {' +
@@ -3008,9 +3063,10 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 '     { n: "Typewriter", d: "The whole grid is deleted with backspace from the last cell, then typed again from the first at uneven speed; the cursor jumps to the next row like a carriage return, blinks when idle and disappears at the end. No extra RAM; works on every watch." },' +
 '     { n: "Rainbow flow", d: "A diagonal front crosses each character and recolours it from a scrolling rainbow before it settles to the new one. Colour watches; keeps outlines. Uses ~12 KB of RAM while it runs." },' +
 '     { n: "Pop burst", d: "The old character swells and bursts away in a dither of dots, then the new one pops out of nothing with a little overshoot. Colour watches; keeps outlines. Uses ~12 KB of RAM while it runs." },' +
-'     { n: "Matrix digital rain", d: "Matrix style: a bright head falls through every thin column of each character, leaving the new character behind in fading green. Colour watches; keeps outlines. Uses ~12 KB of RAM while it runs." },' +
+'     { n: "Digital rain", d: "Matrix style: a bright head falls through every thin column of each character, leaving the new character behind in fading green. Colour watches; keeps outlines. Uses ~12 KB of RAM while it runs." },' +
 '     { n: "Water ripple", d: "A ring spreads from the middle of each cell: inside it the new character, along it the pixels wobble sideways. Colour watches; keeps outlines. Uses ~12 KB of RAM while it runs." },' +
-'     { n: "LED dots", d: "Each character becomes a matrix of tiny LEDs that shrink and go dark, then the new character lights up from small dots. Colour watches; keeps outlines. Uses ~12 KB of RAM while it runs." }]];' +
+'     { n: "LED dots", d: "Each character becomes a matrix of tiny LEDs that shrink and go dark, then the new character lights up from small dots. Colour watches; keeps outlines. Uses ~12 KB of RAM while it runs." },'+
+'     { n: "Matrix effect", d: "Green glyphs rain over the whole screen like in the film. Heads fall column by column, leave a fading trail of changing characters and reveal the new time behind them. Colour watches; uses a little more battery while it runs." }]];' +
 '})();' +
 'function clockAnimStylesArray() {' +
 '  var parts = String(document.getElementById("clockAnimStyles").value || "").split(",");' +
@@ -3051,7 +3107,8 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 '  var list = CLOCK_ANIM_STYLES[li];' +
 '  var cur = clockAnimStylesArray()[li];' +
 '  var html = \'<option value="-1"\' + (cc.checked ? "" : " selected") + ">Off</option>";' +
-'  for (var i = 0; i < list.length; i++) html += \'<option value="\' + i + \'"\' + (cc.checked && i === cur ? " selected" : "") + ">" + list[i].n + "</option>";' +
+'  html += \'<option disabled>\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500</option>\';' +
+'  for (var i = 0; i < list.length; i++) { html += \'<option value="\' + i + \'"\' + (cc.checked && i === cur ? " selected" : "") + ">" + list[i].n + "</option>"; if (i === 0) html += \'<option disabled>\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500</option>\'; }' +
 '  sel.innerHTML = html;' +
 '  sel.value = cc.checked ? String(cur) : "-1";' +
 '  document.getElementById("clockAnimStyleNote").textContent = list[cur].d;' +
@@ -3125,6 +3182,7 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 '}' +
 'function onOutlineStyleChange(val) {' +
 '  selectModeButton("outlineStyleGroup", "outlineStyle", val);' +
+'  var g2 = document.getElementById("outlineStyleGroup2"); if (g2) { var b2 = g2.getElementsByClassName("mode-btn"); for (var k = 0; k < b2.length; k++) b2[k].className = "mode-btn" + (b2[k].getAttribute("data-value") === val ? " active" : ""); }' +
 '  updatePreview();' +
 '}' +
 'function roundTimeInputToHour(el) {' +
@@ -3613,7 +3671,44 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 '  if (scheme !== "night") updatePreview();' +
 '}' +
 'var RP = { kind: "", snap: null, home: null, next: null, extra: null };' +
-'var RP_TITLES = { background: "Background style", grid: "Grid contents" };' +
+'var RP_TITLES = { background: "Background style", grid: "Grid contents", gridcolors: "Grid row colors" };' +
+'var GC_ROLE_NAMES = ["Main", "Accent", "Background", "Custom"];' +
+'function gridColorHex(r) {' +
+'  var role = parseInt(document.getElementById("gridColor" + r).value, 10) || 0;' +
+'  var colors = (typeof plainPreviewColors === "function") ? plainPreviewColors() : null;' +
+'  if (role === 3) return hexFromByte(parseInt(document.getElementById("gridCustom" + r).value, 10) & 255);' +
+'  if (!colors) return "#ffffff";' +
+'  return role === 1 ? colors.accent : (role === 2 ? colors.bg : colors.text);' +
+'}' +
+'function gridColorsRefresh() {' +
+'  var names = [];' +
+'  for (var r = 0; r < 4; r++) {' +
+'    var role = parseInt(document.getElementById("gridColor" + r).value, 10) || 0;' +
+'    var btns = document.getElementById("gcGroup-" + r).getElementsByClassName("mode-btn");' +
+'    for (var k = 0; k < btns.length; k++) btns[k].className = "mode-btn" + (parseInt(btns[k].getAttribute("data-value"), 10) === role ? " active" : "");' +
+'    document.getElementById("gcCustomRow-" + r).style.display = role === 3 ? "" : "none";' +
+'    document.getElementById("gcCustomInput-" + r).value = hexFromByte(parseInt(document.getElementById("gridCustom" + r).value, 10) & 255);' +
+'    names.push(GC_ROLE_NAMES[role]);' +
+'  }' +
+'  try { setSubsubheaderText("gridcolors", names.join(" \u00b7 ")); } catch (e) { }' +
+'  var cv = document.getElementById("gridColorsThumbCanvas");' +
+'  if (cv) {' +
+'    var ctx = cv.getContext("2d"), S = cv.width, h = S / 4;' +
+'    ctx.clearRect(0, 0, S, S);' +
+'    for (var y = 0; y < 4; y++) { ctx.fillStyle = gridColorHex(y); ctx.fillRect(4, y * h + 3, S - 8, h - 6); }' +
+'  }' +
+'}' +
+'function gridColorPick(r, role) {' +
+'  document.getElementById("gridColor" + r).value = String(role);' +
+'  gridColorsRefresh();' +
+'  updatePreview();' +
+'}' +
+'function gridCustomPick(r) {' +
+'  var hex = document.getElementById("gcCustomInput-" + r).value;' +
+'  document.getElementById("gridCustom" + r).value = String(hexToByte(hex));' +
+'  gridColorsRefresh();' +
+'  updatePreview();' +
+'}' +
 // These two popups reuse the section\'s own controls: the body is moved into the popup while it is open (so every id and handler keeps working) and back on close.
 'function rpControls(root) { return root.querySelectorAll("input[id], select[id], textarea[id]"); }' +
 'function rpTake(kind) {' +
@@ -3656,7 +3751,8 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 '  body.scrollTop = 0;' +
 '  document.getElementById("relocModal").setAttribute("data-kind", kind);' +
 '  document.getElementById("relocModal").className = "modal-overlay open";' +
-'  if (kind === "grid") gridWheelsInit();' + // the wheels need their on-screen width, so they are positioned after the popup is visible
+'  if (kind === "grid") gridWheelsInit();' +
+'  if (kind === "gridcolors") gridColorsRefresh();' + // the wheels need their on-screen width, so they are positioned after the popup is visible
 '  updatePreview();' +
 '}' +
 'function rpClose() {' +
@@ -3873,12 +3969,12 @@ require('./config/config-runtime') +
 '}' +
 'function refreshAllSectionSubheaders() {' +
 '  try { setSubheaderText("examples", EXAMPLE_STYLE_COUNT + " styles available"); } catch (e) {}' +
-'  try { setSubheaderText("style", computeStyleSubheader()); } catch (e) {}' +
+'  try { setSubheaderText("style", computeStyleSubheader() + " \u00b7 " + computeFeaturesSubheader()); } catch (e) {}' +
 '  try { refreshBackgroundSubsectionPreview(); } catch (e) {}' +
 '  try { gridRefreshThumb(); } catch (e) {}' +
+'  try { gridColorsRefresh(); } catch (e) {}' +
 '  try { refreshBorderSubsectionPreview(); } catch (e) {}' +
 '  try { setSubheaderHtml("colors", computeColorsSubheaderHtml()); } catch (e) {}' +
-'  try { setSubheaderText("corners", computeFeaturesSubheader()); } catch (e) {}' +
 '  try { setSubheaderText("animation", computeAnimationSubheader()); } catch (e) {}' +
 '  try { setSubheaderText("presets", computePresetsSubheader()); } catch (e) {}' +
 '  try { setSubheaderText("weather", computeWeatherSubheader()); } catch (e) {}' +

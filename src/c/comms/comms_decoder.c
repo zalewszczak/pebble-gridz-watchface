@@ -57,6 +57,7 @@ static const SimpleFieldMapping SIMPLE_FIELD_MAP[] = {
   { MK_SHOW_SECONDS, F_BOOL, offsetof(WatchData, show_seconds) },
   { MK_SHAKE_ONLY_MASK, F_U16, offsetof(WatchData, shake_only_mask) },
   { MK_BIG_ICON_MASK, F_U16, offsetof(WatchData, big_icon_mask) },
+  { MK_ICON_ROW_MASK, F_U16, offsetof(WatchData, icon_row_mask) },
   { MK_SHAKE_ANIM_MODE, F_U8, offsetof(WatchData, shake_anim_mode) },
   { MK_NIGHT_SCHEME_ENABLED, F_BOOL, offsetof(WatchData, night_scheme_enabled) },
 };
@@ -198,6 +199,14 @@ static const uint16_t SETTINGS_BLOB_OFFSETS[] = {
   offsetof(WatchData, grid_tz[1]),
   offsetof(WatchData, grid_tz[2]),
   offsetof(WatchData, grid_tz[3]),
+  offsetof(WatchData, grid_color[0]),
+  offsetof(WatchData, grid_color[1]),
+  offsetof(WatchData, grid_color[2]),
+  offsetof(WatchData, grid_color[3]),
+  offsetof(WatchData, grid_custom[0]),
+  offsetof(WatchData, grid_custom[1]),
+  offsetof(WatchData, grid_custom[2]),
+  offsetof(WatchData, grid_custom[3]),
 };
 
 // Consolidated settings fields: EDGE_LINE_COLOR_MODE is a fixed byte layout, COLORS is unpacked field-by-field.

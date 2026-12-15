@@ -46,6 +46,7 @@ static void set_cell(int idx, char c) {
 // step as a picture effect (tile_anim.h, colour watches), letter scramble just changes the character (any watch).
 #define STEP_MS_FLIP 90
 #define STEP_MS_LIGHT 70
+#define MATRIX_MS 2200   // the whole rain, every cell reveals while the heads pass it
 static bool s_anim_valid;
 static TileEngine *s_engine;
 static char s_from[GRID_CELLS];
@@ -89,6 +90,7 @@ static void tile_state(void *ctx, uint8_t cell, uint32_t elapsed_ms, TileState *
     case CLOCK_ANIM_GRID_RAIN: m = TILE_RAIN; break;
     case CLOCK_ANIM_GRID_RIPPLE: m = TILE_RIPPLE; break;
     case CLOCK_ANIM_GRID_LED: m = TILE_LED; break;
+    case CLOCK_ANIM_GRID_MATRIX: m = TILE_MATRIX; break;
     default: break;
   }
   out->mode = (started && !s.done) ? m : TILE_IDLE;
@@ -113,7 +115,15 @@ static void draw_cells(GContext *ctx, const char *chars) {
         graphics_draw_text(ctx, text, s_font, r, GTextOverflowModeFill, GTextAlignmentCenter, NULL);
       }
     }
-    graphics_context_set_text_color(ctx, main_color);
+    const int row = i / GRID_SIZE;
+    GColor fill = main_color;
+    switch (s_data->grid_color[row]) {
+      case 1: fill = accent_color; break;
+      case 2: fill = bg; break;
+      case 3: fill = (GColor){ .argb = s_data->grid_custom[row] }; break;
+      default: break;
+    }
+    graphics_context_set_text_color(ctx, fill);
     graphics_draw_text(ctx, text, s_font, s_cell_frame[i], GTextOverflowModeFill, GTextAlignmentCenter, NULL);
   }
 }
@@ -164,7 +174,12 @@ static void grid_panel_update(Layer *layer, GContext *ctx) {
   if (s_anim_valid && clock_anim_active()) {
     uint32_t el = clock_anim_elapsed_ms();
     if (s_anim_style == CLOCK_ANIM_GRID_TYPE) { draw_typewriter(ctx, el); return; }
-    if (s_engine) { tile_engine_draw(s_engine, ctx, el, el / 33); return; }
+    if (s_engine) {
+      tile_engine_draw(s_engine, ctx, el, el / 33);
+      if (s_anim_style == CLOCK_ANIM_GRID_MATRIX)   // the rain covers the whole screen, not just the digits
+        tile_matrix_overlay(ctx, (int32_t)(((uint64_t)el << 16) / MATRIX_MS), el / 33);
+      return;
+    }
     char chars[GRID_CELLS];
     for (int i = 0; i < GRID_CELLS; i++) {   // light: the character just changes
       bool started;
@@ -371,20 +386,21 @@ uint32_t grid_display_anim_begin(ClockAnimKind kind, const uint8_t prev[4], cons
   // Flip board, drum and scramble run each cell through a few random characters; the later styles do ONE effect
   // from the old to the new character (steps 0), a bit slower, and the cells follow each other faster.
   bool direct = tiles && style >= CLOCK_ANIM_GRID_DEAL;
-  s_step_ms = direct ? 420 : (tiles ? STEP_MS_FLIP : STEP_MS_LIGHT);
+  s_step_ms = style == CLOCK_ANIM_GRID_MATRIX && tiles ? MATRIX_MS : (direct ? 420 : (tiles ? STEP_MS_FLIP : STEP_MS_LIGHT));
   uint32_t end = 0, rank = 0;
   for (int i = 0; i < GRID_CELLS; i++) {
     char to = s_cell_text[i][0];
     bool changes = s_from[i] != to;
     s_steps[i] = direct ? 0 : (launch ? (uint8_t)(2 + ca_hash32((uint32_t)i * 31u + 5u) % 3u) : 2);
-    s_delay[i] = (uint16_t)((launch ? (uint32_t)i * (direct ? 60u : 100u) : rank * (direct ? 60u : 70u)));
+    s_delay[i] = style == CLOCK_ANIM_GRID_MATRIX ? 0 : (uint16_t)((launch ? (uint32_t)i * (direct ? 60u : 100u) : rank * (direct ? 60u : 70u)));
     if (changes) {
       rank++;
       uint32_t e = (uint32_t)s_delay[i] + (uint32_t)(s_steps[i] + 1) * s_step_ms;
       if (e > end) end = e;
     }
   }
-  if (end == 0) return 0;
+  if (end == 0 && !(style == CLOCK_ANIM_GRID_MATRIX && tiles)) return 0;
+  if (style == CLOCK_ANIM_GRID_MATRIX && tiles) end = MATRIX_MS;
   s_anim_valid = true;
   if (tiles) {
     // One tile per cell: the cell column wide, as tall as the font (disjoint from its neighbours).

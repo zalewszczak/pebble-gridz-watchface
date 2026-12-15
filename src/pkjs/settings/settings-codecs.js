@@ -413,6 +413,15 @@ function gridRowCode(i) {
   var v = parseInt(getSetting('CONFIG_GRID_ROW_' + i, String(i)), 10);
   return (v >= 0 && v <= 10) ? v : i;
 }
+// Grid row colour: 0 main, 1 accent, 2 background, 3 custom (gridCustomCode = a Pebble colour byte, white by default).
+function gridColorCode(i) {
+  var v = parseInt(getSetting('CONFIG_GRID_COLOR_' + i, '0'), 10);
+  return (v >= 0 && v <= 3) ? v : 0;
+}
+function gridCustomCode(i) {
+  var v = parseInt(getSetting('CONFIG_GRID_CUSTOM_' + i, '255'), 10);
+  return (v >= 0 && v <= 255) ? v : 255;
+}
 function gridTzCode(i) {
   var v = parseInt(getSetting('CONFIG_GRID_TZ_' + i, '0'), 10);
   return (v >= 0 && v <= 18) ? v : 0;
@@ -543,8 +552,33 @@ function bigIconMaskCode() {
   return mask;
 }
 
+var ICON_ROW_SETTINGS = [
+  'CONFIG_UPPER_MIDDLE_LINE1_ICON_ROW',
+  'CONFIG_UPPER_MIDDLE_LINE2_ICON_ROW',
+  'CONFIG_BOTTOM_MIDDLE_LINE1_ICON_ROW',
+  'CONFIG_BOTTOM_MIDDLE_LINE2_ICON_ROW',
+  'CONFIG_MIDDLE_LEFT_LINE1_ICON_ROW',
+  'CONFIG_MIDDLE_LEFT_LINE2_ICON_ROW',
+  'CONFIG_MIDDLE_RIGHT_LINE1_ICON_ROW',
+  'CONFIG_MIDDLE_RIGHT_LINE2_ICON_ROW',
+  'CONFIG_CORNER_TL_ICON_ROW',
+  'CONFIG_CORNER_TR_ICON_ROW',
+  'CONFIG_CORNER_BL_ICON_ROW',
+  'CONFIG_CORNER_BR_ICON_ROW',
+];
+// '' = automatic: on for the round watch's middle-left / middle-right rows (slots 4-7), which have always drawn their icon above / below the text
+function iconRowMaskCode() {
+  var mask = 0;
+  for (var i = 0; i < ICON_ROW_SETTINGS.length; i++) {
+    var v = getSetting(ICON_ROW_SETTINGS[i], '');
+    if (v === '1' || (v !== '0' && platform.round && i >= 4 && i <= 7)) mask |= (1 << i);
+  }
+  return mask;
+}
+
 module.exports = {
   shakeOnlyMaskCode: shakeOnlyMaskCode,
+  iconRowMaskCode: iconRowMaskCode,
   bigIconMaskCode: bigIconMaskCode,
   edgeCustomPrimsStrings: edgeCustomPrimsStrings,
   EDGE_CUSTOM_PRIMS_SLOTS: EDGE_CUSTOM_PRIMS_SLOTS,
@@ -695,6 +729,8 @@ module.exports = {
   clockAnimStyleCode: clockAnimStyleCode,
   gridRowCode: gridRowCode,
   gridTzCode: gridTzCode,
+  gridColorCode: gridColorCode,
+  gridCustomCode: gridCustomCode,
   clockAnimWhenCode: clockAnimWhenCode,
   clockAnimSpeedCode: clockAnimSpeedCode,
   clockAnimStylesList: clockAnimStylesList,

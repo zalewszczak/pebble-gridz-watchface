@@ -38,7 +38,6 @@ function cleanTz(v) {
 function gridSectionHtml(current, esc, legendHtml) {
   var html = legendHtml('grid', 'Grid contents', '<canvas id="gridThumbCanvas" width="68" height="68"></canvas>', 'openRelocPopup(\'grid\')');
   html += '<div class="subsection-body" id="subsec-grid" style="display:none;">';
-  html += '<div class="help" style="margin-top:0;">Slide each wheel left or right: the value in the middle, under the orange selector, is what that row of the Grid shows (four characters per row). Values keep scrolling round. Steps over 9999 show as thousands, e.g. 11K4; altitude over 999 as 2K5M (metres) or 5K6F (feet).</div>';
   for (var r = 0; r < 4; r++) {
     var cur = cleanRow(current['gridRow' + r], r), tz = cleanTz(current['gridTz' + r]);
     html += '<div class="gw-row">' +
@@ -54,9 +53,36 @@ function gridSectionHtml(current, esc, legendHtml) {
   return html;
 }
 
+// Second button, below "Grid contents": the colour of each row (main / accent / background / a custom colour).
+var COLOR_ROLES = [[0, 'Main'], [1, 'Accent'], [2, 'Background'], [3, 'Custom']];
+function gridColorsSectionHtml(current, esc, legendHtml) {
+  var html = legendHtml('gridcolors', 'Grid row colors', '<canvas id="gridColorsThumbCanvas" width="68" height="68"></canvas>', 'openRelocPopup(\'gridcolors\')');
+  html += '<div class="subsection-body" id="subsec-gridcolors" style="display:none;">';
+  for (var r = 0; r < 4; r++) {
+    var role = parseInt(current['gridColor' + r], 10); if (!(role >= 0 && role <= 3)) role = 0;
+    var custom = parseInt(current['gridCustom' + r], 10); if (!(custom >= 0 && custom <= 255)) custom = 255;
+    html += '<div class="gw-row">' +
+      '<div class="gw-label">Row ' + (r + 1) + '</div>' +
+      '<div class="mode-btn-group" id="gcGroup-' + r + '">' +
+      COLOR_ROLES.map(function (c) {
+        return '<button type="button" class="mode-btn' + (c[0] === role ? ' active' : '') + '" data-value="' + c[0] + '" onclick="gridColorPick(' + r + ',' + c[0] + ')"><span>' + c[1] + '</span></button>';
+      }).join('') +
+      '</div>' +
+      '<input type="hidden" id="gridColor' + r + '" value="' + role + '">' +
+      '<input type="hidden" id="gridCustom' + r + '" value="' + custom + '">' +
+      '<div id="gcCustomRow-' + r + '" style="margin-top:6px;' + (role === 3 ? '' : 'display:none;') + '">' +
+      '<label style="display:flex;align-items:center;gap:8px;font-size:13px;">Custom color <input type="color" id="gcCustomInput-' + r + '" onchange="gridCustomPick(' + r + ')"></label>' +
+      '</div>' +
+      '</div>';
+  }
+  html += '</div>';
+  return html;
+}
+
 function gridCss() {
   return '' +
-'  #relocModal[data-kind="grid"] .modal-box { height: auto; max-height: 92vh; }\n' +
+'  #relocModal[data-kind="grid"] .modal-box, #relocModal[data-kind="gridcolors"] .modal-box { height: auto; max-height: 92vh; }\n' +
+'  #subsecpreview-gridcolors canvas { width: 100%; height: 100%; display: block; }\n' +
 '  #subsecpreview-grid canvas { width: 100%; height: 100%; display: block; }\n' +
 '  .gw-row { margin-top: 14px; }\n' +
 '  .gw-label { font-size: 12px; font-weight: 700; color: var(--text-faint); margin-bottom: 4px; }\n' +
@@ -230,6 +256,7 @@ function gridScript() {
 
 module.exports = {
   gridSectionHtml: gridSectionHtml,
+  gridColorsSectionHtml: gridColorsSectionHtml,
   gridCss: gridCss,
   gridScript: gridScript,
   gridClient: gridClient,   // exported for the browser test
