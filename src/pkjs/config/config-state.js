@@ -48,7 +48,7 @@ function deriveConfigState(current) {
   var clockFontId = parseInt(current.clockFont != null ? current.clockFont : '8', 10);
   if (isNaN(clockFontId)) clockFontId = 8;
 
-  var edgeAvail = slotAvailability.computeSlotAvailability(bottomStyleVal, digitalSidesVal, !!current.incompatibleSlots, !!platform.round);
+  var edgeAvail = slotAvailability.computeSlotAvailability(bottomStyleVal, digitalSidesVal, !!current.incompatibleSlots, !!platform.round, parseInt(current.gridRow3, 10) === 11);
   function hexFromPackedByte(byte) {
     var b = parseInt(byte, 10);
     if (isNaN(b)) return '#000000';

@@ -13,7 +13,7 @@ var ZONES = primitiveDecompose.TIMEZONE_ZONES;
 // [WatchData.grid_row number (see rendering/clock/grid_display.h), wheel label]. Wheel order = this order.
 var WHEEL_TYPES = [
   [0, 'CLOCK'], [1, 'WEEKDAY'], [2, 'MONTHDAY'], [3, 'MONTHNAME'], [4, 'DATE'], [6, 'STEPS'], [5, 'HEART RATE'],
-  [7, 'TEMPERATURE'], [8, 'CONDITIONS'], [9, 'TIMEZONE'], [10, 'ALTITUDE']
+  [7, 'TEMPERATURE'], [8, 'CONDITIONS'], [9, 'TIMEZONE'], [10, 'ALTITUDE'], [11, 'OFF']
 ];
 function wheelTypes() {
   // no heart rate sensor on gabbro (the same rule the dropdown had)
@@ -26,7 +26,8 @@ var COPIES = 9;     // the value list is repeated this often; the wheel re-centr
 function cleanRow(v, r) {
   var types = wheelTypes();
   v = parseInt(v, 10);
-  return (v >= 0 && v <= 10 && types.some(function (t) { return t[0] === v; })) ? v : r;
+  if (v === 11 && r !== 3) return r;   // only row 4 can be OFF
+  return (v >= 0 && v <= 11 && types.some(function (t) { return t[0] === v; })) ? v : r;
 }
 function cleanTz(v) {
   v = parseInt(v, 10);
@@ -71,7 +72,8 @@ function gridColorsSectionHtml(current, esc, legendHtml) {
       '<input type="hidden" id="gridColor' + r + '" value="' + role + '">' +
       '<input type="hidden" id="gridCustom' + r + '" value="' + custom + '">' +
       '<div id="gcCustomRow-' + r + '" style="margin-top:6px;' + (role === 3 ? '' : 'display:none;') + '">' +
-      '<label style="display:flex;align-items:center;gap:8px;font-size:13px;">Custom color <input type="color" id="gcCustomInput-' + r + '" onchange="gridCustomPick(' + r + ')"></label>' +
+      '<div style="display:flex;align-items:center;gap:8px;font-size:13px;">Custom color <button type="button" class="gc-swatch" id="gcCustomSwatch-' + r + '" onclick="openColorPicker(\'gridrow' + r + '\')" style="width:44px;height:28px;border:2px solid #888;border-radius:6px;padding:0;"></button></div>' +
+      '<div class="help" style="margin-top:4px;">A custom color stays the same: it does not follow the day / night color scheme, nor the automatic colors picked from the background picture. The watch shows 64 colors, so the picker offers exactly those.</div>' +
       '</div>' +
       '</div>';
   }
@@ -98,10 +100,14 @@ function gridCss() {
 
 // ---- client side. Written as a real function (so it can be tested in a browser) and serialised into the page. ----
 function gridClient(CFG) {
-  var TYPES = CFG.types, N = TYPES.length, W = CFG.itemW, COPIES = CFG.copies, MID = Math.floor(COPIES / 2);
+  var ALL = CFG.types, W = CFG.itemW, COPIES = CFG.copies, MID = Math.floor(COPIES / 2);
+  // Only the last row can be switched OFF (code 11): the grid then has three rows.
+  function typesOf(r) { return r === 3 ? ALL : ALL.filter(function (t) { return t[0] !== 11; }); }
+  function nOf(r) { return typesOf(r).length; }
   var wheels = [];
   function byId(id) { return document.getElementById(id); }
-  function indexOfCode(code) {
+  function indexOfCode(r, code) {
+    var TYPES = typesOf(r), N = TYPES.length;
     for (var i = 0; i < N; i++) if (TYPES[i][0] === code) return i;
     return 0;
   }
@@ -109,7 +115,7 @@ function gridClient(CFG) {
     for (var r = 0; r < 4; r++) {
       var sc = byId('gwScroll-' + r);
       if (!sc || wheels[r]) continue;
-      var html = '';
+      var html = '', TYPES = typesOf(r), N = TYPES.length;
       for (var c = 0; c < COPIES; c++) for (var i = 0; i < N; i++) {
         html += '<div class="gw-item" onclick="gridWheelPick(' + r + ',' + (c * N + i) + ')">' + TYPES[i][1] + '</div>';
       }
@@ -137,7 +143,7 @@ function gridClient(CFG) {
     requestAnimationFrame(function () { sc.style.scrollSnapType = snap; });
   }
   function commit(r, typeIdx) {
-    var code = TYPES[typeIdx][0];
+    var code = typesOf(r)[typeIdx][0];
     var input = byId('gridRow' + r);
     if (input.value === String(code)) return;
     input.value = String(code);
@@ -149,7 +155,7 @@ function gridClient(CFG) {
   function settle(r) {
     var w = wheels[r];
     if (!w || w.down) return;
-    var idx = Math.round(w.sc.scrollLeft / W);
+    var N = nOf(r), idx = Math.round(w.sc.scrollLeft / W);
     var target = MID * N + (((idx % N) + N) % N);
     if (idx !== target) { jump(r, target); mark(r, target); }
   }
@@ -159,7 +165,7 @@ function gridClient(CFG) {
     w.timer = setTimeout(function () { settle(r); }, 160);
   }
   window.gridWheelScroll = function (r) {
-    var w = wheels[r];
+    var w = wheels[r], N = nOf(r);
     if (!w) return;
     var idx = Math.round(w.sc.scrollLeft / W);
     if (idx < 0) idx = 0;
@@ -187,7 +193,7 @@ function gridClient(CFG) {
       w.sc.style.paddingLeft = pad + 'px';
       w.sc.style.paddingRight = pad + 'px';
       var code = parseInt(byId('gridRow' + r).value, 10);
-      var idx = MID * N + indexOfCode(code);
+      var N = nOf(r), idx = MID * N + indexOfCode(r, code);
       w.idx = -1;
       jump(r, idx);
       mark(r, idx);
@@ -208,7 +214,7 @@ function gridClient(CFG) {
   // ---- the miniature in the button: the four rows as they would read on the watch ----
   var thumbSig = '';
   function labelOf(code) {
-    for (var i = 0; i < N; i++) if (TYPES[i][0] === code) return TYPES[i][1];
+    for (var i = 0; i < ALL.length; i++) if (ALL[i][0] === code) return ALL[i][1];
     return '';
   }
   window.gridRowsText = function () {

@@ -89,6 +89,12 @@ typedef struct {
   uint8_t clock_anim_style;
   uint8_t clock_anim_when; // 0 = on start and every hour, 1 = on start and every minute.
   uint8_t clock_anim_speed; // Length of one animation in half seconds (2 = 1 s ... 16 = 8 s); 0 = 4.
+  // Several animations: order 0 = the single style above, 1 = cycle through the styles in clock_anim_mask in order, 2 = pick
+  // one of them at random. Bit i of the mask (little endian bytes) = real style i. clock_anim_play changes (never to 0)
+  // whenever the settings page's play button asks for a preview of the style now chosen.
+  uint8_t clock_anim_order;
+  uint8_t clock_anim_mask[4];
+  uint8_t clock_anim_play;
   // Grid layout: what each of the four rows shows (GridRowType in rendering/clock/grid_display.h) and, for a timezone
   // row, the zone number (feature_timezone.c). grid_phone = four characters each of temperature, conditions and
   // altitude, finished by the phone (comms/phone-slots.js) and shown as they are.

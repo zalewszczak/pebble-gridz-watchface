@@ -22,6 +22,15 @@ static GFont s_font;
 static char s_cell_text[GRID_CELLS][2]; // 1 char + NUL; TextLayer keeps a pointer, not a copy
 static FontSlot s_font_slot = FONT_SLOT_EMPTY;
 static int16_t s_grid_x0, s_grid_y0, s_cell_w, s_cell_h;
+static int16_t s_grid_base_y0;   // top of the four-row grid; s_grid_y0 is shifted down half a row when the last row is OFF
+
+static bool grid_update_origin(void) {   // true when the grid moved (the cell frames must follow)
+  bool three = s_data && s_data->grid_row[3] == GRID_ROW_OFF;
+  int16_t y0 = (int16_t)(s_grid_base_y0 + (three ? s_cell_h / 2 : 0));
+  bool moved = y0 != s_grid_y0;
+  s_grid_y0 = y0;
+  return moved;
+}
 
 static const char *ordinal_suffix(int day) {
   int mod100 = day % 100;
@@ -220,6 +229,7 @@ static void grid_row_text(uint8_t type, uint8_t tz_index, int row, const struct 
   o[0] = o[1] = o[2] = o[3] = ' ';
   o[4] = '\0';
   switch (type) {
+    case GRID_ROW_OFF: break;   // four spaces
     case GRID_ROW_WEEKDAY:
       upper_name(t, "%A", buf, sizeof(buf));
       for (int i = 0; i < 4 && buf[i]; i++) o[i] = buf[i];
@@ -297,6 +307,7 @@ static bool s_applying;
 
 void grid_display_refresh(void) {
   if (!s_data || !s_panel_layer) return;
+  if (grid_update_origin()) grid_display_apply_font();
   time_t now = time(NULL);
   struct tm *t = localtime(&now);
 
@@ -331,6 +342,7 @@ void grid_display_refresh(void) {
 
 void grid_display_apply_font(void) {
   if (!s_data) return;
+  grid_update_origin();
   s_font = font_lookup_resolve(&s_font_slot, s_data->clock_font);
   // Same technique as clock_display.c's own digital clock: a fixed
   // per-cell box tall enough for the tallest font would leave every
@@ -445,7 +457,7 @@ void grid_display_create_panel(Layer *parent, GRect frame) {
   int16_t grid_w = frame.size.w - 2 * GRID_PAD_SIDES;
   int16_t grid_h = frame.size.h - 2 * GRID_PAD_TOPBOTTOM;
   s_grid_x0 = GRID_PAD_SIDES;
-  s_grid_y0 = GRID_PAD_TOPBOTTOM;
+  s_grid_base_y0 = GRID_PAD_TOPBOTTOM;
   s_cell_w = grid_w / GRID_SIZE;
   s_cell_h = grid_h / GRID_SIZE;
 

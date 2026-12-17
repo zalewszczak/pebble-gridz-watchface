@@ -43,20 +43,20 @@ var SPECS = [
   { title: 'Outlined grid', description: 'Grid over a picture; the background-colour outline keeps the characters readable.',
     set: { bottomStyleValue: 'grid', clockFont: '6', outlineStyle: '1', useCustomBg: true, bgSource: 'p:1', customBgValue: '192',
            customTextValue: '255', customAccentValue: '255' },
-    slots: { cornerBL: [10, 0], cornerBR: [73, 0] } },
-  { title: 'Paper', description: 'Dark serif digits on a light background with a red accent.',
-    set: { clockFont: '43', customBgValue: '255', customTextValue: '192', customAccentValue: '240', outlineStyle: '0' },
-    slots: { bottomMiddleLine1: [105, 1], cornerTR: [23, 1], cornerBR: [22, 1] } },
-  { title: 'Night shift', description: 'Dim red digits on black for the bedside table; seconds off, nothing else.',
-    set: { clockFont: '54', customTextValue: '224', customAccentValue: '224', showSeconds: false },
-    slots: { bottomMiddleLine1: [12, 0] } }
+    slots: { cornerBL: [10, 0], cornerBR: [73, 0] } }
 ];
 
+// Styles exported from the settings page (Style export) as they were: example-style-exports.json, in this order.
+var EXPORTS = require('./example-style-exports.json');
+
 function make() {
-  var out = {};
-  SPECS.forEach(function (spec, i) {
-    out[String(i + 1)] = { title: spec.title, description: spec.description, preset: build(spec) };
-    if (spec.plugins) out[String(i + 1)].plugins = spec.plugins;
+  var out = {}, n = 0;
+  SPECS.forEach(function (spec) {
+    out[String(++n)] = { title: spec.title, description: spec.description, preset: build(spec) };
+    if (spec.plugins) out[String(n)].plugins = spec.plugins;
+  });
+  EXPORTS.forEach(function (e) {
+    out[String(++n)] = { title: e.title, description: e.description, preset: e.preset };
   });
   return out;
 }

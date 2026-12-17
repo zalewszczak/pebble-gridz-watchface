@@ -51,6 +51,26 @@
       },
       {
         "name": "Internet",
+        "reason": "Lists the example styles and downloadable resources (extra indices) in the project's GitHub repository. Optional: only used by the settings page and the download buttons.",
+        "required": false,
+        "parameters": {
+          "domains": [
+            "api.github.com"
+          ]
+        }
+      },
+      {
+        "name": "Internet",
+        "reason": "Downloads the example style files and extra index images you choose in settings. Optional: only used when you download something.",
+        "required": false,
+        "parameters": {
+          "domains": [
+            "raw.githubusercontent.com"
+          ]
+        }
+      },
+      {
+        "name": "Internet",
         "reason": "Looks up a place name when you search for a location in settings (OpenStreetMap). Optional: only used when you press the search button.",
         "required": false,
         "parameters": {
@@ -725,6 +745,16 @@
           "type": "bitmap",
           "name": "ICON_ATLAS_FULLCOLOR",
           "file": "common/images/atlas_fullcolor.png",
+          "targetPlatforms": [
+            "emery",
+            "gabbro"
+          ]
+        },
+        {
+          "type": "bitmap",
+          "name": "ICON_ATLAS_OUTLINE",
+          "file": "common/images/atlas_outline.png",
+          "memoryFormat": "1BitPalette",
           "targetPlatforms": [
             "emery",
             "gabbro"

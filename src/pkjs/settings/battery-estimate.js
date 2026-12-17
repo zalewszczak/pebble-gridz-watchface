@@ -57,6 +57,8 @@ function estimateBatteryUsage(s, env) {
     SHAKE_TRANSLUCENT_PER_S: 0.15, // hands translucent alone: one redraw every 0.5 s
     SHAKE_ONLY_COMPLICATIONS: 0.3,
     CLOCK_ANIM_START: 1.5,      // clock animation on start, for the 2 s default Duration (scales with the chosen Duration)
+    CLOCK_ANIM_ROUND_MUL: 1.8, // gabbro redraws 1.5x the pixels per frame and the cost of a long animation grows faster than its length there
+    CLOCK_ANIM_ROUND_EXP: 1.25,
     CLOCK_ANIM_EACH: 0.375,     // ... and each later run (hour or minute change), 2 s at 30 fps; only the digits that change move
     CLOCK_ANIM_BASE_S: 2,       // the Duration the two figures above were estimated for (Duration setting 4 = 2 s)
     STARTUP_HANDS: 1.5, STARTUP_INDEX: 1.5,   // 1.4 s at 25 fps, once per watchface start
@@ -281,18 +283,21 @@ function estimateBatteryUsage(s, env) {
       'Text flips through letters for about 1.9 s at 20 frames per second.', STAR_LAUNCH);
   if (startupMode & 1) add('startup_hands', 'Startup hand animation', K.STARTUP_HANDS,
       'The hands sweep in for 1.4 s at 25 frames per second.', STAR_LAUNCH);
-  if (startupMode & 4) {
+  if ((startupMode & 4) && !(startupMode & 8)) startupMode |= 16;   // older settings: one switch for start and time change
+  var animOnStart = (startupMode & 16) !== 0, animOnChange = (startupMode & 4) !== 0;
+  if (animOnStart || animOnChange) {
     var everyMinute = String(s.CONFIG_CLOCK_ANIM_WHEN) === '1';
     var animSpeed = parseInt(s.CONFIG_CLOCK_ANIM_SPEED, 10);
     if (isNaN(animSpeed)) animSpeed = 4;
     animSpeed = Math.max(2, Math.min(16, animSpeed));
     var animSecs = animSpeed * 0.5;               // the watch plays the animation for speed x 0.5 s
     var animScale = animSecs / K.CLOCK_ANIM_BASE_S;
+    if (env.round) animScale = Math.pow(animScale, K.CLOCK_ANIM_ROUND_EXP) * K.CLOCK_ANIM_ROUND_MUL;
     // Runs per hour: 60 or 1; while the battery saver rests the watch animations are off, so only the awake share counts.
-    var animRuns = (everyMinute ? 60 : 1) * awake;
-    add('clock_anim', 'Clock animation', animScale * (K.CLOCK_ANIM_START + animRuns * K.CLOCK_ANIM_EACH),
-        animSecs + ' s of 30 frames per second on start and ' + (everyMinute ? 'at every minute change' : 'at every hour change') +
-        '. A shorter Duration costs less.' + (saver ? ' Off while the battery saver rests the watch.' : ''), STAR_LAUNCH);
+    var animRuns = animOnChange ? (everyMinute ? 60 : 1) * awake : 0;
+    add('clock_anim', 'Clock animation', animScale * ((animOnStart ? K.CLOCK_ANIM_START : 0) + animRuns * K.CLOCK_ANIM_EACH),
+        animSecs + ' s of 30 frames per second' + (animOnStart ? ' on start' : '') + (animOnStart && animOnChange ? ' and ' : (animOnChange ? ' ' : '')) + (animOnChange ? (everyMinute ? 'at every minute change' : 'at every hour change') : '') +
+        '. A shorter Duration costs less' + (env.round ? ' (on the round screen it costs noticeably more than on the square one, and more than in proportion to its length)' : '') + '.' + (saver ? ' Off while the battery saver rests the watch.' : ''), STAR_LAUNCH);
   }
   var markerStyle = parseInt(s.CONFIG_BIG_ANALOG_MARKER_STYLE, 10);
   var bitmapMarker = (markerStyle >= 3 && markerStyle <= 7) || (markerStyle >= 11 && markerStyle <= 20);

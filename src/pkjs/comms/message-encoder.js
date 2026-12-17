@@ -158,6 +158,9 @@ var hourlyVibeOverrideQuietCode = settingsCodecs.hourlyVibeOverrideQuietCode;
 var startupClockAnimModeCode = settingsCodecs.startupClockAnimModeCode;
 var clockAnimStyleCode = settingsCodecs.clockAnimStyleCode;
 var clockAnimWhenCode = settingsCodecs.clockAnimWhenCode;
+var clockAnimOrderCode = settingsCodecs.clockAnimOrderCode;
+var clockAnimMaskBytes = settingsCodecs.clockAnimMaskBytes;
+var clockAnimPlayCode = settingsCodecs.clockAnimPlayCode;
 var clockAnimSpeedCode = settingsCodecs.clockAnimSpeedCode;
 var gridRowCode = settingsCodecs.gridRowCode;
 var gridTzCode = settingsCodecs.gridTzCode;
@@ -176,72 +179,6 @@ var cornerColorModeBytes = settingsCodecs.cornerColorModeBytes;
 var dailyStepGoalValue = settingsCodecs.dailyStepGoalValue;
 var messageQueue = require('./message-queue');
 var enqueueFlatDict = messageQueue.enqueueFlatDict;
-
-function toEpoch(d) {
-  if (d && d instanceof Date) return Math.round(d.getTime() / 1000);
-  return 0;
-}
-
-function toU8(v) { return ((v % 256) + 256) % 256; }
-
-function astroFieldsDict(astro) {
-  var riseSet = astro.riseSet;
-  return {
-    'SUN_RISE': toEpoch(riseSet.sun.rise),
-    'SUN_SET': toEpoch(riseSet.sun.set),
-    'SUN_RISE_TOMORROW': toEpoch(astro.sunRiseTomorrow)
-  };
-}
-
-function handBytes(style, width, length, backOffset, middleOffset, secondaryWidth,
-                    color, outlineEnabled, outlineColor, translucent,
-                    hollow, hollowThickness, shadowEnabled, shadowDistance) {
-  return [
-    style, width, length, toU8(backOffset), toU8(middleOffset), secondaryWidth,
-    color, outlineEnabled, outlineColor, translucent,
-    hollow, hollowThickness, shadowEnabled, shadowDistance
-  ];
-}
-
-function handsBytes() {
-  return [].concat(
-    handBytes(
-      handHourStyleCode(), handHourWidthCode(), handHourLengthCode(), handHourBackOffsetCode(),
-      handHourMiddleOffsetCode(), handHourSecondaryWidthCode(), handHourColorCode(),
-      handHourOutlineEnabledCode(), handHourOutlineColorCode(), handHourTranslucentCode(),
-      handHourHollowCode(), handHourHollowThicknessCode(), handHourShadowEnabledCode(), handHourShadowDistanceCode()
-    ),
-    handBytes(
-      handMinStyleCode(), handMinWidthCode(), handMinLengthCode(), handMinBackOffsetCode(),
-      handMinMiddleOffsetCode(), handMinSecondaryWidthCode(), handMinColorCode(),
-      handMinOutlineEnabledCode(), handMinOutlineColorCode(), handMinTranslucentCode(),
-      handMinHollowCode(), handMinHollowThicknessCode(), handMinShadowEnabledCode(), handMinShadowDistanceCode()
-    ),
-    handBytes(
-      handSecStyleCode(), handSecWidthCode(), handSecLengthCode(), handSecBackOffsetCode(),
-      handSecMiddleOffsetCode(), handSecSecondaryWidthCode(), handSecColorCode(),
-      handSecOutlineEnabledCode(), handSecOutlineColorCode(), handSecTranslucentCode(),
-      handSecHollowCode(), handSecHollowThicknessCode(), handSecShadowEnabledCode(), handSecShadowDistanceCode()
-    )
-  );
-}
-
-function markerRingBytes(style, thickness, innerEcc, outerEcc, innerBorder, outerBorder, translucent, color) {
-  return [style, thickness, innerEcc, outerEcc, innerBorder, outerBorder, translucent, color];
-}
-
-function markerRingsBytes() {
-  return [].concat(
-    markerRingBytes(
-      customHourStyleCode(), customHourThicknessCode(), customHourInnerEccCode(), customHourOuterEccCode(),
-      customHourInnerBorderCode(), customHourOuterBorderCode(), customHourTranslucentCode(), customHourColorCode()
-    ),
-    markerRingBytes(
-      customSecStyleCode(), customSecThicknessCode(), customSecInnerEccCode(), customSecOuterEccCode(),
-      customSecInnerBorderCode(), customSecOuterBorderCode(), customSecTranslucentCode(), customSecColorCode()
-    )
-  );
-}
 
 function edgeLinesBytes() {
   return [
@@ -282,19 +219,6 @@ function edgeLinePrimitiveAuxBytes() {
   return contentIds.reduce(function (acc, contentId, i) {
     return acc.concat(customs[i].ids.length ? normalizePrimitiveAux(customs[i].aux) : primitiveAuxSequenceForContent(contentId));
   }, []);
-}
-
-function markerTextBytes() {
-  var hourMask = markerTextHourMaskCode();
-  var secMask = markerTextSecMaskCode();
-  return [
-    markerTextTargetCode(),
-    markerTextFontCode(),
-    toU8(markerTextOffsetCode()),
-    hourMask & 0xFF, (hourMask >> 8) & 0xFF,
-    secMask & 0xFF, (secMask >> 8) & 0xFF,
-    markerTextRomanCode()
-  ];
 }
 
 function colorsBytes() {
@@ -342,6 +266,20 @@ function populateFeatureFields(dict) {
   phoneMedia.fill(dict);
 }
 
+function toEpoch(d) {
+  if (d && d instanceof Date) return Math.round(d.getTime() / 1000);
+  return 0;
+}
+
+function astroFieldsDict(astro) {
+  var riseSet = astro.riseSet;
+  return {
+    'SUN_RISE': toEpoch(riseSet.sun.rise),
+    'SUN_SET': toEpoch(riseSet.sun.set),
+    'SUN_RISE_TOMORROW': toEpoch(astro.sunRiseTomorrow)
+  };
+}
+
 function populateSettingsFields(dict) {
   dict['SHOW_SECONDS'] = showSecondsCode();
   dict['COLORS'] = colorsBytes();
@@ -370,7 +308,8 @@ function populateSettingsFields(dict) {
     gridRowCode(0), gridRowCode(1), gridRowCode(2), gridRowCode(3),
     gridTzCode(0), gridTzCode(1), gridTzCode(2), gridTzCode(3),
     gridColorCode(0), gridColorCode(1), gridColorCode(2), gridColorCode(3),
-    gridCustomCode(0), gridCustomCode(1), gridCustomCode(2), gridCustomCode(3) // keep last: matches the order of SETTINGS_BLOB_OFFSETS in comms_decoder.c
+    gridCustomCode(0), gridCustomCode(1), gridCustomCode(2), gridCustomCode(3),
+    clockAnimOrderCode(), clockAnimMaskBytes()[0], clockAnimMaskBytes()[1], clockAnimMaskBytes()[2], clockAnimMaskBytes()[3], clockAnimPlayCode() // keep last: matches the order of SETTINGS_BLOB_OFFSETS in comms_decoder.c
   ];
   populateFeatureFields(dict);
   dict['DAILY_STEP_GOAL'] = dailyStepGoalValue();

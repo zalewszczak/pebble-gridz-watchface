@@ -231,7 +231,7 @@ function dualContextSetting(baseKey, fallback) {
 function dualContextAvail() {
   var style = getSetting('CONFIG_BOTTOM_STYLE', 'grid');
   return slotAvailability.computeSlotAvailability(style,
-    getSetting('CONFIG_DIGITAL_SIDES', 'none'), getSetting('CONFIG_INCOMPATIBLE_SLOTS', 'false') === 'true', !!platform.round);
+    getSetting('CONFIG_DIGITAL_SIDES', 'none'), getSetting('CONFIG_INCOMPATIBLE_SLOTS', 'false') === 'true', !!platform.round, gridRowCode(3) === 11);
 }
 function dualContextVisible(edgeKey) {
   return !!dualContextAvail()[edgeKey];
@@ -382,13 +382,17 @@ function hourlyVibeDaysMaskCode() { return clampInt(getSetting('CONFIG_HOURLY_VI
 function hourlyVibeOverrideQuietCode() { return getSetting('CONFIG_HOURLY_VIBE_OVERRIDE_QUIET', 'true') === 'true' ? 1 : 0; }
 function startupClockAnimModeCode() {
   var v = parseInt(getSetting('CONFIG_STARTUP_CLOCK_ANIM_MODE', '4'), 10);
-  return isNaN(v) ? 4 : (v & 7);   // 1 hands (unused in Gridz), 2 complications flip, 4 animate the clock
+  if (isNaN(v)) v = 4;
+  // 2 complications flip on start, 4 animate the clock when the time changes, 16 animate it on start (8 marks a page that has
+  // both switches; older settings had one switch for both, so 4 alone then also means "on start")
+  if ((v & 4) && !(v & 8)) v |= 16;
+  return v & 22;
 }
 // Clock animation style per layout, stored as "bar,top,big,grid". The style numbers mean something different in each
 // layout (see CLOCK_ANIM_STYLES in config-page.js and clock_anim.h on the watch); the watch only gets the active one.
 var CLOCK_ANIM_LAYOUT_INDEX = { grid: 0 };
-// One more than the real styles: the last one is "Random" (a different style at every animation).
-var CLOCK_ANIM_STYLE_COUNT = [25];
+// One more than the real styles: wire value 0 is "Random" (a different style at every animation), 1..25 the real ones.
+var CLOCK_ANIM_STYLE_COUNT = [26];
 // The light style (no picture capture, no extra RAM): letter scramble.
 var CLOCK_ANIM_STYLE_DEFAULT = [3];
 function clockAnimStylesList() {
@@ -407,10 +411,47 @@ function clockAnimStyleCode() {
 // Length of one clock animation in half seconds: 2 (1 s, quick) ... 16 (8 s), default 4 (2 s).
 function clockAnimSpeedCode() { return clampInt(getSetting('CONFIG_CLOCK_ANIM_SPEED', '4'), 2, 16, 4); }
 function clockAnimWhenCode() { return getSetting('CONFIG_CLOCK_ANIM_WHEN', '1') === '0' ? 0 : 1; }
-// Grid layout rows (see grid_display.c): row type 0-10 (default = the classic Grid: clock, weekday, day, month) and the
+
+// Several animations (settings page popup): mode 1 = one style (CONFIG_CLOCK_ANIM_STYLES), 2 = cycle through the selected
+// ones in order, 3 = pick one of the selected at random. A page saved before the popup existed has no mode: its style 0
+// ("Random") then means mode 3 with every style selected.
+// CONFIG_CLOCK_ANIM_SEL lists the selected real styles of each layout (0-based, layouts divided by "|").
+function clockAnimLayoutIdx() {
+  return 0;
+}
+function clockAnimModeValue() {
+  var m = String(getSetting('CONFIG_CLOCK_ANIM_MODE', ''));
+  if (m === '1' || m === '2' || m === '3') return m;
+  return clockAnimStyleCode() === 0 ? '3' : '1';
+}
+function clockAnimSelection() {
+  var li = clockAnimLayoutIdx();
+  var parts = String(getSetting('CONFIG_CLOCK_ANIM_SEL', '')).split('|');
+  var real = CLOCK_ANIM_STYLE_COUNT[li] - 1, out = [];
+  String(parts[li] || '').split(',').forEach(function (x) {
+    var v = parseInt(x, 10);
+    if (!isNaN(v) && v >= 0 && v < real && out.indexOf(v) < 0) out.push(v);
+  });
+  return out.sort(function (a, b) { return a - b; });
+}
+function clockAnimOrderCode() {
+  var m = clockAnimModeValue();
+  if (m === '3') return 2;                                   // random (no selection = every style)
+  return (m === '2' && clockAnimSelection().length > 1) ? 1 : 0;
+}
+function clockAnimMaskBytes() {
+  var bytes = [0, 0, 0, 0];
+  if (clockAnimOrderCode() === 0) return bytes;
+  clockAnimSelection().forEach(function (v) { bytes[v >> 3] |= 1 << (v & 7); });
+  return bytes;
+}
+// The page raises this each time its play button asks the watch to demonstrate the style now chosen (0 = no request).
+function clockAnimPlayCode() { return clampInt(getSetting('CONFIG_CLOCK_ANIM_PLAY', '0'), 0, 255, 0); }
+// Grid layout rows (see grid_display.c): row type 0-10, or 11 = OFF for the last row (default = the classic Grid: clock, weekday, day, month) and the
 // timezone index 0-18 used when the row shows a timezone.
 function gridRowCode(i) {
   var v = parseInt(getSetting('CONFIG_GRID_ROW_' + i, String(i)), 10);
+  if (v === 11) return i === 3 ? 11 : i;   // 11 = OFF, last row only: a three-row grid
   return (v >= 0 && v <= 10) ? v : i;
 }
 // Grid row colour: 0 main, 1 accent, 2 background, 3 custom (gridCustomCode = a Pebble colour byte, white by default).
@@ -732,6 +773,11 @@ module.exports = {
   gridColorCode: gridColorCode,
   gridCustomCode: gridCustomCode,
   clockAnimWhenCode: clockAnimWhenCode,
+  clockAnimOrderCode: clockAnimOrderCode,
+  clockAnimMaskBytes: clockAnimMaskBytes,
+  clockAnimPlayCode: clockAnimPlayCode,
+  clockAnimModeValue: clockAnimModeValue,
+  clockAnimSelection: clockAnimSelection,
   clockAnimSpeedCode: clockAnimSpeedCode,
   clockAnimStylesList: clockAnimStylesList,
   bgAnimModeCode: bgAnimModeCode,

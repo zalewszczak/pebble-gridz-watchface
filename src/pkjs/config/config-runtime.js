@@ -98,6 +98,7 @@ module.exports =
 '    CONFIG_STARTUP_CLOCK_ANIM_MODE: document.getElementById("startupClockAnimMode").value,' +
 '    CONFIG_CLOCK_ANIM_STYLES: document.getElementById("clockAnimStyles").value,' +
 '    CONFIG_CLOCK_ANIM_WHEN: document.getElementById("clockAnimWhen").value,' +
+'    CONFIG_CLOCK_ANIM_MODE: document.getElementById("clockAnimMode").value, CONFIG_CLOCK_ANIM_SEL: document.getElementById("clockAnimSel").value, CONFIG_CLOCK_ANIM_PLAY: document.getElementById("clockAnimPlay").value,' +
 '    CONFIG_CLOCK_ANIM_SPEED: document.getElementById("clockAnimSpeed").value,' +
 '    CONFIG_GRID_ROW_0: document.getElementById("gridRow0").value, CONFIG_GRID_ROW_1: document.getElementById("gridRow1").value,' +
 '    CONFIG_GRID_ROW_2: document.getElementById("gridRow2").value, CONFIG_GRID_ROW_3: document.getElementById("gridRow3").value,' +

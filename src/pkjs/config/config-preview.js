@@ -454,6 +454,7 @@ module.exports =
 '    case 8: return "PCLD";' +
 '    case 9: return p2(hh) + p2(m);' +
 '    case 10: return imperial ? "280F" : "085M";' +
+'    case 11: return "    ";' +
 '    default: return p2(hh) + p2(m);' +
 '  }' +
 '}' +
@@ -463,6 +464,7 @@ module.exports =
 '  var entry = fontLookupEntry(sel.value);' +
 '  var gridW = PV.dw - 2 * PV.gridPadS, gridH = PV.dh - 2 * PV.gridPadTB;' +
 '  var cellW = gridW / 4, cellH = gridH / 4;' +
+'  var threeRows = gridThreeRows(), yOff = threeRows ? cellH / 2 : 0;' +
 '  var px = Math.max(10, Math.round(entry.sizePx * 1));' +
 '  ctx.font = canvasFontFor(opt.getAttribute("data-preview") || "", px, sel.value);' +
 '  ctx.fillStyle = colors.text;' +
@@ -474,7 +476,7 @@ module.exports =
 '    var rowText = rowRole === 3 ? hexFromByte(parseInt(document.getElementById("gridCustom" + r).value, 10) & 255) : (rowRole === 1 ? colors.accent : (rowRole === 2 ? colors.bg : colors.text));' +
 '    var rowColors = { bg: colors.bg, text: rowText, accent: colors.accent };' +
 '    for (var c = 0; c < 4; c++) {' +
-'      fillTextOutlined(ctx, rows[r].charAt(c), PV.gridPadS + c * cellW + cellW / 2, PV.gridPadTB + r * cellH + cellH / 2, rowColors, 0);' +
+'      fillTextOutlined(ctx, rows[r].charAt(c), PV.gridPadS + c * cellW + cellW / 2, PV.gridPadTB + yOff + r * cellH + cellH / 2, rowColors, 0);' +
 '    }' +
 '  }' +
 '}' +
@@ -523,6 +525,8 @@ module.exports =
 '  var nightActive = document.getElementById("nightEnabled").checked && isNightNowApprox();' +
 '  var activeColors = nightActive ? nightColors() : dayColors();' +
 '  renderPreviewInto(canvas, activeColors);' +
+'  var pbg = document.getElementById("slotPickerBg");' +
+'  if (pbg && pbg.offsetParent !== null) renderPreviewInto(pbg, activeColors);' +
 '  if (typeof rpDrawPreview === "function") rpDrawPreview(activeColors);' +
 '}' +
 // Draws the whole watch preview (current settings) onto any canvas with the given {bg,text,accent} colors. The main

@@ -102,6 +102,7 @@ var FIELD_MAP = {
   startupClockAnimMode: ['CONFIG_STARTUP_CLOCK_ANIM_MODE', 's'],
   clockAnimStyles: ['CONFIG_CLOCK_ANIM_STYLES', 's'],
   clockAnimWhen: ['CONFIG_CLOCK_ANIM_WHEN', 's'],
+  clockAnimMode: ['CONFIG_CLOCK_ANIM_MODE', 's'], clockAnimSel: ['CONFIG_CLOCK_ANIM_SEL', 's'],
   clockAnimSpeed: ['CONFIG_CLOCK_ANIM_SPEED', 's'],
   gridRow0: ['CONFIG_GRID_ROW_0', 's'], gridRow1: ['CONFIG_GRID_ROW_1', 's'],
   gridRow2: ['CONFIG_GRID_ROW_2', 's'], gridRow3: ['CONFIG_GRID_ROW_3', 's'],

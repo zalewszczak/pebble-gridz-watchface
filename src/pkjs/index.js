@@ -298,6 +298,7 @@ function buildCurrent() {
     startupClockAnimMode: getSetting('CONFIG_STARTUP_CLOCK_ANIM_MODE', '4'),
     clockAnimStyles: getSetting('CONFIG_CLOCK_ANIM_STYLES', '3'),
     clockAnimWhen: getSetting('CONFIG_CLOCK_ANIM_WHEN', '1'),
+    clockAnimMode: getSetting('CONFIG_CLOCK_ANIM_MODE', ''), clockAnimSel: getSetting('CONFIG_CLOCK_ANIM_SEL', ''),
     clockAnimSpeed: getSetting('CONFIG_CLOCK_ANIM_SPEED', '4'),
     gridRow0: getSetting('CONFIG_GRID_ROW_0', '0'), gridRow1: getSetting('CONFIG_GRID_ROW_1', '1'),
     gridRow2: getSetting('CONFIG_GRID_ROW_2', '2'), gridRow3: getSetting('CONFIG_GRID_ROW_3', '3'),
@@ -551,6 +552,9 @@ function applySettingsObject(settings) {
   setSetting('CONFIG_STARTUP_CLOCK_ANIM_MODE', settings.CONFIG_STARTUP_CLOCK_ANIM_MODE || '4');
   setSetting('CONFIG_CLOCK_ANIM_STYLES', settings.CONFIG_CLOCK_ANIM_STYLES || '3');
   setSetting('CONFIG_CLOCK_ANIM_WHEN', settings.CONFIG_CLOCK_ANIM_WHEN || '1');
+  setSetting('CONFIG_CLOCK_ANIM_MODE', settings.CONFIG_CLOCK_ANIM_MODE || '');
+  setSetting('CONFIG_CLOCK_ANIM_SEL', settings.CONFIG_CLOCK_ANIM_SEL || '');
+  setSetting('CONFIG_CLOCK_ANIM_PLAY', '0');
   setSetting('CONFIG_CLOCK_ANIM_SPEED', settings.CONFIG_CLOCK_ANIM_SPEED || '4');
   for (var gi = 0; gi < 4; gi++) {
     setSetting('CONFIG_GRID_ROW_' + gi, String(settings['CONFIG_GRID_ROW_' + gi] !== undefined ? settings['CONFIG_GRID_ROW_' + gi] : gi));

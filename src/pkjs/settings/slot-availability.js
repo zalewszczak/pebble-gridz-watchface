@@ -5,6 +5,7 @@
 //   bottomStyle   'digital' (Bar), 'digitalTop' (Top), 'bigDigital' or 'grid'
 //   digitalSides  'none' | 'left' | 'right' | 'both' (Bar / Top layouts only)
 //   incompatible  the "Incompatible complications" checkbox: Grid then also shows its upper and bottom lines
+//   threeRows     Grid only: its fourth row is OFF (three rows, room for the top-centre and bottom-centre lines)
 //   round         the round watch (gabbro): its layouts have their own slot sets (feature_layout.c, round_layout_recompute)
 //
 // upper2 / bottom2 are the second lines: the square layouts have only line 1 of the bottom (Bar / Top / Big / Grid) and of the
@@ -14,8 +15,9 @@
 // centre lines (Big Digital, round Grid); left / right are rows 1-2 of a side column (round: the two-line edge groups).
 // The four corners are available in every square layout; `cornerOk` ({TL, TR, BL, BR}) exists on round only, where
 // the corner slots are the "side complications" of Bar / Top, the third top/bottom line of Big Digital, and unused in Grid.
-function computeSlotAvailability(bottomStyle, digitalSides, incompatible, round) {
-  var inc = !!incompatible;
+function computeSlotAvailability(bottomStyle, digitalSides, incompatible, round, threeRows) {
+  // threeRows: the Grid's last row is OFF, which leaves a free band above and below the grid for the centre lines
+  var inc = !!incompatible || (!!threeRows && bottomStyle === 'grid');
   if (round) {
     var leftOn = digitalSides === 'left' || digitalSides === 'both';
     var rightOn = digitalSides === 'right' || digitalSides === 'both';

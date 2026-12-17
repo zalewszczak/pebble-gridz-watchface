@@ -18,7 +18,22 @@
 //   --set KEY=VALUE  any raw CONFIG_* override (repeatable)
 //   --scale F        scale the GIF (default 1)
 //   --no-build  --dry-run  -v
-// Output: tests/emulator/out/showcase/<platform>/style-<n>/frame-NNN.png and showcase-style-<n>-<platform>.gif
+//
+// LIVE MODE (default): works on an emulator that is already running (start it yourself, e.g. `pebble install --emulator emery`, and
+// record its window). Nothing is built, installed, killed or wiped; only settings are sent and, on request, the animations triggered.
+//   node tests/emulator/showcase.js --platform emery --style 3 --anim random --play change
+//   --platform P       emery (default) or gabbro: the emulator the settings and triggers go to
+//   --style N          apply example style N (complications, font, colours, background all change); optional
+//   --font ID          clock font (CONFIG_CLOCK_FONT, the id the font picker uses)
+//   --colors BG,TEXT,ACCENT   Pebble colour bytes of the colour scheme (e.g. 192,255,240)
+//   --bg-image N       preloaded background picture N (turns the custom background on)
+//   --anim N|random    clock animation style: the settings-page list number (1.. real styles) or "random"
+//   --anim-mode one|multiple|random   with --anim-sel A,B,C (list numbers): cycle through those or pick one at random
+//   --play start|change|shake|all     trigger the launch animation (app restart), a time-change animation (steps the emulator clock
+//                      back one minute and forward again) and/or the on-shake animation (tap); repeatable by --play a --play b
+//   --set KEY=VALUE    any raw CONFIG_* override (repeatable)
+// Old behaviour (build, wipe, install, screenshots, GIF) is --gif; everything below this block describes that mode.
+// Output (--gif): tests/emulator/out/showcase/<platform>/style-<n>/frame-NNN.png and showcase-style-<n>-<platform>.gif
 // Storyboard: 1 startup animation, 2 time change (minute) animation, 3 shake (--shake), 4 tour of other styles (--tour).
 // Needs the pebble CLI + emulator (not available in the cloud sandbox where this was written: it has been
 // checked with --dry-run and the GIF step with synthetic frames only) and Python 3 with Pillow for the GIF.
@@ -35,10 +50,17 @@ var PROJECT = path.resolve(HERE, '..', '..');
 var OUT = path.join(HERE, 'out', 'showcase');
 
 function parse(argv) {
-  var o = { platforms: [], style: 1, tour: [], shake: false, shakeSlots: [], anim: null, slow: 4, frames: 10, hold: 1500, sets: [], scale: 1, build: true, dry: false, verbose: false };
+  var o = { live: true, play: [], font: null, colors: null, bgImage: null, animMode: null, animSel: null, platforms: [], style: 1, tour: [], shake: false, shakeSlots: [], anim: null, slow: 4, frames: 10, hold: 1500, sets: [], scale: 1, build: true, dry: false, verbose: false };
   for (var i = 0; i < argv.length; i++) {
     var a = argv[i];
-    if (a === '--platform') o.platforms.push(argv[++i]);
+    if (a === '--gif') o.live = false;
+    else if (a === '--play') o.play.push(argv[++i]);
+    else if (a === '--font') o.font = argv[++i];
+    else if (a === '--colors') o.colors = String(argv[++i]).split(',');
+    else if (a === '--bg-image') o.bgImage = argv[++i];
+    else if (a === '--anim-mode') o.animMode = String(argv[++i]);
+    else if (a === '--anim-sel') o.animSel = String(argv[++i]);
+    else if (a === '--platform') o.platforms.push(argv[++i]);
     else if (a === '--style') o.style = +argv[++i];
     else if (a === '--tour') o.tour = String(argv[++i]).split(',').map(Number).filter(Boolean);
     else if (a === '--shake') o.shake = true;
@@ -66,8 +88,53 @@ function capture(effPath) {
   return JSON.parse(r.stdout);
 }
 
+// Live mode: apply settings to the running emulator and trigger animations; no screenshots, no install, no wipe.
+function liveMain(args) {
+  var pb = new Pebble({ dryRun: args.dry, cwd: PROJECT, verbose: args.verbose || args.dry });
+  var defaults = JSON.parse(fs.readFileSync(path.join(HERE, 'scenarios', '_defaults.json'), 'utf8'));
+  var uuid = JSON.parse(fs.readFileSync(path.join(PROJECT, 'package.json'), 'utf8')).pebble.uuid;
+  var keys = messages.loadKeyIds(PROJECT);
+  var platform = args.platforms[0] || 'emery';
+  var v = { platform: platform };
+  var genDir = path.join(OUT, 'generated', platform);
+  fs.mkdirSync(genDir, { recursive: true });
+  var settings = { CONFIG_STARTUP_CLOCK_ANIM_MODE: '28', CONFIG_CLOCK_ANIM_WHEN: '1' };
+  if (args.anim !== null) {
+    if (String(args.anim).toLowerCase() === 'random') { settings.CONFIG_CLOCK_ANIM_STYLES = '0'; settings.CONFIG_CLOCK_ANIM_MODE = '3'; }
+    else { settings.CONFIG_CLOCK_ANIM_STYLES = String(args.anim); settings.CONFIG_CLOCK_ANIM_MODE = '1'; }
+  }
+  if (args.animMode) settings.CONFIG_CLOCK_ANIM_MODE = { one: '1', multiple: '2', random: '3' }[args.animMode] || '1';
+  if (args.animSel) settings.CONFIG_CLOCK_ANIM_SEL = args.animSel.split(',').map(function (x) { return String(Math.max(0, (+x) - 1)); }).join(',');
+  if (args.font) settings.CONFIG_CLOCK_FONT = args.font;
+  if (args.colors) { settings.CONFIG_CUSTOM_BG = args.colors[0]; settings.CONFIG_CUSTOM_TEXT = args.colors[1]; settings.CONFIG_CUSTOM_ACCENT = args.colors[2]; }
+  if (args.bgImage) { settings.CONFIG_USE_CUSTOM_BG = true; settings.CONFIG_BG_SOURCE = 'p:' + args.bgImage; }
+  if (args.play.indexOf('shake') >= 0 || args.play.indexOf('all') >= 0) settings.CONFIG_SHAKE_ANIM_MODE = '2';
+  args.sets.forEach(function (kv) { var i = kv.indexOf('='); settings[kv.slice(0, i)] = kv.slice(i + 1); });
+  var sc = { name: 'live', group: 'showcase', settings: settings };
+  if (args.style) sc.exampleStyle = args.style;
+  var rs = scenarioLib.resolve(sc, defaults, platform, cli);
+  rs.eff.settingsBase = Object.assign({}, rs.eff.settingsBase, { CONFIG_STARTUP_CLOCK_ANIM_MODE: '28' });
+  var effPath = path.join(genDir, 'live.json');
+  fs.writeFileSync(effPath, JSON.stringify(rs.eff, null, 1));
+  var cap = args.dry ? { messages: [] } : capture(effPath);
+  console.log('== live: ' + platform + ' (settings only: no build, no install, no wipe)');
+  cap.messages.forEach(function (m) { pb.run(messages.messageArgs(m, keys.ids, cli, platform, uuid)); pb.sleep(cli.timing.betweenMessagesMs); });
+  pb.sleep(rs.settleMs);
+  var want = function (k) { return args.play.indexOf(k) >= 0 || args.play.indexOf('all') >= 0; };
+  if (want('start')) { pb.run(messages.expandAll(cli.commands.install, v)); pb.sleep(1500); }
+  if (want('change')) {
+    var now = Math.floor(Date.now() / 1000);
+    pb.run(messages.expandAll(cli.commands.setTime, Object.assign({ unix: now - 60, time: '' }, v))); pb.sleep(1500);
+    pb.run(messages.expandAll(cli.commands.setTime, Object.assign({ unix: now, time: '' }, v))); pb.sleep(2500);
+  }
+  if (want('shake')) pb.run(messages.expandAll(cli.commands.tap, v));
+  console.log('done; the emulator is left as it is');
+  return 0;
+}
+
 function main() {
   var args = parse(process.argv.slice(2));
+  if (args.live && !args.help) return liveMain(args);
   if (args.help) { console.log(fs.readFileSync(__filename, 'utf8').split('\n').slice(2, 24).map(function (l) { return l.replace(/^\/\/ ?/, ''); }).join('\n')); return 0; }
   var pb = new Pebble({ dryRun: args.dry, cwd: PROJECT, verbose: args.verbose || args.dry });
   var defaults = JSON.parse(fs.readFileSync(path.join(HERE, 'scenarios', '_defaults.json'), 'utf8'));

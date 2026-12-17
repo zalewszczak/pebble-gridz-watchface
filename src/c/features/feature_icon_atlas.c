@@ -11,7 +11,7 @@
 #define SLIDE_PASS 3        // the slide starts at most this many cells from the new icon: it passes up to 2 icons
 
 // Loaded lazily, per icon style, for the duration of one paint of the complications layer.
-static GBitmap *s_atlas[4];   // simple, hollow, full color, extra (cells from ICON_CELL_MAIN_COUNT up)
+static GBitmap *s_atlas[5];   // simple, hollow, full color, extra (cells from ICON_CELL_MAIN_COUNT up), outline silhouette of the full color art
 static AppTimer *s_timer;
 static bool s_sliding;      // an icon slid during the current paint, so another paint is needed
 #define STAGGER_MS 200      // start-up: every further icon starts this much later than the one before
@@ -32,9 +32,18 @@ static GBitmap *atlas_view(uint8_t style, GRect r) {
     uint32_t id = style == 0 ? RESOURCE_ID_ICON_ATLAS_SIMPLE
                 : style == 1 ? RESOURCE_ID_ICON_ATLAS_HOLLOW
                 : style == 3 ? RESOURCE_ID_ICON_ATLAS_EXTRA
+                : style == 4 ? ICON_FULLCOLOR_ID(RESOURCE_ID_ICON_ATLAS_OUTLINE)
                 : ICON_FULLCOLOR_ID(RESOURCE_ID_ICON_ATLAS_FULLCOLOR);
     s_atlas[style] = gbitmap_create_with_resource(id);
-    if (!s_atlas[style]) return NULL;
+    if (!s_atlas[style]) {
+      // Out of memory (clock animations hold full-screen buffers, mostly on emery): free the atlases this paint is not
+      // using right now and try once more, so the strip needed (e.g. the extra icons) wins over a cached other one.
+      for (int i = 0; i < 5; i++) {
+        if (i != style && s_atlas[i]) { gbitmap_destroy(s_atlas[i]); s_atlas[i] = NULL; }
+      }
+      s_atlas[style] = gbitmap_create_with_resource(id);
+      if (!s_atlas[style]) return NULL;
+    }
   }
   gbitmap_set_bounds(s_atlas[style], r);
   return s_atlas[style];
@@ -116,8 +125,9 @@ void icon_atlas_draw(GContext *ctx, GPoint pos, uint8_t cell, IconAnim *anim, ui
     // set = light rim); the outline is simply the opposite. One shift and compare, no pixel reading at run time.
     if (st == 2) outline_color = ((ICON_FULLCOLOR_RIM_LIGHT_MASK >> cell) & 1ULL) ? GColorBlack : GColorWhite;
 #endif
-    // Full color art has no tintable ink: its outline uses the hollow art's silhouette.
-    GBitmap *sil = atlas_view(st == 2 ? 1 : st, view);
+    // Full color art has no tintable ink of its own: its outline is the silhouette of the art itself, baked by the
+    // generator into its own atlas (style 4), drawn tinted and shifted around the art.
+    GBitmap *sil = atlas_view(st == 2 ? 4 : st, view);
     if (sil) {
       const GPoint *offs; int offs_n;
       feature_icon_assets_get_outline_offsets(outline_style, &offs, &offs_n);
@@ -253,7 +263,7 @@ void icon_atlas_begin_paint(Layer *layer) {
 }
 
 void icon_atlas_end_paint(Layer *layer) {
-  for (int i = 0; i < 4; i++) {
+  for (int i = 0; i < 5; i++) {
     if (s_atlas[i]) { gbitmap_destroy(s_atlas[i]); s_atlas[i] = NULL; }
   }
   if (s_sliding && !s_timer && layer) s_timer = app_timer_register(SLIDE_FRAME_MS, slide_frame, layer);

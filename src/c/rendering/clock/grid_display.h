@@ -30,6 +30,7 @@ typedef enum {
   GRID_ROW_CONDITIONS,     // SUN_ CLDY PCLD  (phone)
   GRID_ROW_TIMEZONE,       // time in another zone, like the clock
   GRID_ROW_ALTITUDE,       // 085M / 2K5M  (phone)
+  GRID_ROW_OFF,            // blank; on the last row only: the grid has three rows and sits centred, freeing a band above and below
   GRID_ROW_COUNT
 } GridRowType;
 

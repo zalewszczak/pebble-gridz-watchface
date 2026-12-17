@@ -323,6 +323,12 @@ configChangelog.css() +
 '  .service-name { flex: 1 1 auto; font-size: 13px; color: var(--text); }' +
 '  .service-info-btn { width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--border); background: var(--btn-bg); color: var(--text-faint2); font-size: 12px; font-style: italic; font-weight: 700; line-height: 18px; text-align: center; padding: 0; flex: 0 0 auto; }' +
 '  .service-log-line { font-family: monospace; font-size: 11px; white-space: pre-wrap; word-break: break-word; padding: 3px 0; border-bottom: 1px solid var(--border-light); color: var(--text); }' +
+'  #colorPickerModal { z-index: 1500; }' +
+'  .ap-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px solid rgba(128,128,128,0.25); }' +
+'  .ap-name { flex: 1; font-size: 14px; margin: 0; }' +
+'  .ap-play { width: 36px; height: 30px; border-radius: 6px; border: 1px solid #888; background: transparent; color: inherit; cursor: pointer; }' +
+'  .ap-play[disabled] { opacity: 0.35; cursor: default; }' +
+'  #animPopupModal { z-index: 1500; }' +
 '  .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: none; align-items: flex-end; justify-content: center; z-index: 100; overflow: hidden; }' +
 '  .modal-overlay.open { display: flex; }' +
 '  .modal-box { background: var(--card-bg); border-radius: 12px 12px 0 0; padding: 16px; width: 100%; max-width: 400px; max-height: 80vh; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; position: relative; }' +
@@ -475,6 +481,8 @@ configChangelog.css() +
 '  .donate-footnote { text-align: center; color: var(--text-faint); font-size: 11px; line-height: 1.4; margin: 12px 6px 2px; }' +
 '  .modal-confirm-btn { width: 100%; padding: 12px; font-size: 14px; font-weight: 600; color: #fff; background: #ff9200; border: none; border-radius: 8px; margin-top: 8px; }' +
 '  .modal-confirm-btn:active { background: #e08300; }' +
+'  .modal-confirm-btn.is-clean, .slot-save-btn.is-clean { background: var(--border-light); color: var(--text-strong); }' +
+'  .modal-confirm-btn.is-clean:active { background: var(--border-light); }' +
 '  .modal-confirm-btn.danger { background: #e03131; }' +
 '  .modal-confirm-btn.danger:active { background: #c92a2a; }' +
 '  .confirm-image-compare { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 4px 0 12px; }' +
@@ -502,7 +510,7 @@ configChangelog.css() +
 '  .slot-preview-canvas { display: block; width: 100%; height: 64px; border-radius: 10px; border: 1px solid var(--border); }' +
 // Round: the diagram is a circle; every button of a round layout is positioned inline by renderSlotPicker() (ROUND_POS).
 '  #slotPickerDiagram.round-diagram { width: min(300px, 100%); height: auto; aspect-ratio: 1 / 1; margin: 22px auto; background: none; border-radius: 0; overflow: visible; }' +
-'  #slotPickerDiagram.round-diagram::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(to bottom, #4a90d9, #bfe3f5); box-shadow: 0 0 0 2px rgba(0,0,0,0.25); }' +
+'  #slotPickerDiagram.round-diagram::before { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 2px rgba(0,0,0,0.25); }\n  #slotPickerDiagram.round-diagram #slotPickerBg { border-radius: 50%; }' +
 '  #slotPickerDiagram.round-diagram .slot-btn { box-sizing: border-box; height: 20px; min-width: 50px; max-width: 120px; padding: 0 6px; line-height: 18px; font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }' +
 '  #slotPickerDiagram.round-diagram .slot-btn.slot-shake { padding: 0 5px; line-height: 16px; }' +
 '  .slot-preview-info { display: flex; gap: 12px; align-items: center; margin-top: 6px; font-size: 11px; color: var(--text-faint); }' +
@@ -582,6 +590,8 @@ configChangelog.css() +
 '  .slider-with-buttons input[type=range] { flex: 1; }' +
 '  .slider-step-btn { width: 34px; height: 34px; flex-shrink: 0; border-radius: 8px; background: var(--btn-bg); border: 1px solid var(--border); font-size: 20px; font-weight: 700; color: var(--text-strong); line-height: 1; }' +
 '  .grayed-out { opacity: 0.4; pointer-events: none; }' +
+'  #slotPickerBg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; border-radius: inherit; }' +
+'  #slotPickerDiagram .slot-btn { z-index: 1; }' +
 '  #slotPickerDiagram { position: relative; width: 240px; height: 274px; margin: 10px auto; background: linear-gradient(to bottom, #4a90d9, #bfe3f5); border-radius: 8px; overflow: hidden; }' +
 '  .slot-btn { position: absolute; min-width: 54px; padding: 5px 8px; font-size: 11px; font-weight: 700; color: #222; background: rgba(255,255,255,0.85); border: 1px solid rgba(0,0,0,0.2); border-radius: 6px; text-align: center; }' +
 '  .slot-btn:active { background: #fff; }' +
@@ -742,7 +752,9 @@ configChangelog.modalHtml() +
 '    <div class="checkbox-row" style="margin-top:12px;">' +
 '      <input type="checkbox" id="slotEditShake">' +
 '      <label for="slotEditShake" style="margin:0;">Show only when the watch is shaken</label>' +
+'      <button type="button" class="help-btn" onclick="toggleHelp(\'help-slotEditShake\')">?</button>' +
 '    </div>' +
+'    <div class="help" id="help-slotEditShake" style="display:none;">The complication appears when you shake the watch and disappears again after a while. Set how long it stays visible with the "Shake duration" slider in the Animation section, under On shake.</div>' +
 '    <div class="checkbox-row" style="margin-top:8px;">' +
 '      <input type="checkbox" id="slotEditBigIcon" onchange="renderSlotEditPreview()">' +
 '      <label for="slotEditBigIcon" style="margin:0;">Large icons (2&times;)</label>' +
@@ -764,7 +776,7 @@ configChangelog.modalHtml() +
 '    <div class="help" id="help-slotEditOdd" style="display:none;">The icon appears only when something needs your attention, and leaves empty space otherwise: <b>Battery</b> when the charge drops below 20%, <b>Bluetooth</b> when the connection to your phone is lost, <b>Quiet Time</b> while it is switched on. In combinations, every icon that has no % or ON/OFF text beside it behaves this way.</div>' +
 '    </div>' +
 '    <div class="slot-edit-footer">' +
-'      <button type="button" onclick="saveSlotEditor()" style="width:100%; box-sizing:border-box; padding:14px; font-size:16px; font-weight:600; color:#fff; background:#ff9200; border:none; border-radius:8px;">OK</button>' +
+'      <button type="button" id="slotSaveBtn" class="slot-save-btn modal-confirm-btn is-clean" onclick="saveSlotEditor()" style="padding:14px; font-size:16px; margin-top:0;">Save</button>' +
 '      <button type="button" class="modal-cancel-btn" onclick="closeSlotEditor()" style="margin-top:8px;">Cancel</button>' +
 '    </div>' +
 '  </div>' +
@@ -776,7 +788,7 @@ configChangelog.modalHtml() +
 '    <div class="hp-preview"><canvas id="rpPreviewCanvas" width="176" height="' + Math.round(176 * platform.h / platform.w) + '"></canvas></div>' +
 '    <div class="modal-scroll-body" id="rpBody"></div>' +
 '    <div class="modal-footer">' +
-'      <button type="button" class="modal-confirm-btn" onclick="saveRelocPopup()">Save</button>' +
+'      <button type="button" class="modal-confirm-btn is-clean" id="rpSaveBtn" onclick="saveRelocPopup()">Save</button>' +
 '      <button type="button" class="modal-cancel-btn" onclick="cancelRelocPopup()">Cancel</button>' +
 '    </div>' +
 '  </div>' +
@@ -900,6 +912,7 @@ configPluginStyles.warningBoxHtml() +
 '    <div class="section-body" id="section-style" style="display:none;">' +
 '    <div class="help section-intro" onclick="toggleSectionIntro(this)">Complications are small info readouts (weather, health, date/time, and more) placed around your watch face. Tap a slot on the diagram below to pick what it shows and how it\'s colored -- grayed-out slots aren\'t available for your current style.</div>' +
 '    <div id="slotPickerDiagram">' +
+'      <canvas id="slotPickerBg" width="176" height="' + Math.round(176 * platform.h / platform.w) + '"></canvas>' +
 '      <button type="button" class="slot-btn slot-corner-tl" id="slotBtn-cornerTL" onclick="openSlotEditor(\'cornerTL\')"></button>' +
 '      <button type="button" class="slot-btn slot-corner-tr" id="slotBtn-cornerTR" onclick="openSlotEditor(\'cornerTR\')"></button>' +
 '      <button type="button" class="slot-btn slot-corner-bl" id="slotBtn-cornerBL" onclick="openSlotEditor(\'cornerBL\')"></button>' +
@@ -944,7 +957,7 @@ configGrid.gridColorsSectionHtml(current, esc, subsectionLegendHtml) +
 '      <label for="incompatibleSlots" style="margin:0;">Incompatible complications (may overlap the clock)</label>' +
 '      <button type="button" class="help-btn" onclick="toggleHelp(\'help-incompatibleSlots\')">?</button>' +
 '    </div>' +
-'    <div class="help" id="help-incompatibleSlots" style="display:none;">Lets the Grid layout also show the top-centre and bottom-centre complication lines, which sit on top of the grid characters.</div>' +
+'    <div class="help" id="help-incompatibleSlots" style="display:none;">Lets the Grid layout also show the top-centre and bottom-centre complication lines, which sit on top of the grid characters. They are available without this checkbox when the last Grid row is set to OFF (a three-row grid leaves room for them).</div>' +
 '    <div id="showSecondsRow">' +
 '    <div class="checkbox-row subsection">' +
 '      <input type="checkbox" id="showSeconds" ' + secondsChecked + ' onchange="onShowSecondsChange()">' +
@@ -957,7 +970,7 @@ configGrid.gridColorsSectionHtml(current, esc, subsectionLegendHtml) +
 '    <div class="anim-group"><div class="anim-group-title">Fonts</div>' +
 '    <div class="font-pair"><div class="font-col">' +
 '    <div class="subsection">' +
-'      <label for="clockFont">Clock font</label>' +
+'      <div class="field-label-row"><label for="clockFont">Clock</label><button type="button" class="help-btn" style="visibility:hidden;" tabindex="-1">?</button></div>' +
 '      <select id="clockFont" onchange="onClockFontChange()" style="display:none;">' + fontOptionsHtml(clockFontId, false) + '</select>' +
 '      <button type="button" class="font-picker-btn font-picker-trigger" id="clockFontTrigger" onclick="openFontPicker(\'clock\')">' +
 '        <span class="font-picker-preview" id="clockFontTriggerPreview"></span>' +
@@ -965,7 +978,7 @@ configGrid.gridColorsSectionHtml(current, esc, subsectionLegendHtml) +
 '      </button>' +
 '    </div>' +
 '    </div><div class="font-col">' +
-'    <div class="field-label-row"><label for="cornerFont">Complication font</label><button type="button" class="help-btn" onclick="toggleHelp(\'help-cornerFont\')">?</button></div>' +
+'    <div class="field-label-row"><label for="cornerFont">Complications</label><button type="button" class="help-btn" onclick="toggleHelp(\'help-cornerFont\')">?</button></div>' +
 
 '    <select id="cornerFont" onchange="onCornerFontChange()" style="display:none;">' + fontOptionsHtml(cornerFontId, false) + '</select>' +
 '    <button type="button" class="font-picker-btn font-picker-trigger" id="cornerFontTrigger" onclick="openFontPicker(\'cornerFont\')">' +
@@ -974,6 +987,15 @@ configGrid.gridColorsSectionHtml(current, esc, subsectionLegendHtml) +
 '    </button>' +
 '    <div class="help" id="help-cornerFont" style="display:none;">Sets the font used for complication text and the analog date.</div>' +
 '    </div></div>' +
+'    <div class="subsection">' +
+'      <div class="field-label-row"><label>Text outline (legibility)</label><button type="button" class="help-btn" onclick="toggleHelp(\'help-outlineStyle\')">?</button></div>' +
+      modeButtonGroupHtml('outlineStyleGroup', 'outlineStyle', [
+        { value: '0', label: 'None' },
+        { value: '1', label: 'Thin' },
+        { value: '2', label: 'Thick' }
+      ], current.outlineStyle || '1', 'onOutlineStyleChange') +
+'    </div>' +
+'    <div class="help" id="help-outlineStyle" style="display:none;">Draws an outline around text, icons and digits on the watch face so they stay readable over the background. Thin is 1 px, Thick is 2 px. The outline takes extra drawing time, so it uses a little more battery when enabled. This is the same setting in the Style and Complications sections.</div>' +
 '    </div>' +
 '    <div class="anim-group"><div class="anim-group-title">Background and icons</div>' +
 '    <div>' +
@@ -995,15 +1017,6 @@ configGrid.gridColorsSectionHtml(current, esc, subsectionLegendHtml) +
 '      </button>' +
 '      <div class="help" id="help-weatherIconStyle" style="display:none;">Choose how weather and complication icons are drawn in complication slots.</div>' +
 '    </div>' +
-'    <div class="subsection">' +
-'      <div class="field-label-row"><label>Text outline (legibility)</label><button type="button" class="help-btn" onclick="toggleHelp(\'help-outlineStyle\')">?</button></div>' +
-      modeButtonGroupHtml('outlineStyleGroup', 'outlineStyle', [
-        { value: '0', label: 'None' },
-        { value: '1', label: 'Thin' },
-        { value: '2', label: 'Thick' }
-      ], current.outlineStyle || '1', 'onOutlineStyleChange') +
-'    </div>' +
-'    <div class="help" id="help-outlineStyle" style="display:none;">Draws an outline around text, icons and digits on the watch face so they stay readable over the background. Thin is 1 px, Thick is 2 px. The outline takes extra drawing time, so it uses a little more battery when enabled. This is the same setting in the Style and Complications sections.</div>' +
 '    </div>' +
 '    <div class="anim-group"><div class="anim-group-title">Complication data</div>' +
 '    <div class="subsection">' +
@@ -1133,6 +1146,21 @@ configGrid.gridColorsSectionHtml(current, esc, subsectionLegendHtml) +
 '      <input type="hidden" id="customAccentValue" value="' + esc(current.customAccent || '192') + '">' +
 '    </div>' +
 
+'    <div class="modal-overlay" id="animPopupModal">' +
+'      <div class="modal-box">' +
+'        <div class="modal-title">Clock animation</div>' +
+'        <div class="mode-btn-group" id="apModeGroup">' +
+'          <button type="button" class="mode-btn" data-value="0" onclick="apMode(0)">OFF</button>' +
+'          <button type="button" class="mode-btn" data-value="1" onclick="apMode(1)">ONE</button>' +
+'          <button type="button" class="mode-btn" data-value="2" onclick="apMode(2)">MULTIPLE</button>' +
+'          <button type="button" class="mode-btn" data-value="3" onclick="apMode(3)">RANDOM</button>' +
+'        </div>' +
+'        <div class="help" id="apHint" style="margin:6px 0;"></div>' +
+'        <div id="apList" style="max-height:48vh;overflow:auto;"></div>' +
+'        <button type="button" class="modal-confirm-btn is-clean" id="apSaveBtn" onclick="saveAnimPopup()">Save</button>' +
+'        <button type="button" class="modal-cancel-btn" onclick="closeAnimPopup()">Cancel</button>' +
+'      </div>' +
+'    </div>' +
 '    <div class="modal-overlay" id="colorPickerModal">' +
 '      <div class="modal-box">' +
 '        <div class="modal-title" id="colorPickerTitle">Pick a color</div>' +
@@ -1208,7 +1236,7 @@ configGrid.gridColorsSectionHtml(current, esc, subsectionLegendHtml) +
 '  <fieldset>' +
     sectionLegendHtml('animation', 'Animation') +
 '    <div class="section-body" id="section-animation" style="display:none;">' +
-'    <input type="hidden" id="startupClockAnimMode" value="' + ((parseInt(current.startupClockAnimMode, 10) || 0) & 6) + '">' +
+'    <input type="hidden" id="startupClockAnimMode" value="' + (function (v) { v = parseInt(v, 10) || 0; if ((v & 4) && !(v & 8)) v |= 16; return (v & 22) | 8; })(current.startupClockAnimMode) + '">' +
 '    <div class="anim-group"><div class="anim-group-title">Startup animation</div>' +
 '    <div class="checkbox-row subsection">' +
 '      <input type="checkbox" id="startupFlipCheck" ' + (((parseInt(current.startupClockAnimMode, 10) || 0) & 2) ? 'checked' : '') + ' onchange="startupAnimToggle(2)">' +
@@ -1217,11 +1245,12 @@ configGrid.gridColorsSectionHtml(current, esc, subsectionLegendHtml) +
 '    </div>' +
 '    <div class="help" id="help-startupClockAnim" style="display:none;">When the watchface starts, icons slide in and the text of the complications flips through random characters before settling on the real values (about 2 seconds). Uses a little battery each time the watchface is opened.</div>' +
 '    </div>' +
-'    <input type="checkbox" id="clockAnimCheck" style="display:none;" ' + (((parseInt(current.startupClockAnimMode, 10) || 0) & 4) ? 'checked' : '') + '>' +
+'    <input type="checkbox" id="clockAnimCheck" style="display:none;" ' + (((parseInt(current.startupClockAnimMode, 10) || 0) & 20) ? 'checked' : '') + '>' +
 '    <div class="anim-group"><div class="anim-group-title">Clock animation</div>' +
 '    <div class="subsection">' +
-'      <label for="clockAnimStyle">Style <button type="button" class="help-btn" onclick="toggleHelp(\'help-clockAnim\')">?</button></label>' +
-'      <select id="clockAnimStyle" onchange="onClockAnimStyleChange()"></select>' +
+'      <label>Style <button type="button" class="help-btn" onclick="toggleHelp(\'help-clockAnim\')">?</button></label>' +
+'      <input type="hidden" id="clockAnimMode" value="' + esc(current.clockAnimMode || '') + '"><input type="hidden" id="clockAnimSel" value="' + esc(current.clockAnimSel || '') + '"><input type="hidden" id="clockAnimPlay" value="0">' +
+'      <button type="button" class="mode-btn" id="clockAnimPickBtn" onclick="openAnimPopup()" style="width:100%;text-align:left;"></button>' +
 '    </div>' +
 '    <div class="help" id="help-clockAnim" style="display:none;">Animates the clock when the watchface starts and when the hour changes (or every minute, see below). Each layout has its own animation styles. Styles that capture the clock as a picture (flip, odometer, wobble) use a few KB of memory while they run and are not available on black and white watches; where a style cannot run, the light "Count and slide" style is used instead. The animation draws at 30 frames per second for 1-2.5 seconds, so it costs a little battery.</div>' +
 '    <div id="clockAnimOptions" style="display:' + (((parseInt(current.startupClockAnimMode, 10) || 0) & 4) ? '' : 'none') + ';">' +
@@ -1232,6 +1261,11 @@ configGrid.gridColorsSectionHtml(current, esc, subsectionLegendHtml) +
 '      </div>' +
 '      <div class="subsection">' +
 '        <label>Animate</label>' +
+'        <div class="checkbox-row"><input type="checkbox" id="clockAnimOnStart" onchange="onClockAnimTriggerChange()"><label for="clockAnimOnStart" style="margin:0;">When the watchface starts</label></div>' +
+'        <div class="checkbox-row"><input type="checkbox" id="clockAnimOnChange" onchange="onClockAnimTriggerChange()"><label for="clockAnimOnChange" style="margin:0;">When the time changes</label></div>' +
+'      </div>' +
+'      <div class="subsection" id="clockAnimWhenRow">' +
+'        <label>Time changes</label>' +
 '        <input type="hidden" id="clockAnimWhen" value="' + (String(current.clockAnimWhen) === '0' ? '0' : '1') + '">' +
 '        <div class="mode-btn-group" id="clockAnimWhenGroup">' +
 '          <button type="button" class="mode-btn' + (String(current.clockAnimWhen) === '0' ? ' active' : '') + '" data-value="0" onclick="selectClockAnimWhen(\'0\')">EVERY HOUR</button>' +
@@ -1300,16 +1334,6 @@ configGrid.gridColorsSectionHtml(current, esc, subsectionLegendHtml) +
     sectionLegendHtml('weather', 'Weather') +
 '    <div class="section-body" id="section-weather" style="display:none;">' +
 '    <div class="subsection"></div>' +
-'    <div class="anim-group"><div class="anim-group-title">Icons</div>' +
-'    <label>Icons style</label>' +
-'    <button type="button" class="font-picker-btn font-picker-trigger" id="weatherIconStyleTrigger2" onclick="openWeatherIconStylePicker()"></button>' +
-'    <div class="help">Same choice as in Complications.</div>' +
-'    </div>' +
-'    <div class="anim-group"><div class="anim-group-title">Weather data</div>' +
-'    <div class="help section-intro" onclick="toggleSectionIntro(this)">Cloud cover comes from the optional Modern extras plugin (Pebble app plugins).</div>' +
-    configPlugins.weatherSourceHtml(current) +
-
-'    </div>' +
 '    <div class="anim-group"><div class="anim-group-title">Units</div>' +
 '    <div class="field-label-row"><label style="margin-top:10px;">Temperature unit</label><button type="button" class="help-btn" onclick="toggleHelp(\'help-tempUnit\')">?</button></div>' +
       modeButtonGroupHtml('tempUnitGroup', 'tempUnit', [
@@ -1345,6 +1369,16 @@ configGrid.gridColorsSectionHtml(current, esc, subsectionLegendHtml) +
 '    <div class="field-label-row" style="margin-top:12px;"><button type="button" class="secondary-btn" id="loadPrefUnitsBtn" onclick="loadPreferredUnits()">Load units from Pebble app</button><button type="button" class="help-btn" onclick="toggleHelp(\'help-loadPrefUnits\')">?</button></div>' +
 '    <div class="help" id="help-loadPrefUnits" style="display:none;">Sets the temperature, wind speed and altitude units to the ones chosen in the Pebble app (altitude follows its distance unit: km = meters, mi = feet). The air quality scale has no Pebble app equivalent and is left alone. The change is only kept when you save.</div>' +
 '    <div class="help" id="prefUnitsStatus" style="display:none;"></div>' +
+
+'    </div>' +
+'    <div class="anim-group"><div class="anim-group-title">Icons</div>' +
+'    <label>Icons style</label>' +
+'    <button type="button" class="font-picker-btn font-picker-trigger" id="weatherIconStyleTrigger2" onclick="openWeatherIconStylePicker()"></button>' +
+'    <div class="help">Same choice as in Complications.</div>' +
+'    </div>' +
+'    <div class="anim-group"><div class="anim-group-title">Weather data</div>' +
+'    <div class="help section-intro" onclick="toggleSectionIntro(this)">Cloud cover comes from the optional Modern extras plugin (Pebble app plugins).</div>' +
+    configPlugins.weatherSourceHtml(current) +
 
 '    </div>' +
 '    </div>' +
@@ -2092,9 +2126,13 @@ configPluginStyles.script() +
 'var CURRENT_SLOT_KEY = null;' +
 'var SLOT_EDITOR_DRAFT_COLOR = 0;' +
 'var computeSlotAvailabilityPure = ' + require('./settings/slot-availability').computeSlotAvailability.toString() + ';' +
+'function gridThreeRows() {' +
+'  var g = document.getElementById("gridRow3");' +
+'  return !!g && parseInt(g.value, 10) === 11;' +
+'}' +
 'function computeSlotAvailability() {' +
 '  var inc = document.getElementById("incompatibleSlots");' +
-'  return computeSlotAvailabilityPure(currentBottomStyle(), document.getElementById("digitalSides").value, !!(inc && inc.checked), SCREEN_ROUND);' +
+'  return computeSlotAvailabilityPure(currentBottomStyle(), document.getElementById("digitalSides").value, !!(inc && inc.checked), SCREEN_ROUND, gridThreeRows());' +
 '}' +
 'function currentBottomStyle() {' +
 '  var el = document.getElementById("bottomStyleValue");' +
@@ -2492,12 +2530,73 @@ configPluginStyles.script() +
 '  permissionWarningUpdate();' +
 '  document.getElementById("slotEditOdd").checked = oddOn && !!BASE_TO_ODD[contentVal];' +
 '  document.getElementById("slotEditModal").className = "modal-overlay open";' +
+'  SLOT_SNAP = slotSnapTake(slotKey); SLOT_DRAFT_SENT = false;' +
+'  var sb = document.getElementById("slotSaveBtn"); if (sb) sb.className = "slot-save-btn modal-confirm-btn is-clean";' +
 '  renderSlotEditPreview();' +
 '}' +
-'function closeSlotEditor() {' +
-'  document.getElementById("slotEditModal").className = "modal-overlay";' +
-'  CURRENT_SLOT_KEY = null;' +
+'var SLOT_SNAP = null, SLOT_LIVE_TIMER = null, SLOT_DRAFT_SENT = false;' +
+'function slotHiddenIds(key) {' +
+'  var def = SLOT_DEFS[key], ids = [def.contentId, def.colorId, key + "Shake", key + "BigIcon", key + "IconRow"];' +
+'  if (def.customPrimsId) ids.push(def.customPrimsId);' +
+'  return ids.filter(function (id) { return !!document.getElementById(id); });' +
 '}' +
+'function slotSnapTake(key) { var o = {}; slotHiddenIds(key).forEach(function (id) { o[id] = document.getElementById(id).value; }); return o; }' +
+// The values the editor would save right now (custom primitives are only committed on Save).
+'function slotDraftValues(key) {' +
+'  var def = SLOT_DEFS[key], o = {};' +
+'  var c = document.getElementById("slotEditContent").value;' +
+'  if (BASE_TO_ODD[c] && document.getElementById("slotEditOdd").checked) c = BASE_TO_ODD[c];' +
+'  o[def.contentId] = c;' +
+'  o[def.colorId] = String(SLOT_EDITOR_DRAFT_COLOR);' +
+'  o[key + "Shake"] = document.getElementById("slotEditShake").checked ? "1" : "0";' +
+'  o[key + "BigIcon"] = document.getElementById("slotEditBigIcon").checked ? "1" : "0";' +
+'  if (document.getElementById(key + "IconRow") && typeof iconRowEditorSave === "function") { var ir = document.getElementById("slotEditIconRow"); o[key + "IconRow"] = ir.disabled ? "0" : (ir.checked ? "1" : "0"); }' +
+'  return o;' +
+'}' +
+'function slotEditDirty() {' +
+'  if (!CURRENT_SLOT_KEY || !SLOT_SNAP) return false;' +
+'  var d = slotDraftValues(CURRENT_SLOT_KEY);' +
+'  for (var id in d) { if (SLOT_SNAP[id] !== undefined && String(SLOT_SNAP[id]) !== String(d[id]) && !(id.slice(-7) === "IconRow" && SLOT_SNAP[id] === "" && d[id] === "0")) return true; }' +
+'  return false;' +
+'}' +
+'function slotEditDraftChanged() {' +
+'  if (!CURRENT_SLOT_KEY || !SLOT_SNAP) return;' +
+'  var dirty = slotEditDirty();' +
+'  var b = document.getElementById("slotSaveBtn"); if (b) b.className = "slot-save-btn modal-confirm-btn" + (dirty ? "" : " is-clean");' +
+'  if (typeof LIVE === "undefined" || !LIVE.active) return;' +
+'  if (!dirty && !SLOT_DRAFT_SENT) return;' +
+'  clearTimeout(SLOT_LIVE_TIMER);' +
+'  SLOT_LIVE_TIMER = setTimeout(function () { slotLiveApply(dirty); }, 450);' +
+'}' +
+// Live editing: the draft goes into the hidden fields (what collectSettings reads) and to the watch; Cancel puts the old values back and sends them again.
+'function slotLiveApply(dirty) {' +
+'  if (!CURRENT_SLOT_KEY || !SLOT_SNAP) return;' +
+'  if (LIVE.busy) { SLOT_LIVE_TIMER = setTimeout(function () { slotLiveApply(dirty); }, 300); return; }' +
+'  var vals = dirty ? slotDraftValues(CURRENT_SLOT_KEY) : SLOT_SNAP;' +
+'  for (var id in vals) { var el = document.getElementById(id); if (el) el.value = vals[id]; }' +
+'  SLOT_DRAFT_SENT = dirty;' +
+'  try { liveSend(collectSettings(false), false); } catch (e) { }' +
+'}' +
+'function slotEditorHide() {' +
+'  document.getElementById("slotEditModal").className = "modal-overlay";' +
+'  CURRENT_SLOT_KEY = null; SLOT_SNAP = null; SLOT_DRAFT_SENT = false;' +
+'  clearTimeout(SLOT_LIVE_TIMER);' +
+'}' +
+'function closeSlotEditor() {' +
+'  if (CURRENT_SLOT_KEY && SLOT_SNAP) {' +
+'    var snap = SLOT_SNAP, wasSent = SLOT_DRAFT_SENT;' +
+'    for (var id in snap) { var el = document.getElementById(id); if (el) el.value = snap[id]; }' +
+'    slotEditorHide();' +
+'    if (wasSent) { try { liveSend(collectSettings(false), false); } catch (e) { } }' +
+'    try { renderSlotPicker(); updatePreview(); } catch (e) { }' +
+'    return;' +
+'  }' +
+'  slotEditorHide();' +
+'}' +
+'(function () {' +
+'  var m = document.getElementById("slotEditModal"); if (!m) return;' +
+'  ["input", "change", "click"].forEach(function (ev) { m.addEventListener(ev, function () { setTimeout(slotEditDraftChanged, 30); }, true); });' +
+'})();' +
 'function saveSlotEditor() {' +
 '  if (!CURRENT_SLOT_KEY) return;' +
 '  var def = SLOT_DEFS[CURRENT_SLOT_KEY];' +
@@ -2513,7 +2612,7 @@ configPluginStyles.script() +
 '    if (committed === null) return;' +
 '    document.getElementById(def.customPrimsId).value = committed;' +
 '  }' +
-'  closeSlotEditor();' +
+'  slotEditorHide();' +
 '  renderSlotPicker();' +
 '  updateWeatherIconStyleVisibility();' +
 '  updatePreview();' +
@@ -3017,26 +3116,42 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 '  say("");' +
 '  phoneAction({ CONFIG_PLAY_SOUND: sound, CONFIG_PLAY_VOLUME: vol });' +
 '}' +
+'function clockAnimModeNorm(v) {' +
+'  v = parseInt(v, 10) || 0;' +
+'  if ((v & 4) && !(v & 8)) v |= 16;' +   // older settings: one switch meant start and time change
+'  return (v & 22) | 8;' +
+'}' +
 'function startupAnimSync() {' +
 '  var el = document.getElementById("startupClockAnimMode");' +
-'  var v = (parseInt(el.value, 10) || 0) & 6;' +
+'  var v = clockAnimModeNorm(el.value);' +
 '  el.value = String(v);' +
 '  var cb = document.getElementById("startupFlipCheck");' +
 '  if (cb) cb.checked = (v & 2) === 2;' +
+'  var s = document.getElementById("clockAnimOnStart"); if (s) s.checked = (v & 16) === 16;' +
+'  var c = document.getElementById("clockAnimOnChange"); if (c) c.checked = (v & 4) === 4;' +
 '  var cc = document.getElementById("clockAnimCheck");' +
-'  if (cc) cc.checked = (v & 4) === 4;' +
+'  if (cc) cc.checked = (v & 20) !== 0;' +
 '  refreshClockAnimUi();' +
 '}' +
-'function startupAnimToggle(bit) {' +
+// Writes the three switches into the one stored value. OFF (clockAnimCheck unchecked) clears both clock animation bits.
+'function startupAnimStore() {' +
 '  var cb = document.getElementById("startupFlipCheck");' +
 '  var cc = document.getElementById("clockAnimCheck");' +
-'  document.getElementById("startupClockAnimMode").value = String(((cb && cb.checked) ? 2 : 0) | ((cc && cc.checked) ? 4 : 0));' +
+'  var s = document.getElementById("clockAnimOnStart"), c = document.getElementById("clockAnimOnChange");' +
+'  var on = cc && cc.checked;' +
+'  document.getElementById("startupClockAnimMode").value = String(((cb && cb.checked) ? 2 : 0) | (on && s && s.checked ? 16 : 0) | (on && c && c.checked ? 4 : 0) | 8);' +
+'}' +
+'function startupAnimToggle(bit) {' +
+'  startupAnimStore();' +
 '  refreshClockAnimUi();' +
 '  if (typeof refreshAllSectionSubheaders === "function") refreshAllSectionSubheaders();' +
 '  if (bit === 4) clockAnimPreview();' +
 '}' +
-// Clock animation styles of this layout; the style numbers are what the
-// watch receives (clock_anim.h). "ram" styles capture the clock as a picture while they run.
+'function onClockAnimTriggerChange() {' +
+'  var s = document.getElementById("clockAnimOnStart"), c = document.getElementById("clockAnimOnChange");' +
+'  if (s && c && !s.checked && !c.checked) c.checked = true;' +   // at least one trigger while the animation is on
+'  startupAnimToggle(4);' +
+'}' +
 'var CLOCK_ANIM_LAYOUTS = ["grid"];' +
 'var CLOCK_ANIM_DEFAULTS = [3];' +
 'var CLOCK_ANIM_STYLES = (function () {' +
@@ -3096,50 +3211,173 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 '  var v = document.getElementById("clockAnimSpeedVal");' +
 '  if (r && v) v.textContent = (parseInt(r.value, 10) / 2).toFixed(1) + " s";' +
 '}' +
+'function clockAnimLayoutIndex() {' +
+'  var li = CLOCK_ANIM_LAYOUTS.indexOf(currentBottomStyle());' +
+'  return li < 0 ? 0 : li;' +
+'}' +
+'function clockAnimSelArray(li) {' +
+'  var parts = String(document.getElementById("clockAnimSel").value || "").split("|");' +
+'  var real = CLOCK_ANIM_STYLES[li].length - 1, out = [];' +
+'  String(parts[li] || "").split(",").forEach(function (x) { var v = parseInt(x, 10); if (!isNaN(v) && v >= 0 && v < real && out.indexOf(v) < 0) out.push(v); });' +
+'  return out.sort(function (a, b) { return a - b; });' +
+'}' +
+// Current choice read from the hidden inputs: mode 0 off, 1 one, 2 several in order, 3 several at random; style = real index of ONE.
+'function clockAnimState() {' +
+'  var li = clockAnimLayoutIndex();' +
+'  var on = document.getElementById("clockAnimCheck").checked;' +
+'  var m = String(document.getElementById("clockAnimMode").value || "");' +
+'  var one = clockAnimStylesArray()[li];' +
+'  if (m !== "1" && m !== "2" && m !== "3") m = one === 0 ? "3" : "1";' +
+'  var sel = clockAnimSelArray(li);' +
+'  var real = CLOCK_ANIM_STYLES[li].length - 1;' +
+'  if (m === "3" && !sel.length) for (var i = 0; i < real; i++) sel.push(i);' +
+'  if (m === "2" && !sel.length) sel = [Math.max(0, one - 1)];' +
+'  return { li: li, mode: on ? parseInt(m, 10) : 0, kept: parseInt(m, 10), one: Math.max(0, one - 1), sel: sel };' +
+'}' +
+'function clockAnimSummary(st) {' +
+'  var list = CLOCK_ANIM_STYLES[st.li];' +
+'  if (st.mode === 0) return "Off";' +
+'  if (st.mode === 1) return list[st.one + 1].n;' +
+'  if (st.mode === 2) return st.sel.length < 2 ? list[(st.sel[0] || 0) + 1].n : "Cycle through " + st.sel.length + " animations";' +
+'  return st.sel.length >= list.length - 1 ? "Random (all animations)" : "Random of " + st.sel.length + " animations";' +
+'}' +
 'function refreshClockAnimUi() {' +
 '  var cc = document.getElementById("clockAnimCheck");' +
 '  var box = document.getElementById("clockAnimOptions");' +
 '  if (!cc || !box) return;' +
 '  box.style.display = cc.checked ? "" : "none";' +
-'  var li = CLOCK_ANIM_LAYOUTS.indexOf(currentBottomStyle());' +
-'  if (li < 0) li = 0;' +
-'  var sel = document.getElementById("clockAnimStyle");' +
-'  var list = CLOCK_ANIM_STYLES[li];' +
-'  var cur = clockAnimStylesArray()[li];' +
-'  var html = \'<option value="-1"\' + (cc.checked ? "" : " selected") + ">Off</option>";' +
-'  html += \'<option disabled>\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500</option>\';' +
-'  for (var i = 0; i < list.length; i++) { html += \'<option value="\' + i + \'"\' + (cc.checked && i === cur ? " selected" : "") + ">" + list[i].n + "</option>"; if (i === 0) html += \'<option disabled>\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500\\u2500</option>\'; }' +
-'  sel.innerHTML = html;' +
-'  sel.value = cc.checked ? String(cur) : "-1";' +
-'  document.getElementById("clockAnimStyleNote").textContent = list[cur].d;' +
+'  var st = clockAnimState();' +
+'  var b = document.getElementById("clockAnimPickBtn");' +
+'  if (b) b.textContent = clockAnimSummary(st);' +
+'  var note = document.getElementById("clockAnimStyleNote");' +
+'  if (note) note.textContent = st.mode === 1 ? CLOCK_ANIM_STYLES[st.li][st.one + 1].d : "";' +
+'  var whenRow = document.getElementById("clockAnimWhenRow");' +
+'  var oc = document.getElementById("clockAnimOnChange");' +
+'  if (whenRow) whenRow.style.display = (oc && oc.checked) ? "" : "none";' +
 '  refreshClockAnimMonoWarn();' +
 '  refreshClockAnimWhenButtons();' +
 '}' +
 'function refreshClockAnimMonoWarn() {' +
 '  var w = document.getElementById("clockAnimMonoWarn");' +
 '  if (!w) return;' +
-'  var li = CLOCK_ANIM_LAYOUTS.indexOf(currentBottomStyle());' +
-'  if (li < 0) li = 0;' +
-'  var st = CLOCK_ANIM_STYLES[li][clockAnimStylesArray()[li]];' +
+'  var s = clockAnimState();' +
+'  var list = CLOCK_ANIM_STYLES[s.li];' +
 '  var f = fontLookupEntry(document.getElementById("clockFont").value);' +
+'  var needs = false;' +
+'  if (s.mode === 1) needs = !!(list[s.one + 1].m);' +
+'  else if (s.mode > 1) needs = s.sel.some(function (i) { return !!list[i + 1].m; });' +
 '  var t = document.getElementById("clockAnimMonoWarnTxt");' +
-'  if (t) t.textContent = (st && st.r) ? "Some of the random animations cut and scale each digit inside a fixed cell and look best with a monospaced clock font (the font picker has a Monospaced filter). Your clock font has digits of different widths, so those may look uneven." : "This style cuts and scales each digit inside a fixed cell and looks best with a monospaced clock font (the font picker has a Monospaced filter). Your clock font has digits of different widths, so the animation may look uneven.";' +
-'  w.style.display = (st && (st.m || st.r) && f && !f.mono) ? "" : "none";' +
+'  if (t) t.textContent = "Some of the chosen animations cut and scale each digit inside a fixed cell and look best with a monospaced clock font (the font picker has a Monospaced filter). Your clock font has digits of different widths, so those animations may look uneven.";' +
+'  w.style.display = (needs && f && !f.mono) ? "" : "none";' +
 '}' +
-'function onClockAnimStyleChange() {' +
-'  var li = CLOCK_ANIM_LAYOUTS.indexOf(currentBottomStyle());' +
-'  if (li < 0) li = 0;' +
-'  var v = parseInt(document.getElementById("clockAnimStyle").value, 10);' +
-'  var cc = document.getElementById("clockAnimCheck");' +
-'  if (isNaN(v) || v < 0) { cc.checked = false; }' +
-'  else {' +
-'    cc.checked = true;' +
-'    var arr = clockAnimStylesArray();' +
-'    arr[li] = v;' +
-'    document.getElementById("clockAnimStyles").value = arr.join(",");' +
+// ---- animation popup: OFF / ONE / MULTIPLE / RANDOM, a checkbox and a play button per animation ----
+'var AP = { open: false, mode: 0, sel: [], li: 0, snap: null, played: false };' +
+'function apSnapshot() {' +
+'  var ids = ["clockAnimMode", "clockAnimSel", "clockAnimStyles", "startupClockAnimMode", "clockAnimPlay"];' +
+'  var o = {}; ids.forEach(function (i) { o[i] = document.getElementById(i).value; });' +
+'  o.check = document.getElementById("clockAnimCheck").checked;' +
+'  return o;' +
+'}' +
+'function apRestore(o) {' +
+'  Object.keys(o).forEach(function (k) { if (k !== "check") document.getElementById(k).value = o[k]; });' +
+'  document.getElementById("clockAnimCheck").checked = o.check;' +
+'}' +
+'function openAnimPopup() {' +
+'  var m = document.getElementById("animPopupModal");' +
+'  if (m.parentNode !== document.body) document.body.appendChild(m);' +
+'  var st = clockAnimState();' +
+'  AP.li = st.li; AP.snap = apSnapshot(); AP.played = false;' +
+'  AP.mode = st.mode; AP.sel = st.mode === 1 ? [st.one] : st.sel.slice(); AP.keep = st.kept;' +
+'  if (AP.mode === 0) AP.sel = [st.one];' +
+'  AP.draft = JSON.stringify([AP.mode, AP.sel]);' +
+'  m.className = "modal-overlay open";' +
+'  AP.open = true;' +
+'  apRender();' +
+'}' +
+'function apDirty() { return JSON.stringify([AP.mode, AP.sel]) !== AP.draft; }' +
+'function apRender() {' +
+'  var list = CLOCK_ANIM_STYLES[AP.li];' +
+'  var live = typeof LIVE !== "undefined" && LIVE.active;' +
+'  var g = document.getElementById("apModeGroup").getElementsByClassName("mode-btn");' +
+'  for (var i = 0; i < g.length; i++) g[i].className = "mode-btn" + (parseInt(g[i].getAttribute("data-value"), 10) === AP.mode ? " active" : "");' +
+'  var html = "";' +
+'  if (AP.mode !== 0) {' +
+'    for (var k = 1; k < list.length; k++) {' +
+'      var idx = k - 1, on = AP.sel.indexOf(idx) >= 0;' +
+'      html += \'<div class="ap-row"><label class="ap-name"><input type="checkbox" \' + (on ? "checked" : "") + \' onchange="apToggle(\' + idx + \')"> \' + list[k].n + \'</label>\' +' +
+'        \'<button type="button" class="ap-play" \' + (live ? "" : "disabled ") + \'title="\' + (live ? "Play this animation on the watch" : "Playing on the watch works when the settings are open live from the Pebble app") + \'" onclick="apPlay(\' + idx + \')">&#9654;</button></div>\';' +
+'    }' +
 '  }' +
-'  startupAnimToggle(4);' +
+'  document.getElementById("apList").innerHTML = html;' +
+'  var hint = { 0: "No clock animation.", 1: "One animation: ticking another one unticks the first.", 2: "The watch plays the ticked animations one after another, in list order.", 3: "The watch plays one of the ticked animations at random (none ticked = any)." };' +
+'  document.getElementById("apHint").textContent = hint[AP.mode];' +
+'  var sb = document.getElementById("apSaveBtn");' +
+'  if (sb) sb.className = "modal-confirm-btn" + (apDirty() ? "" : " is-clean");' +
 '}' +
+'function apMode(m) {' +
+'  if (m === 1 && AP.sel.length > 1) AP.sel = [AP.sel[0]];' +
+'  if (m === 1 && !AP.sel.length) AP.sel = [clockAnimStylesArray()[AP.li] > 0 ? clockAnimStylesArray()[AP.li] - 1 : 0];' +
+'  AP.mode = m;' +
+'  apRender();' +
+'}' +
+'function apToggle(idx) {' +
+'  var at = AP.sel.indexOf(idx);' +
+'  if (AP.mode === 1) AP.sel = [idx];' +
+'  else if (at >= 0) AP.sel.splice(at, 1);' +
+'  else AP.sel.push(idx);' +
+'  AP.sel.sort(function (a, b) { return a - b; });' +
+'  apRender();' +
+'}' +
+'function apSendLive(st) {' +
+'  if (typeof LIVE === "undefined" || !LIVE.active) return;' +
+'  if (LIVE.busy) { setTimeout(function () { apSendLive(st); }, 300); return; }' +
+'  try { liveSend(st, false); } catch (e) {}' +
+'}' +
+// Plays one style on the watch: sends the settings with that style chosen, then puts the real hidden values back.
+'function apPlay(idx) {' +
+'  var snap = apSnapshot();' +
+'  var arr = clockAnimStylesArray(); arr[AP.li] = idx + 1;' +
+'  document.getElementById("clockAnimStyles").value = arr.join(",");' +
+'  document.getElementById("clockAnimMode").value = "1";' +
+'  document.getElementById("clockAnimCheck").checked = true;' +
+'  var v = clockAnimModeNorm(document.getElementById("startupClockAnimMode").value);' +
+'  document.getElementById("startupClockAnimMode").value = String(v | 4);' +
+'  var p = (parseInt(document.getElementById("clockAnimPlay").value, 10) || 0) % 255 + 1;' +
+'  document.getElementById("clockAnimPlay").value = String(p);' +
+'  var st = collectSettings(false);' +
+'  apRestore(snap);' +
+'  document.getElementById("clockAnimPlay").value = String(p);' +
+'  AP.played = true;' +
+'  apSendLive(st);' +
+'}' +
+'function apFinish(save) {' +
+'  document.getElementById("animPopupModal").className = "modal-overlay";' +
+'  AP.open = false;' +
+'  if (!save) apRestore(AP.snap);' +
+'  else {' +
+'    var cc = document.getElementById("clockAnimCheck");' +
+'    cc.checked = AP.mode !== 0;' +
+'    if (AP.mode !== 0) {' +
+'      document.getElementById("clockAnimMode").value = String(AP.mode);' +
+'      var parts = String(document.getElementById("clockAnimSel").value || "").split("|");' +
+'      while (parts.length < CLOCK_ANIM_STYLES.length) parts.push("");' +
+'      parts[AP.li] = AP.sel.join(",");' +
+'      document.getElementById("clockAnimSel").value = parts.join("|");' +
+'      var arr = clockAnimStylesArray();' +
+'      if (AP.mode === 1 || AP.sel.length) arr[AP.li] = (AP.sel.length ? AP.sel[0] : 0) + 1;' +
+'      document.getElementById("clockAnimStyles").value = arr.join(",");' +
+'      var s = document.getElementById("clockAnimOnStart"), c = document.getElementById("clockAnimOnChange");' +
+'      if (s && c && !s.checked && !c.checked) { s.checked = true; c.checked = true; }' +
+'    }' +
+'    startupAnimStore();' +
+'  }' +
+'  document.getElementById("clockAnimPlay").value = "0";' +
+'  refreshClockAnimUi();' +
+'  if (typeof refreshAllSectionSubheaders === "function") refreshAllSectionSubheaders();' +
+'  if (save || AP.played) apSendLive(collectSettings(false));' +
+'}' +
+'function saveAnimPopup() { apFinish(true); }' +
+'function closeAnimPopup() { apFinish(false); }' +
 // The watch plays the chosen animation once whenever the animation choice arrives changed, so a preview is just
 // an immediate live send (non-live pages apply on Save, where the watch previews it as the settings arrive).
 'function clockAnimPreview() {' +
@@ -3442,9 +3680,12 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 '  CURRENT_PICKER_ROLE = role;' +
 '  CURRENT_PICKER_SCHEME = scheme || "day";' +
 '  var titles = { text: "Pick main color", accent: "Pick accent color", bg: "Pick background color" };' +
-'  document.getElementById("colorPickerTitle").textContent = titles[role] || "Pick a color";' +
+'  var isRow = String(role).indexOf("gridrow") === 0;' +
+'  document.getElementById("colorPickerTitle").textContent = isRow ? "Pick color for row " + (parseInt(String(role).slice(7), 10) + 1) : (titles[role] || "Pick a color");' +
 '  renderHexColorGrid();' +
-'  document.getElementById("colorPickerModal").className = "modal-overlay open";' +
+'  var cpm = document.getElementById("colorPickerModal");' +
+'  if (cpm.parentNode !== document.body) document.body.appendChild(cpm);' +
+'  cpm.className = "modal-overlay open";' +
 '}' +
 'function closeColorPicker() {' +
 '  document.getElementById("colorPickerModal").className = "modal-overlay";' +
@@ -3628,10 +3869,14 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 '];' +
 'var PEBBLE_WHEEL_HOLLOW = [{q:0,r:1},{q:1,r:0},{q:1,r:1},{q:2,r:-1},{q:2,r:0}];' +
 
+'function pickerHiddenId(role, scheme) {' +
+'  if (String(role).indexOf("gridrow") === 0) return "gridCustom" + String(role).slice(7);' +
+'  return customHiddenIdFor(role, scheme);' +
+'}' +
 'function renderHexColorGrid() {' +
 '  var container = document.getElementById("hexColorGrid");' +
 '  container.innerHTML = "";' +
-'  var hiddenId = customHiddenIdFor(CURRENT_PICKER_ROLE, CURRENT_PICKER_SCHEME);' +
+'  var hiddenId = pickerHiddenId(CURRENT_PICKER_ROLE, CURRENT_PICKER_SCHEME);' +
 '  var selected = parseInt(document.getElementById(hiddenId).value, 10);' +
 '  var size = 15;' +
 '  var centerX = 130, centerY = 127.5;' +
@@ -3665,8 +3910,10 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 'function pickColor(byte) {' +
 '  if (!CURRENT_PICKER_ROLE) return;' +
 '  var scheme = CURRENT_PICKER_SCHEME;' +
-'  document.getElementById(customHiddenIdFor(CURRENT_PICKER_ROLE, scheme)).value = byte;' +
+'  var isRow = String(CURRENT_PICKER_ROLE).indexOf("gridrow") === 0;' +
+'  document.getElementById(pickerHiddenId(CURRENT_PICKER_ROLE, scheme)).value = byte;' +
 '  closeColorPicker();' +
+'  if (isRow) { gridColorsRefresh(); updatePreview(); return; }' +
 '  updateColorRoleButtons(scheme);' +
 '  if (scheme !== "night") updatePreview();' +
 '}' +
@@ -3687,7 +3934,7 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 '    var btns = document.getElementById("gcGroup-" + r).getElementsByClassName("mode-btn");' +
 '    for (var k = 0; k < btns.length; k++) btns[k].className = "mode-btn" + (parseInt(btns[k].getAttribute("data-value"), 10) === role ? " active" : "");' +
 '    document.getElementById("gcCustomRow-" + r).style.display = role === 3 ? "" : "none";' +
-'    document.getElementById("gcCustomInput-" + r).value = hexFromByte(parseInt(document.getElementById("gridCustom" + r).value, 10) & 255);' +
+'    document.getElementById("gcCustomSwatch-" + r).style.background = hexFromByte(parseInt(document.getElementById("gridCustom" + r).value, 10) & 255);' +
 '    names.push(GC_ROLE_NAMES[role]);' +
 '  }' +
 '  try { setSubsubheaderText("gridcolors", names.join(" \u00b7 ")); } catch (e) { }' +
@@ -3700,12 +3947,6 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 '}' +
 'function gridColorPick(r, role) {' +
 '  document.getElementById("gridColor" + r).value = String(role);' +
-'  gridColorsRefresh();' +
-'  updatePreview();' +
-'}' +
-'function gridCustomPick(r) {' +
-'  var hex = document.getElementById("gcCustomInput-" + r).value;' +
-'  document.getElementById("gridCustom" + r).value = String(hexToByte(hex));' +
 '  gridColorsRefresh();' +
 '  updatePreview();' +
 '}' +
@@ -3744,6 +3985,8 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 '  if (!root || RP.kind) return;' +
 '  RP.kind = kind; RP.home = root.parentNode; RP.next = root.nextSibling;' +
 '  RP.snap = rpTake(kind);' +
+'  try { RP.snapJson = JSON.stringify(RP.snap); } catch (e) { RP.snapJson = ""; }' +
+'  rpMarkDirty(false);' +
 '  document.getElementById("rpTitle").textContent = RP_TITLES[kind];' +
 '  var body = document.getElementById("rpBody");' +
 '  body.appendChild(root);' +
@@ -3764,6 +4007,16 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 '  try { refreshAllSectionSubheaders(); } catch (e) { }' +
 '  updatePreview();' +
 '}' +
+'function rpMarkDirty(d) { var b = document.getElementById("rpSaveBtn"); if (b) b.className = "modal-confirm-btn" + (d ? "" : " is-clean"); }' +
+'function rpCheckDirty() {' +
+'  if (!RP.kind || !RP.snap) return;' +
+'  var now = ""; try { now = JSON.stringify(rpTake(RP.kind)); } catch (e) { return; }' +
+'  rpMarkDirty(now !== RP.snapJson);' +
+'}' +
+'(function () {' +
+'  var body = document.getElementById("rpBody"); if (!body) return;' +
+'  ["input", "change", "click", "touchend", "pointerup", "scroll"].forEach(function (ev) { body.addEventListener(ev, function () { setTimeout(rpCheckDirty, 80); }, true); });' +
+'})();' +
 'function saveRelocPopup() { rpClose(); }' +
 'function cancelRelocPopup() {' +
 '  if (!RP.kind) return;' +

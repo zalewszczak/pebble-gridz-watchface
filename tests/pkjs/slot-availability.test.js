@@ -43,3 +43,12 @@ test('round: Bar / Top always have the edge groups, corners follow "Side complic
   assert.deepStrictEqual(a.cornerOk, { TL: true, TR: false, BL: true, BR: false });
   assert.deepStrictEqual(avail('digitalTop', 'both', false, true).cornerOk, { TL: true, TR: true, BL: true, BR: true });
 });
+
+test('grid with the last row OFF (three rows) frees the top and bottom centre lines on square screens', () => {
+  const g = avail('grid', 'none', false, false, true);
+  assert.strictEqual(g.upper, true);
+  assert.strictEqual(g.bottom, true);
+  const f = avail('grid', 'none', false, false, false);
+  assert.strictEqual(f.upper, false);
+  assert.strictEqual(avail('digital', 'none', false, false, true).upper2, true);
+});

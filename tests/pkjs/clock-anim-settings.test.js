@@ -17,16 +17,18 @@ function run(platformName, store, script) {
 }
 
 test('animation bit 4 survives the mode mask and the default style is the light one', () => {
-  assert.strictEqual(run('emery', { CONFIG_STARTUP_CLOCK_ANIM_MODE: '6' }, 'c.startupClockAnimModeCode()'), 6);
+  assert.strictEqual(run('emery', { CONFIG_STARTUP_CLOCK_ANIM_MODE: '6' }, 'c.startupClockAnimModeCode()'), 22);   // older page: one switch meant start and change
+  assert.strictEqual(run('emery', { CONFIG_STARTUP_CLOCK_ANIM_MODE: '12' }, 'c.startupClockAnimModeCode()'), 4);   // new page: on time change only
+  assert.strictEqual(run('emery', { CONFIG_STARTUP_CLOCK_ANIM_MODE: '24' }, 'c.startupClockAnimModeCode()'), 16);  // on start only
   assert.strictEqual(run('emery', {}, 'c.clockAnimStyleCode()'), 3);
-  assert.strictEqual(run('emery', {}, 'c.startupClockAnimModeCode()'), 4);                                  // clock animation on by default
+  assert.strictEqual(run('emery', {}, 'c.startupClockAnimModeCode()'), 20);                                  // clock animation on by default
 });
 
 test('the stored style is sent; out of range falls back to the default', () => {
   assert.strictEqual(run('emery', { CONFIG_CLOCK_ANIM_STYLES: '8' }, 'c.clockAnimStyleCode()'), 8);
   // Random is the entry after the last real style; one past that is not valid
-  assert.strictEqual(run('emery', { CONFIG_CLOCK_ANIM_STYLES: '24' }, 'c.clockAnimStyleCode()'), 24);
-  assert.strictEqual(run('emery', { CONFIG_CLOCK_ANIM_STYLES: '25' }, 'c.clockAnimStyleCode()'), 3);
+  assert.strictEqual(run('emery', { CONFIG_CLOCK_ANIM_STYLES: '25' }, 'c.clockAnimStyleCode()'), 25);
+  assert.strictEqual(run('emery', { CONFIG_CLOCK_ANIM_STYLES: '26' }, 'c.clockAnimStyleCode()'), 3);
   assert.strictEqual(run('emery', { CONFIG_CLOCK_ANIM_STYLES: 'x' }, 'c.clockAnimStyleCode()'), 3);
 });
 

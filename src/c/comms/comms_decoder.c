@@ -207,6 +207,12 @@ static const uint16_t SETTINGS_BLOB_OFFSETS[] = {
   offsetof(WatchData, grid_custom[1]),
   offsetof(WatchData, grid_custom[2]),
   offsetof(WatchData, grid_custom[3]),
+  offsetof(WatchData, clock_anim_order),
+  offsetof(WatchData, clock_anim_mask[0]),
+  offsetof(WatchData, clock_anim_mask[1]),
+  offsetof(WatchData, clock_anim_mask[2]),
+  offsetof(WatchData, clock_anim_mask[3]),
+  offsetof(WatchData, clock_anim_play),
 };
 
 // Consolidated settings fields: EDGE_LINE_COLOR_MODE is a fixed byte layout, COLORS is unpacked field-by-field.
@@ -240,7 +246,9 @@ CommsChangeFlags comms_decoder_apply(DictionaryIterator *iter, WatchData *data) 
   // Apply common settings and grouped fields before valid-payload fields.
   const uint8_t old_style = d->bottom_style, old_clock_font = d->clock_font;
   const uint8_t old_anim_style = d->clock_anim_style, old_anim_when = d->clock_anim_when, old_anim_speed = d->clock_anim_speed;
-  const uint8_t old_anim_on = d->startup_clock_anim_mode & 4;
+  const uint8_t old_anim_on = d->startup_clock_anim_mode & 20;
+  const uint8_t old_anim_order = d->clock_anim_order, old_anim_play = d->clock_anim_play;
+  uint8_t old_anim_mask[4]; memcpy(old_anim_mask, d->clock_anim_mask, 4);
   uint32_t changes = apply_simple_fields(iter, d, SIMPLE_FIELD_MAP, NELEM(SIMPLE_FIELD_MAP));
   apply_consolidated_fields(iter, d);
   apply_blob_fields(iter, d, BLOB_FIELD_MAP, NELEM(BLOB_FIELD_MAP));
@@ -255,7 +263,8 @@ CommsChangeFlags comms_decoder_apply(DictionaryIterator *iter, WatchData *data) 
   if (d->bottom_style != old_style || d->clock_font != old_clock_font) changes |= COMMS_CHANGE_LAYOUT;
   // Changing the animation choice (dropdown, checkbox, trigger) asks for a preview of it.
   if (d->clock_anim_style != old_anim_style || d->clock_anim_when != old_anim_when || d->clock_anim_speed != old_anim_speed || d->clock_font != old_clock_font ||
-      (d->startup_clock_anim_mode & 4) != old_anim_on) changes |= COMMS_CHANGE_CLOCK_ANIM;
+      (d->startup_clock_anim_mode & 20) != old_anim_on || d->clock_anim_order != old_anim_order || memcmp(old_anim_mask, d->clock_anim_mask, 4) != 0 ||
+      (d->clock_anim_play != old_anim_play && d->clock_anim_play != 0)) changes |= COMMS_CHANGE_CLOCK_ANIM;
   // Feature layout and values are recomputed for every decoded message.
   changes |= COMMS_CHANGE_FEATURES;
 

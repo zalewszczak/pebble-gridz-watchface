@@ -30,7 +30,7 @@ test('grid popup: wheel values in the requested order, heart rate only where the
   const grid = require('../../src/pkjs/config/config-grid.js');
   const labels = (p) => { page(p, {}); return require('../../src/pkjs/config/config-grid.js').wheelTypes().map((t) => t[1]); };
   const emery = labels('emery'), gabbro = labels('gabbro');
-  assert.deepStrictEqual(gabbro, ['CLOCK', 'WEEKDAY', 'MONTHDAY', 'MONTHNAME', 'DATE', 'STEPS', 'TEMPERATURE', 'CONDITIONS', 'TIMEZONE', 'ALTITUDE']);
+  assert.deepStrictEqual(gabbro, ['CLOCK', 'WEEKDAY', 'MONTHDAY', 'MONTHNAME', 'DATE', 'STEPS', 'TEMPERATURE', 'CONDITIONS', 'TIMEZONE', 'ALTITUDE', 'OFF']);
   assert.deepStrictEqual(emery.filter((l) => l !== 'HEART RATE'), gabbro);
   assert.ok(grid.gridScript().includes('"TEMPERATURE"'));
 });

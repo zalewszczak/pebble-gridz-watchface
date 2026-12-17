@@ -160,7 +160,7 @@ void feature_layout_recompute(FeaturesState *state) {
 
   // Square: with "Incompatible complications" on, the grid has one top-centre and one bottom-centre line, pulled
   // inward by one row from the screen edge; otherwise only the corners. No side columns.
-  if (d->incompatible_slots) {
+  if (d->incompatible_slots || d->grid_row[3] == 11 /* GRID_ROW_OFF: three rows leave room for the centre lines */) {
     set_edge_slot(state, SLOT_UPPER_L1, true, true, false, false, CORNER_ROW_H, 0, true);
     set_edge_slot(state, SLOT_BOTTOM_L1, false, true, false, false, 0, CORNER_ROW_H, true);
   }

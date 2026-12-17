@@ -141,7 +141,15 @@ test('clock animation cost follows the Duration setting and the battery saver', 
   const normal = cost({ CONFIG_CLOCK_ANIM_SPEED: '4' });
   const fast = cost({ CONFIG_CLOCK_ANIM_SPEED: '2' });
   assert.ok(fast < normal && normal < slow);
-  assert.ok(Math.abs(slow / normal - 2) < 0.01);
+  // square screens scale with the length, the round one a bit faster than that and costs more for the same Duration
+  const sq = (extra) => row(est(Object.assign({ CONFIG_BOTTOM_STYLE: 'digital' }, base, extra), Object.assign({}, ENV, { round: false })), 'clock_anim').raw;
+  assert.ok(Math.abs(sq({ CONFIG_CLOCK_ANIM_SPEED: '8' }) / sq({ CONFIG_CLOCK_ANIM_SPEED: '4' }) - 2) < 0.01);
+  if (ENV.round) {
+    assert.ok(Math.abs(slow / normal - Math.pow(2, 1.25)) < 0.01);
+    assert.ok(normal > sq({ CONFIG_CLOCK_ANIM_SPEED: '4' }));
+  } else {
+    assert.ok(Math.abs(slow / normal - 2) < 0.01);
+  }
   assert.ok(cost({ CONFIG_CLOCK_ANIM_WHEN: '0' }) < normal);
   assert.ok(cost({ CONFIG_BATTERY_SAVER_ENABLED: 'true' }) < normal);
 });

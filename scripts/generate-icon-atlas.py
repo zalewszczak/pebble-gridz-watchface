@@ -85,6 +85,7 @@ def rim_is_light(im):
 def build(folder, cw, ch, style):
     atlas = Image.new('RGBA', (cw, ch * len(CELLS)), (0, 0, 0, 0))
     light_mask = 0
+    outline = Image.new('RGBA', (cw, ch * len(CELLS)), (0, 0, 0, 0))  # full color only: the art's own silhouette
     for i, name in enumerate(CELLS):
         path = os.path.join(ROOT, 'resources', folder, 'images', style, name + '.png')
         if not os.path.exists(path):
@@ -92,8 +93,17 @@ def build(folder, cw, ch, style):
         im = Image.open(path).convert('RGBA')
         if im.width > cw or im.height > ch:
             sys.exit('%s is %dx%d, larger than the %dx%d cell' % (os.path.relpath(path, ROOT), im.width, im.height, cw, ch))
-        if style == 'fullcolor' and rim_is_light(im):
-            light_mask |= 1 << i
+        if style == 'fullcolor':
+            # The outline of full color art is drawn from this silhouette (one opaque-black pixel wherever the art has one).
+            sil = Image.new('RGBA', im.size, (0, 0, 0, 0))
+            sp, ip = sil.load(), im.load()
+            for y in range(im.height):
+                for x in range(im.width):
+                    if ip[x, y][3] >= 128:
+                        sp[x, y] = (0, 0, 0, 255)
+            outline.paste(sil, (0, i * ch))
+            if rim_is_light(im):
+                light_mask |= 1 << i
         if style != 'fullcolor':
             # simple / hollow are tinted at draw time and need exactly two palette entries: opaque black and clear.
             px = im.load()
@@ -105,6 +115,7 @@ def build(folder, cw, ch, style):
     atlas.save(out, optimize=True)
     if style == 'fullcolor':
         FULLCOLOR_LIGHT_MASK[folder] = light_mask
+        outline.save(os.path.join(ROOT, 'resources', folder, 'images', 'atlas_outline.png'), optimize=True)
     return out
 
 
