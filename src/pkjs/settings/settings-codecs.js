@@ -383,10 +383,10 @@ function hourlyVibeOverrideQuietCode() { return getSetting('CONFIG_HOURLY_VIBE_O
 function startupClockAnimModeCode() {
   var v = parseInt(getSetting('CONFIG_STARTUP_CLOCK_ANIM_MODE', '4'), 10);
   if (isNaN(v)) v = 4;
-  // 2 complications flip on start, 4 animate the clock when the time changes, 16 animate it on start (8 marks a page that has
+  // 2 complications flip on start, 4 animate the clock when the time changes, 16 animate it on start, 32 animate it when other Grid rows change (8 marks a page that has
   // both switches; older settings had one switch for both, so 4 alone then also means "on start")
-  if ((v & 4) && !(v & 8)) v |= 16;
-  return v & 22;
+  if ((v & 4) && !(v & 8)) v |= 16 | 32;
+  return v & 54;
 }
 // Clock animation style per layout, stored as "bar,top,big,grid". The style numbers mean something different in each
 // layout (see CLOCK_ANIM_STYLES in config-page.js and clock_anim.h on the watch); the watch only gets the active one.

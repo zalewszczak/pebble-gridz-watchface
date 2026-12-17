@@ -522,6 +522,9 @@ var CLIENT_BODY =
 '    }\n' +
 '    return wimg || null;\n' +
 '  }\n' +
+'  var pbx = bgEl("usePluginBg"), pcv = bgEl("pluginBgOutCanvas");\n' +
+'  var cbx = bgEl("useCustomBg");\n' +
+'  if (pbx && pbx.checked && !(cbx && cbx.checked)) return (pcv && pcv.width > 0 && PLUGIN_PREV.key) ? pcv : null;\n' +
 '  var box = bgEl("useCustomBg");\n' +
 '  if (!box || !box.checked) return null;\n' +
 '  var s = bgParseSource();\n' +

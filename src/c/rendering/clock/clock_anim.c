@@ -38,8 +38,12 @@ bool clock_anim_on_start(void) {
 bool clock_anim_on_change(void) {
   return s_data && (s_data->startup_clock_anim_mode & 4) != 0;
 }
+// bit 32 = animate when other rows' data change (Grid)
+bool clock_anim_on_rows(void) {
+  return s_data && (s_data->startup_clock_anim_mode & 32) != 0;
+}
 bool clock_anim_enabled(void) {
-  return clock_anim_on_start() || clock_anim_on_change();
+  return clock_anim_on_start() || clock_anim_on_change() || clock_anim_on_rows();
 }
 
 // Number of real styles of the layout on screen (the "Random" entry comes after them).
@@ -176,7 +180,7 @@ void clock_anim_on_tick(const struct tm *tick_time, TimeUnits units_changed) {
 }
 
 bool clock_anim_content_changed(void) {
-  if (!s_data || !s_shown_valid || !clock_anim_on_change()) return false;
+  if (!s_data || !s_shown_valid || !clock_anim_on_rows()) return false;
   if (battery_saver_phase() != BATTERY_SAVER_AWAKE) return false;
   start(CLOCK_ANIM_CHANGE, s_shown, s_shown, false);
   return s_active;

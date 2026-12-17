@@ -324,9 +324,10 @@ configChangelog.css() +
 '  .service-info-btn { width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--border); background: var(--btn-bg); color: var(--text-faint2); font-size: 12px; font-style: italic; font-weight: 700; line-height: 18px; text-align: center; padding: 0; flex: 0 0 auto; }' +
 '  .service-log-line { font-family: monospace; font-size: 11px; white-space: pre-wrap; word-break: break-word; padding: 3px 0; border-bottom: 1px solid var(--border-light); color: var(--text); }' +
 '  #colorPickerModal { z-index: 1500; }' +
-'  .ap-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px solid rgba(128,128,128,0.25); }' +
-'  .ap-name { flex: 1; font-size: 14px; margin: 0; }' +
-'  .ap-play { width: 36px; height: 30px; border-radius: 6px; border: 1px solid #888; background: transparent; color: inherit; cursor: pointer; }' +
+'  .ap-row { display: flex; align-items: stretch; gap: 6px; margin-bottom: 5px; }' +
+'  .ap-item { flex: 1; text-align: left; padding: 9px 12px; font-size: 13px; font-weight: 700; color: var(--text-strong); background: var(--btn-bg); border: 1px solid var(--border); border-radius: 6px; box-sizing: border-box; }' +
+'  .ap-item.active { background: #ff9200; color: #fff; border-color: #ff9200; box-shadow: inset 0 2px 4px rgba(0,0,0,0.35); }' +
+'  .ap-play { width: 44px; border-radius: 6px; border: 1px solid var(--border); background: var(--btn-bg); color: var(--text-strong); cursor: pointer; font-size: 14px; }' +
 '  .ap-play[disabled] { opacity: 0.35; cursor: default; }' +
 '  #animPopupModal { z-index: 1500; }' +
 '  .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: none; align-items: flex-end; justify-content: center; z-index: 100; overflow: hidden; }' +
@@ -912,7 +913,7 @@ configPluginStyles.warningBoxHtml() +
 '    <div class="section-body" id="section-style" style="display:none;">' +
 '    <div class="help section-intro" onclick="toggleSectionIntro(this)">Complications are small info readouts (weather, health, date/time, and more) placed around your watch face. Tap a slot on the diagram below to pick what it shows and how it\'s colored -- grayed-out slots aren\'t available for your current style.</div>' +
 '    <div id="slotPickerDiagram">' +
-'      <canvas id="slotPickerBg" width="176" height="' + Math.round(176 * platform.h / platform.w) + '"></canvas>' +
+'      <canvas id="slotPickerBg" width="400" height="' + Math.round(400 * (platform.round ? 260 : 228) / (platform.round ? 260 : 200)) + '"></canvas>' +
 '      <button type="button" class="slot-btn slot-corner-tl" id="slotBtn-cornerTL" onclick="openSlotEditor(\'cornerTL\')"></button>' +
 '      <button type="button" class="slot-btn slot-corner-tr" id="slotBtn-cornerTR" onclick="openSlotEditor(\'cornerTR\')"></button>' +
 '      <button type="button" class="slot-btn slot-corner-bl" id="slotBtn-cornerBL" onclick="openSlotEditor(\'cornerBL\')"></button>' +
@@ -1156,6 +1157,11 @@ configGrid.gridColorsSectionHtml(current, esc, subsectionLegendHtml) +
 '          <button type="button" class="mode-btn" data-value="3" onclick="apMode(3)">RANDOM</button>' +
 '        </div>' +
 '        <div class="help" id="apHint" style="margin:6px 0;"></div>' +
+'        <div class="mode-btn-group" id="apHelpers" style="margin:0 0 6px 0;">' +
+'          <button type="button" class="mode-btn" onclick="apSelectAll()">SELECT ALL</button>' +
+'          <button type="button" class="mode-btn" onclick="apInvert()">INVERT</button>' +
+'          <button type="button" class="mode-btn" onclick="apSelectNone()">SELECT NONE</button>' +
+'        </div>' +
 '        <div id="apList" style="max-height:48vh;overflow:auto;"></div>' +
 '        <button type="button" class="modal-confirm-btn is-clean" id="apSaveBtn" onclick="saveAnimPopup()">Save</button>' +
 '        <button type="button" class="modal-cancel-btn" onclick="closeAnimPopup()">Cancel</button>' +
@@ -1236,7 +1242,7 @@ configGrid.gridColorsSectionHtml(current, esc, subsectionLegendHtml) +
 '  <fieldset>' +
     sectionLegendHtml('animation', 'Animation') +
 '    <div class="section-body" id="section-animation" style="display:none;">' +
-'    <input type="hidden" id="startupClockAnimMode" value="' + (function (v) { v = parseInt(v, 10) || 0; if ((v & 4) && !(v & 8)) v |= 16; return (v & 22) | 8; })(current.startupClockAnimMode) + '">' +
+'    <input type="hidden" id="startupClockAnimMode" value="' + (function (v) { v = parseInt(v, 10) || 0; if ((v & 4) && !(v & 8)) v |= 16 | 32; return (v & 54) | 8; })(current.startupClockAnimMode) + '">' +
 '    <div class="anim-group"><div class="anim-group-title">Startup animation</div>' +
 '    <div class="checkbox-row subsection">' +
 '      <input type="checkbox" id="startupFlipCheck" ' + (((parseInt(current.startupClockAnimMode, 10) || 0) & 2) ? 'checked' : '') + ' onchange="startupAnimToggle(2)">' +
@@ -1245,37 +1251,33 @@ configGrid.gridColorsSectionHtml(current, esc, subsectionLegendHtml) +
 '    </div>' +
 '    <div class="help" id="help-startupClockAnim" style="display:none;">When the watchface starts, icons slide in and the text of the complications flips through random characters before settling on the real values (about 2 seconds). Uses a little battery each time the watchface is opened.</div>' +
 '    </div>' +
-'    <input type="checkbox" id="clockAnimCheck" style="display:none;" ' + (((parseInt(current.startupClockAnimMode, 10) || 0) & 20) ? 'checked' : '') + '>' +
+'    <input type="checkbox" id="clockAnimCheck" style="display:none;" ' + (((parseInt(current.startupClockAnimMode, 10) || 0) & 52) ? 'checked' : '') + '>' +
 '    <div class="anim-group"><div class="anim-group-title">Clock animation</div>' +
 '    <div class="subsection">' +
-'      <label>Style <button type="button" class="help-btn" onclick="toggleHelp(\'help-clockAnim\')">?</button></label>' +
-'      <input type="hidden" id="clockAnimMode" value="' + esc(current.clockAnimMode || '') + '"><input type="hidden" id="clockAnimSel" value="' + esc(current.clockAnimSel || '') + '"><input type="hidden" id="clockAnimPlay" value="0">' +
-'      <button type="button" class="mode-btn" id="clockAnimPickBtn" onclick="openAnimPopup()" style="width:100%;text-align:left;"></button>' +
+'      <label>Animate <button type="button" class="help-btn" onclick="toggleHelp(\'help-clockAnim\')">?</button></label>' +
+'      <input type="hidden" id="clockAnimWhen" value="' + (String(current.clockAnimWhen) === '0' ? '0' : '1') + '">' +
+'      <div class="mode-btn-group" id="clockAnimTrigGroup">' +
+'          <button type="button" class="mode-btn" data-k="off" onclick="onClockAnimTrig(\'off\')">OFF</button>' +
+'          <button type="button" class="mode-btn" data-k="start" onclick="onClockAnimTrig(\'start\')">STARTUP</button>' +
+'          <button type="button" class="mode-btn" data-k="rows" onclick="onClockAnimTrig(\'rows\')">ROWS</button>' +
+'          <button type="button" class="mode-btn" data-k="hour" onclick="onClockAnimTrig(\'hour\')">HOUR</button>' +
+'          <button type="button" class="mode-btn" data-k="min" onclick="onClockAnimTrig(\'min\')">MINUTE</button>' +
+'      </div>' +
+'      <div class="help" id="help-clockAnim" style="display:none;">STARTUP animates the clock when the watchface starts. HOUR animates it when the hour changes, MINUTE at every time change (choose one of the two). ROWS animates it when the data of the other rows changes. OFF switches all clock animations off. Each layout has its own animation styles. Styles that capture the clock as a picture (flip, odometer, wobble) use a few KB of memory while they run.</div>' +
 '    </div>' +
-'    <div class="help" id="help-clockAnim" style="display:none;">Animates the clock when the watchface starts and when the hour changes (or every minute, see below). Each layout has its own animation styles. Styles that capture the clock as a picture (flip, odometer, wobble) use a few KB of memory while they run and are not available on black and white watches; where a style cannot run, the light "Count and slide" style is used instead. The animation draws at 30 frames per second for 1-2.5 seconds, so it costs a little battery.</div>' +
-'    <div id="clockAnimOptions" style="display:' + (((parseInt(current.startupClockAnimMode, 10) || 0) & 4) ? '' : 'none') + ';">' +
+'    <div id="clockAnimOptions" style="display:' + (((parseInt(current.startupClockAnimMode, 10) || 0) & 52) ? '' : 'none') + ';">' +
 '      <input type="hidden" id="clockAnimStyles" value="' + esc(current.clockAnimStyles || '') + '">' +
 '      <div class="subsection">' +
+'        <label>Style</label>' +
+'        <input type="hidden" id="clockAnimMode" value="' + esc(current.clockAnimMode || '') + '"><input type="hidden" id="clockAnimSel" value="' + esc(current.clockAnimSel || '') + '"><input type="hidden" id="clockAnimPlay" value="0">' +
+'        <button type="button" class="mode-btn" id="clockAnimPickBtn" onclick="openAnimPopup()" style="width:100%;text-align:left;"></button>' +
 '        <div class="help" id="clockAnimStyleNote" style="margin-top:4px;"></div>' +
-'        <div class="help tooltip-warning" id="clockAnimMonoWarn" style="display:none;margin-top:4px;"><span id="clockAnimMonoWarnTxt">This style cuts and scales each digit inside a fixed cell and looks best with a monospaced clock font (the font picker has a Monospaced filter). Your clock font has digits of different widths, so the animation may look uneven.</span></div>' +
-'      </div>' +
-'      <div class="subsection">' +
-'        <label>Animate</label>' +
-'        <div class="checkbox-row"><input type="checkbox" id="clockAnimOnStart" onchange="onClockAnimTriggerChange()"><label for="clockAnimOnStart" style="margin:0;">When the watchface starts</label></div>' +
-'        <div class="checkbox-row"><input type="checkbox" id="clockAnimOnChange" onchange="onClockAnimTriggerChange()"><label for="clockAnimOnChange" style="margin:0;">When the time changes</label></div>' +
-'      </div>' +
-'      <div class="subsection" id="clockAnimWhenRow">' +
-'        <label>Time changes</label>' +
-'        <input type="hidden" id="clockAnimWhen" value="' + (String(current.clockAnimWhen) === '0' ? '0' : '1') + '">' +
-'        <div class="mode-btn-group" id="clockAnimWhenGroup">' +
-'          <button type="button" class="mode-btn' + (String(current.clockAnimWhen) === '0' ? ' active' : '') + '" data-value="0" onclick="selectClockAnimWhen(\'0\')">EVERY HOUR</button>' +
-'          <button type="button" class="mode-btn' + (String(current.clockAnimWhen) === '0' ? '' : ' active') + '" data-value="1" onclick="selectClockAnimWhen(\'1\')">EVERY TIME</button>' +
-'        </div>' +
+'        <div class="help tooltip-warning" id="clockAnimMonoWarn" style="display:none;margin-top:4px;"><span id="clockAnimMonoWarnTxt"></span></div>' +
 '      </div>' +
 '      <div class="subsection" id="clockAnimSpeedRow">' +
-'        <label for="clockAnimSpeed">Duration: <span id="clockAnimSpeedVal">' + clockAnimSpeedText(current.clockAnimSpeed) + '</span></label>' +
+'        <div class="field-label-row"><label for="clockAnimSpeed">Duration: <span id="clockAnimSpeedVal">' + clockAnimSpeedText(current.clockAnimSpeed) + '</span></label><button type="button" class="help-btn" onclick="toggleHelp(\'help-clockAnimSpeed\')">?</button></div>' +
 '        <input type="range" id="clockAnimSpeed" min="2" max="16" step="1" value="' + clockAnimSpeedHalves(current.clockAnimSpeed) + '" oninput="onClockAnimSpeedInput()" onchange="clockAnimPreview()">' +
-'        <div class="help" style="margin-top:4px;">How long one animation lasts: 1 second is super quick, 8 seconds shows the effect off slowly. Moving the slider plays it on the watch when live mode is on.</div>' +
+'        <div class="help" id="help-clockAnimSpeed" style="display:none;">How long one animation lasts: 1 second is super quick, 8 seconds shows the effect off slowly. Moving the slider plays it on the watch when live mode is on.</div>' +
 '      </div>' +
 '    </div>' +
 '    </div>' +
@@ -3118,8 +3120,8 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 '}' +
 'function clockAnimModeNorm(v) {' +
 '  v = parseInt(v, 10) || 0;' +
-'  if ((v & 4) && !(v & 8)) v |= 16;' +   // older settings: one switch meant start and time change
-'  return (v & 22) | 8;' +
+'  if ((v & 4) && !(v & 8)) v |= 16 | 32;' +   // older settings: one switch meant start, time change and rows
+'  return (v & 54) | 8;' +
 '}' +
 'function startupAnimSync() {' +
 '  var el = document.getElementById("startupClockAnimMode");' +
@@ -3127,30 +3129,54 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 '  el.value = String(v);' +
 '  var cb = document.getElementById("startupFlipCheck");' +
 '  if (cb) cb.checked = (v & 2) === 2;' +
-'  var s = document.getElementById("clockAnimOnStart"); if (s) s.checked = (v & 16) === 16;' +
-'  var c = document.getElementById("clockAnimOnChange"); if (c) c.checked = (v & 4) === 4;' +
 '  var cc = document.getElementById("clockAnimCheck");' +
-'  if (cc) cc.checked = (v & 20) !== 0;' +
+'  if (cc) cc.checked = (v & 52) !== 0;' +
 '  refreshClockAnimUi();' +
 '}' +
-// Writes the three switches into the one stored value. OFF (clockAnimCheck unchecked) clears both clock animation bits.
+// Keeps the clock animation bits of the stored value and writes the flip switch into it.
 'function startupAnimStore() {' +
+'  var el = document.getElementById("startupClockAnimMode");' +
+'  var v = clockAnimModeNorm(el.value);' +
 '  var cb = document.getElementById("startupFlipCheck");' +
+'  v = (v & ~2) | ((cb && cb.checked) ? 2 : 0);' +
+'  el.value = String(v | 8);' +
 '  var cc = document.getElementById("clockAnimCheck");' +
-'  var s = document.getElementById("clockAnimOnStart"), c = document.getElementById("clockAnimOnChange");' +
-'  var on = cc && cc.checked;' +
-'  document.getElementById("startupClockAnimMode").value = String(((cb && cb.checked) ? 2 : 0) | (on && s && s.checked ? 16 : 0) | (on && c && c.checked ? 4 : 0) | 8);' +
+'  if (cc) cc.checked = (v & 52) !== 0;' +
 '}' +
 'function startupAnimToggle(bit) {' +
 '  startupAnimStore();' +
 '  refreshClockAnimUi();' +
 '  if (typeof refreshAllSectionSubheaders === "function") refreshAllSectionSubheaders();' +
-'  if (bit === 4) clockAnimPreview();' +
 '}' +
-'function onClockAnimTriggerChange() {' +
-'  var s = document.getElementById("clockAnimOnStart"), c = document.getElementById("clockAnimOnChange");' +
-'  if (s && c && !s.checked && !c.checked) c.checked = true;' +   // at least one trigger while the animation is on
-'  startupAnimToggle(4);' +
+// The OFF / STARTUP / ROWS / HOUR / MINUTE selector. 4 = time change (HOUR or MINUTE by clockAnimWhen), 16 = start, 32 = rows.
+'function clockAnimTrigState() {' +
+'  var v = clockAnimModeNorm(document.getElementById("startupClockAnimMode").value);' +
+'  return { start: (v & 16) !== 0, rows: (v & 32) !== 0, time: (v & 4) !== 0, minute: document.getElementById("clockAnimWhen").value !== "0" };' +
+'}' +
+'function refreshClockAnimTrigButtons() {' +
+'  var g = document.getElementById("clockAnimTrigGroup");' +
+'  if (!g) return;' +
+'  var s = clockAnimTrigState();' +
+'  var on = { off: !(s.start || s.rows || s.time), start: s.start, rows: s.rows, hour: s.time && !s.minute, min: s.time && s.minute };' +
+'  var b = g.getElementsByClassName("mode-btn");' +
+'  for (var i = 0; i < b.length; i++) b[i].className = "mode-btn" + (on[b[i].getAttribute("data-k")] ? " active" : "");' +
+'}' +
+'function onClockAnimTrig(k) {' +
+'  var s = clockAnimTrigState();' +
+'  if (k === "off") { s.start = false; s.rows = false; s.time = false; }' +
+'  else if (k === "start") s.start = !s.start;' +
+'  else if (k === "rows") s.rows = !s.rows;' +
+'  else if (k === "hour") { if (s.time && !s.minute) s.time = false; else { s.time = true; s.minute = false; } }' +
+'  else if (k === "min") { if (s.time && s.minute) s.time = false; else { s.time = true; s.minute = true; } }' +
+'  var el = document.getElementById("startupClockAnimMode");' +
+'  var v = clockAnimModeNorm(el.value) & ~(4 | 16 | 32);' +
+'  v |= (s.start ? 16 : 0) | (s.rows ? 32 : 0) | (s.time ? 4 : 0);' +
+'  el.value = String(v | 8);' +
+'  document.getElementById("clockAnimWhen").value = s.minute ? "1" : "0";' +
+'  document.getElementById("clockAnimCheck").checked = (v & 52) !== 0;' +
+'  refreshClockAnimUi();' +
+'  if (typeof refreshAllSectionSubheaders === "function") refreshAllSectionSubheaders();' +
+'  if (v & 52) clockAnimPreview();' +
 '}' +
 'var CLOCK_ANIM_LAYOUTS = ["grid"];' +
 'var CLOCK_ANIM_DEFAULTS = [3];' +
@@ -3251,9 +3277,7 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 '  if (b) b.textContent = clockAnimSummary(st);' +
 '  var note = document.getElementById("clockAnimStyleNote");' +
 '  if (note) note.textContent = st.mode === 1 ? CLOCK_ANIM_STYLES[st.li][st.one + 1].d : "";' +
-'  var whenRow = document.getElementById("clockAnimWhenRow");' +
-'  var oc = document.getElementById("clockAnimOnChange");' +
-'  if (whenRow) whenRow.style.display = (oc && oc.checked) ? "" : "none";' +
+'  refreshClockAnimTrigButtons();' +
 '  refreshClockAnimMonoWarn();' +
 '  refreshClockAnimWhenButtons();' +
 '}' +
@@ -3301,10 +3325,12 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 '  var g = document.getElementById("apModeGroup").getElementsByClassName("mode-btn");' +
 '  for (var i = 0; i < g.length; i++) g[i].className = "mode-btn" + (parseInt(g[i].getAttribute("data-value"), 10) === AP.mode ? " active" : "");' +
 '  var html = "";' +
+'  var multi = AP.mode === 2 || AP.mode === 3;' +
+'  document.getElementById("apHelpers").style.display = multi ? "" : "none";' +
 '  if (AP.mode !== 0) {' +
 '    for (var k = 1; k < list.length; k++) {' +
 '      var idx = k - 1, on = AP.sel.indexOf(idx) >= 0;' +
-'      html += \'<div class="ap-row"><label class="ap-name"><input type="checkbox" \' + (on ? "checked" : "") + \' onchange="apToggle(\' + idx + \')"> \' + list[k].n + \'</label>\' +' +
+'      html += \'<div class="ap-row"><button type="button" class="ap-item\' + (on ? " active" : "") + \'" onclick="apToggle(\' + idx + \')">\' + list[k].n + \'</button>\' +' +
 '        \'<button type="button" class="ap-play" \' + (live ? "" : "disabled ") + \'title="\' + (live ? "Play this animation on the watch" : "Playing on the watch works when the settings are open live from the Pebble app") + \'" onclick="apPlay(\' + idx + \')">&#9654;</button></div>\';' +
 '    }' +
 '  }' +
@@ -3320,6 +3346,9 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 '  AP.mode = m;' +
 '  apRender();' +
 '}' +
+'function apSelectAll() { var n = CLOCK_ANIM_STYLES[AP.li].length - 1; AP.sel = []; for (var i = 0; i < n; i++) AP.sel.push(i); apRender(); }' +
+'function apSelectNone() { AP.sel = []; apRender(); }' +
+'function apInvert() { var n = CLOCK_ANIM_STYLES[AP.li].length - 1, out = []; for (var i = 0; i < n; i++) if (AP.sel.indexOf(i) < 0) out.push(i); AP.sel = out; apRender(); }' +
 'function apToggle(idx) {' +
 '  var at = AP.sel.indexOf(idx);' +
 '  if (AP.mode === 1) AP.sel = [idx];' +
@@ -3356,7 +3385,11 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 '  if (!save) apRestore(AP.snap);' +
 '  else {' +
 '    var cc = document.getElementById("clockAnimCheck");' +
-'    cc.checked = AP.mode !== 0;' +
+'    var stEl = document.getElementById("startupClockAnimMode");' +
+'    var sv = clockAnimModeNorm(stEl.value);' +
+'    if (AP.mode === 0) sv &= ~52; else if (!(sv & 52)) sv |= 16 | 4;' +
+'    stEl.value = String(sv | 8);' +
+'    cc.checked = (sv & 52) !== 0;' +
 '    if (AP.mode !== 0) {' +
 '      document.getElementById("clockAnimMode").value = String(AP.mode);' +
 '      var parts = String(document.getElementById("clockAnimSel").value || "").split("|");' +
@@ -3366,8 +3399,6 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 '      var arr = clockAnimStylesArray();' +
 '      if (AP.mode === 1 || AP.sel.length) arr[AP.li] = (AP.sel.length ? AP.sel[0] : 0) + 1;' +
 '      document.getElementById("clockAnimStyles").value = arr.join(",");' +
-'      var s = document.getElementById("clockAnimOnStart"), c = document.getElementById("clockAnimOnChange");' +
-'      if (s && c && !s.checked && !c.checked) { s.checked = true; c.checked = true; }' +
 '    }' +
 '    startupAnimStore();' +
 '  }' +

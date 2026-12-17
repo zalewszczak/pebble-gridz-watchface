@@ -283,9 +283,9 @@ function estimateBatteryUsage(s, env) {
       'Text flips through letters for about 1.9 s at 20 frames per second.', STAR_LAUNCH);
   if (startupMode & 1) add('startup_hands', 'Startup hand animation', K.STARTUP_HANDS,
       'The hands sweep in for 1.4 s at 25 frames per second.', STAR_LAUNCH);
-  if ((startupMode & 4) && !(startupMode & 8)) startupMode |= 16;   // older settings: one switch for start and time change
+  if ((startupMode & 4) && !(startupMode & 8)) startupMode |= 16 | 32;   // older settings: one switch for start and time change
   var animOnStart = (startupMode & 16) !== 0, animOnChange = (startupMode & 4) !== 0;
-  if (animOnStart || animOnChange) {
+  if (animOnStart || animOnChange || (startupMode & 32)) {
     var everyMinute = String(s.CONFIG_CLOCK_ANIM_WHEN) === '1';
     var animSpeed = parseInt(s.CONFIG_CLOCK_ANIM_SPEED, 10);
     if (isNaN(animSpeed)) animSpeed = 4;

@@ -65,6 +65,7 @@ void clock_anim_deinit(void);
 bool clock_anim_enabled(void);        // on start or on time change
 bool clock_anim_on_start(void);
 bool clock_anim_on_change(void);
+bool clock_anim_on_rows(void);
 // Selected style, clamped to the styles the current layout has.
 uint8_t clock_anim_style(void);
 

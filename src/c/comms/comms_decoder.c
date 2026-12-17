@@ -246,7 +246,7 @@ CommsChangeFlags comms_decoder_apply(DictionaryIterator *iter, WatchData *data) 
   // Apply common settings and grouped fields before valid-payload fields.
   const uint8_t old_style = d->bottom_style, old_clock_font = d->clock_font;
   const uint8_t old_anim_style = d->clock_anim_style, old_anim_when = d->clock_anim_when, old_anim_speed = d->clock_anim_speed;
-  const uint8_t old_anim_on = d->startup_clock_anim_mode & 20;
+  const uint8_t old_anim_on = d->startup_clock_anim_mode & 52;
   const uint8_t old_anim_order = d->clock_anim_order, old_anim_play = d->clock_anim_play;
   uint8_t old_anim_mask[4]; memcpy(old_anim_mask, d->clock_anim_mask, 4);
   uint32_t changes = apply_simple_fields(iter, d, SIMPLE_FIELD_MAP, NELEM(SIMPLE_FIELD_MAP));
@@ -262,9 +262,12 @@ CommsChangeFlags comms_decoder_apply(DictionaryIterator *iter, WatchData *data) 
   }
   if (d->bottom_style != old_style || d->clock_font != old_clock_font) changes |= COMMS_CHANGE_LAYOUT;
   // Changing the animation choice (dropdown, checkbox, trigger) asks for a preview of it.
-  if (d->clock_anim_style != old_anim_style || d->clock_anim_when != old_anim_when || d->clock_anim_speed != old_anim_speed || d->clock_font != old_clock_font ||
-      (d->startup_clock_anim_mode & 20) != old_anim_on || d->clock_anim_order != old_anim_order || memcmp(old_anim_mask, d->clock_anim_mask, 4) != 0 ||
-      (d->clock_anim_play != old_anim_play && d->clock_anim_play != 0)) changes |= COMMS_CHANGE_CLOCK_ANIM;
+  // The settings page's play button sends the demo style with a play counter, then puts the real choice back with the counter at
+  // 0: that second message must not start another preview.
+  const bool play_restore = old_anim_play != 0 && d->clock_anim_play == 0;
+  if (!play_restore && (d->clock_anim_style != old_anim_style || d->clock_anim_when != old_anim_when || d->clock_anim_speed != old_anim_speed || d->clock_font != old_clock_font ||
+      (d->startup_clock_anim_mode & 52) != old_anim_on || d->clock_anim_order != old_anim_order || memcmp(old_anim_mask, d->clock_anim_mask, 4) != 0 ||
+      (d->clock_anim_play != old_anim_play && d->clock_anim_play != 0))) changes |= COMMS_CHANGE_CLOCK_ANIM;
   // Feature layout and values are recomputed for every decoded message.
   changes |= COMMS_CHANGE_FEATURES;
 

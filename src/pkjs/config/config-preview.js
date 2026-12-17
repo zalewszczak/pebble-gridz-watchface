@@ -50,7 +50,9 @@ module.exports =
 '  var x = Math.floor(w / 2) + 6, s = 5, r = Math.floor((x * x + s * s) / (2 * s));' +
 '  return Math.max(400, Math.min(1800, r));' +
 '}' +
+'var PV_HIDE_SLOTS = false;' +
 'function drawCornerSlot(ctx, contentId, colorId, x, y, textAlign, colors, fontCss) {' +
+'  if (PV_HIDE_SLOTS) return;' +
 '  var contentEl = document.getElementById(contentId);' +
 '  var colorEl = document.getElementById(colorId);' +
 '  if (!contentEl || !colorEl) return;' +
@@ -526,7 +528,7 @@ module.exports =
 '  var activeColors = nightActive ? nightColors() : dayColors();' +
 '  renderPreviewInto(canvas, activeColors);' +
 '  var pbg = document.getElementById("slotPickerBg");' +
-'  if (pbg && pbg.offsetParent !== null) renderPreviewInto(pbg, activeColors);' +
+'  if (pbg && pbg.offsetParent !== null) { PV_HIDE_SLOTS = true; try { renderPreviewInto(pbg, activeColors); } finally { PV_HIDE_SLOTS = false; } }' +
 '  if (typeof rpDrawPreview === "function") rpDrawPreview(activeColors);' +
 '}' +
 // Draws the whole watch preview (current settings) onto any canvas with the given {bg,text,accent} colors. The main
