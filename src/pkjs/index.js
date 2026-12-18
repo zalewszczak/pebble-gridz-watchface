@@ -173,6 +173,7 @@ function buildCurrent() {
     usePluginBg: getSetting('CONFIG_USE_PLUGIN_BG', 'false') === 'true',
     pluginBgStatus: pluginBg.status(),
     pluginBgRaw: pluginBg.rawPayload(),
+    pluginBgSig: pluginBg.signature(),
     pluginBgSource: getSetting('CONFIG_PLUGIN_BG_SOURCE', ''),
     pluginBgDither: getSetting('CONFIG_PLUGIN_BG_DITHER', 'fs'),
     pluginBgColor: getSetting('CONFIG_PLUGIN_BG_COLOR', 'neutral'),

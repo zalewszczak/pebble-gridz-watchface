@@ -451,7 +451,7 @@ configChangelog.css() +
 '  .donate-modal-box::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 92px; pointer-events: none; border-radius: 12px 12px 0 0; background: linear-gradient(135deg, rgba(18,22,34,.98), rgba(31,31,46,.96)); opacity: .98; }' +
 '  .donate-header { position: relative; overflow: hidden; margin: -16px -16px 13px; padding: 10px 16px 13px; border-bottom: 1px solid var(--border-light); background: linear-gradient(180deg, #171a28 0%, #242333 100%); }' +
 '  .donate-header { min-height: 86px; }' +
-'  .donate-matrix { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; image-rendering: pixelated; opacity: .9; }' +
+'  .donate-matrix { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; image-rendering: pixelated; opacity: .42; }' +
 '  .donate-header::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(10,16,12,.15), rgba(10,16,12,.55)); }' +
 '  .donate-header-content { position: relative; z-index: 2; text-align: center; }' +
 '  .donate-header-title { font-family: monospace; font-size: 19px; font-weight: 800; letter-spacing: .3px; color: #fff; text-shadow: 0 1px 0 rgba(0,0,0,.35); }' +
@@ -827,7 +827,7 @@ configBackground.backgroundModalHtml() +
 '  <div class="modal-box donate-modal-box">' +
 '    <div class="donate-header">' +
 '      <canvas class="donate-matrix" id="donateMatrix" aria-hidden="true"></canvas>' +
-'      <div class="donate-header-content"><div class="donate-header-title">Support Gridz</div><div class="donate-header-subtitle">Keep the pixels dropping</div></div>' +
+'      <div class="donate-header-content"><div class="donate-header-title">Support Gridz</div><div class="donate-header-subtitle">Keep the grid flipping</div></div>' +
 '    </div>' +
 '    <div class="donate-content">' +
 '      <div class="donate-intro">Gridz is a little passion project that spiraled out of control and ended up being this monster of configuration options and data sources for your wrist. If you enjoy using it and would like to help keep the project going, a small donation is very much appreciated. Thank you! ♥</div>' +
@@ -3767,6 +3767,18 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 '  var yy = Math.round(3 + (y - 3) / sc);' +
 '  return donateBit(t < 0.5 ? o : n, x, yy);' +
 '}' +
+'var DONATE_LETTERS = {' +
+'  A: ["01110","10001","10001","11111","10001","10001","10001"], D: ["11110","10001","10001","10001","10001","10001","11110"],' +
+'  E: ["11111","10000","10000","11110","10000","10000","11111"], G: ["01110","10001","10000","10111","10001","10001","01110"],' +
+'  H: ["10001","10001","10001","11111","10001","10001","10001"], I: ["01110","00100","00100","00100","00100","00100","01110"],' +
+'  K: ["10001","10010","10100","11000","10100","10010","10001"], N: ["10001","11001","10101","10011","10001","10001","10001"],' +
+'  O: ["01110","10001","10001","10001","10001","10001","01110"], P: ["11110","10001","10001","11110","10000","10000","10000"],' +
+'  R: ["11110","10001","10001","11110","10100","10010","10001"], S: ["01111","10000","10000","01110","00001","00001","11110"],' +
+'  T: ["11111","00100","00100","00100","00100","00100","00100"], U: ["10001","10001","10001","10001","10001","10001","01110"],' +
+'  Y: ["10001","10001","01010","00100","00100","00100","00100"], Z: ["11111","00001","00010","00100","01000","10000","11111"]' +
+'};' +
+'for (var dlk in DONATE_LETTERS) DONATE_FONT[dlk] = DONATE_LETTERS[dlk];' +
+'var DONATE_WORDS = [["SUPPORT", "GRIDZ"], ["KEEP THE", "GRID ON"], ["THANK", "YOU"]];' +
 'function donateMatrixFrame(now) {' +
 '  var cv = document.getElementById("donateMatrix");' +
 '  if (!cv || document.getElementById("donateModal").className.indexOf("open") < 0) { donateRaf = 0; return; }' +
@@ -3775,42 +3787,35 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 '  var w = cv.clientWidth, h = cv.clientHeight;' +
 '  if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }' +
 '  var ctx = cv.getContext("2d");' +
-'  ctx.fillStyle = "#070b10"; ctx.fillRect(0, 0, w, h);' +
-'  for (var b = 0; b < 4; b++) {' +
-'    var by = (Math.sin(el * 0.7 + b * 1.4) * 0.5 + 0.5) * (h - 8);' +
-'    var gr = ctx.createLinearGradient(0, by, 0, by + 8);' +
-'    var hue = (el * 30 + b * 70) % 360;' +
-'    gr.addColorStop(0, "hsla(" + hue + ",90%,55%,0)"); gr.addColorStop(0.5, "hsla(" + hue + ",90%,55%,.22)"); gr.addColorStop(1, "hsla(" + hue + ",90%,55%,0)");' +
-'    ctx.fillStyle = gr; ctx.fillRect(0, by, w, 8);' +
-'  }' +
-'  ctx.font = "7px monospace"; ctx.textBaseline = "top";' +
-'  var gw = 9, gh = 9, step = Math.floor(el * 6);' +
-'  for (var gx = 0; gx * gw < w; gx++) for (var gy = 0; gy * gh < h; gy++) {' +
-'    var hsh = (gx * 73856093 ^ gy * 19349663 ^ (step + gx + gy * 3) * 83492791) >>> 0;' +
-'    if (hsh % 7 !== 0) continue;' +
-'    ctx.fillStyle = "rgba(120,200,255,.16)";' +
-'    ctx.fillText(DONATE_GLYPHS.charAt(hsh % DONATE_GLYPHS.length), gx * gw, gy * gh);' +
-'  }' +
-'  var CYC = 3.4, HOLD = 1.7;' +
+'  ctx.fillStyle = "#0b0d12"; ctx.fillRect(0, 0, w, h);' +
+'  var CYC = 3.6, FLIP = 0.5;' +
 '  var cyc = Math.floor(el / CYC), ph = el - cyc * CYC;' +
-'  function digitsOf(k) { var m = (donateBase + k) % 1440; var hh = Math.floor(m / 60), mm = m % 60; return [Math.floor(hh / 10), hh % 10, Math.floor(mm / 10), mm % 10].join(""); }' +
-'  var oldD = digitsOf(cyc), newD = digitsOf(cyc + 1), fx = cyc % 4;' +
-'  var P = Math.max(3, Math.floor(Math.min(h * 0.7 / 7, w / 31)));' +
-'  var totalW = P * (5 * 4 + 3 * 3 + 3), x0 = Math.round((w - totalW) / 2), y0 = Math.round((h - P * 7) / 2);' +
-'  for (var d = 0; d < 4; d++) {' +
-'    var t = (ph - HOLD - d * 0.14) / 1.2; t = t < 0 ? 0 : (t > 1 ? 1 : t);' +
-'    var dx = x0 + d * P * 6 + (d >= 2 ? P * 3 : 0);' +
-'    for (var y = 0; y < 7; y++) for (var x = 0; x < 5; x++) {' +
-'      var r = donateChan(fx, oldD.charAt(d), newD.charAt(d), x, y, t, 0), g = donateChan(fx, oldD.charAt(d), newD.charAt(d), x, y, t, 1), bl = donateChan(fx, oldD.charAt(d), newD.charAt(d), x, y, t, 2);' +
-'      if (!(r || g || bl)) { ctx.fillStyle = "rgba(255,255,255,.05)"; }' +
-'      else ctx.fillStyle = "rgba(" + (r ? 255 : 40) + "," + (g ? 255 : 40) + "," + (bl ? 255 : 40) + ",.55)";' +
-'      ctx.fillRect(dx + x * P, y0 + y * P, P - 1, P - 1);' +
+'  var cur = DONATE_WORDS[cyc % DONATE_WORDS.length], nxt = DONATE_WORDS[(cyc + 1) % DONATE_WORDS.length];' +
+'  var gap = 3, rows = 2, ch = Math.floor((h - 12 - gap) / rows), cw = Math.round(ch * 0.74);' +
+'  var cols = Math.max(5, Math.min(10, Math.floor((w - 8) / (cw + gap))));' +
+'  var bw = cols * cw + (cols - 1) * gap, bx = Math.round((w - bw) / 2), by = Math.round((h - (rows * ch + (rows - 1) * gap)) / 2);' +
+'  var accent = ["#ff9200", "#4fc3f7"];' +
+'  for (var r = 0; r < rows; r++) {' +
+'    var wo = cur[r], wn = nxt[r];' +
+'    var po = Math.floor((cols - wo.length) / 2), pn = Math.floor((cols - wn.length) / 2);' +
+'    for (var c = 0; c < cols; c++) {' +
+'      var co = c - po >= 0 && c - po < wo.length ? wo.charAt(c - po) : " ";' +
+'      var cn = c - pn >= 0 && c - pn < wn.length ? wn.charAt(c - pn) : " ";' +
+'      var t = (ph - (CYC - 1.2) - (c * 0.07 + r * 0.18)) / FLIP; t = t < 0 ? 0 : (t > 1 ? 1 : t);' +
+'      var shown = t < 0.5 ? co : cn;' +
+'      var sc = Math.abs(Math.cos(Math.PI * t));' +
+'      var cx = bx + c * (cw + gap), cy = by + r * (ch + gap), mid = cy + ch / 2, hh = Math.max(1, ch * sc);' +
+'      ctx.fillStyle = "#1c2030"; ctx.fillRect(cx, mid - hh / 2, cw, hh);' +
+'      ctx.fillStyle = "rgba(0,0,0,.45)"; ctx.fillRect(cx, mid - 0.5, cw, 1);' +
+'      if (shown === " " || sc < 0.12) continue;' +
+'      ctx.fillStyle = accent[r % 2];' +
+'      var P = (ch - 8) / 7 * sc, Pw = (cw - 6) / 5;' +
+'      var gx = cx + 3, gy = mid - (7 * P) / 2;' +
+'      for (var y = 0; y < 7; y++) for (var x = 0; x < 5; x++) {' +
+'        if (donateBit(shown, x, y)) ctx.fillRect(gx + x * Pw, gy + y * P, Pw - 0.6, Math.max(1, P - 0.6));' +
+'      }' +
 '    }' +
 '  }' +
-'  var blink = Math.floor(el * 2) % 2 === 0;' +
-'  ctx.fillStyle = blink ? "rgba(255,255,255,.9)" : "rgba(255,255,255,.18)";' +
-'  var cx = x0 + P * 11 + Math.round(P * 0.5);' +
-'  ctx.fillRect(cx, y0 + P * 2, P - 1, P - 1); ctx.fillRect(cx, y0 + P * 4, P - 1, P - 1);' +
 '  donateRaf = window.requestAnimationFrame(donateMatrixFrame);' +
 '}' +
 'function startDonateSkyAnimation() {' +

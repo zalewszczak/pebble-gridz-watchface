@@ -232,6 +232,7 @@ module.exports =
 '  });' +
 '}' +
 'function liveTick() {' +
+'  if (LIVE.active && typeof pluginImageSync === "function") pluginImageSync();' +
 '  if (!LIVE.active || LIVE.busy) return;' +
 '  if (typeof AP !== "undefined" && AP.open) return;' + // the animation popup sends its own demo / final settings
 '  var settings;' +

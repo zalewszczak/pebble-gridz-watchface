@@ -247,9 +247,12 @@ function setOnScheme(fn) { s_onScheme = fn; }
 
 // The last picture received, {width, height, pixels, palette}, or null.
 function rawPayload() { return s_payload; }
+// Identifies the picture currently held, so the settings page can tell when a newer one has arrived.
+function signature() { return s_raw && s_raw.signature ? String(s_raw.signature) : ''; }
 
 module.exports = {
   rawPayload: rawPayload,
+  signature: signature,
   apply: apply,
   getOutput: getOutput,
   status: status,

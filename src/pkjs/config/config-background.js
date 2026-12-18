@@ -214,7 +214,7 @@ function backgroundSectionHtml(current) {
 '        </div>' +
 '      </div>' +
 '      <div id="pluginBgPreviewNone" class="help" style="margin-top:10px;">' + (current && current.pluginBgRaw ? '' : 'No picture has been received from the plugin yet, so there is nothing to preview.') + '</div>' +
-(current && current.pluginBgStatus ? '      <div class="help" style="margin-top:8px;"><b>Status:</b> ' + esc(current.pluginBgStatus) + '</div>' : '') +
+(current && current.pluginBgStatus ? '      <div class="help" style="margin-top:8px;"><b>Status:</b> <span id="pluginBgStatusTxt">' + esc(current.pluginBgStatus) + '</span></div>' : '') +
 '      <div class="help section-intro" style="margin-top:8px;" onclick="toggleSectionIntro(this)">The phone converts the plugin\'s picture to 64 colors with these settings and sends it to the watch. Unless "Cache picture on the watch" is ticked it is kept in the watch\'s memory only, so it is sent again whenever the watchface restarts. It is removed when the plugin reports no image. A progress bar shows on the watch while the picture is transferred. Space around a smaller picture shows the background color.</div>' +
 '    </div>' +
 '    <div id="bgPanel" style="' + (isOn(current) ? '' : 'display:none;') + '">' +
@@ -662,6 +662,25 @@ var CLIENT_BODY =
 '  setSubsubheaderText("background", title);\n' +
 '}\n' +
 'var PLUGIN_PREV = { img: null, key: "" };\n' +
+'var PLUGIN_SYNC = { sig: (typeof PLUGIN_SIG !== "undefined" ? PLUGIN_SIG : ""), busy: false, at: 0 };\n' +
+// Live mode: ask the phone whether a newer plugin picture arrived and redraw the previews with it, so no reload is needed.
+'function pluginImageSync() {\n' +
+'  if (PLUGIN_SYNC.busy || typeof Pebble === "undefined" || typeof Pebble.sendMessage !== "function") return;\n' +
+'  var now = Date.now(); if (now - PLUGIN_SYNC.at < 3000) return; PLUGIN_SYNC.at = now;\n' +
+'  PLUGIN_SYNC.busy = true;\n' +
+'  Pebble.sendMessage("pkjs", { type: "pluginImage", have: PLUGIN_SYNC.sig }).then(function (r) {\n' +
+'    PLUGIN_SYNC.busy = false;\n' +
+'    if (!r || typeof r.sig !== "string") return;\n' +
+'    var st = bgEl("pluginBgStatusTxt"); if (st && r.status) st.textContent = r.status;\n' +
+'    if (r.sig === PLUGIN_SYNC.sig && !r.raw) return;\n' +
+'    PLUGIN_SYNC.sig = r.sig; PLUGIN_RAW = r.raw || null;\n' +
+'    PLUGIN_PREV.img = null; PLUGIN_PREV.key = "";\n' +
+'    var rc = bgEl("pluginBgRawCanvas"); if (rc) rc.removeAttribute("data-done");\n' +
+'    var none = bgEl("pluginBgPreviewNone"); if (none && PLUGIN_RAW) none.style.display = "none";\n' +
+'    try { pluginPreviewUpdate(); } catch (e) {}\n' +
+'    try { updatePreview(); } catch (e) {}\n' +
+'  }, function () { PLUGIN_SYNC.busy = false; });\n' +
+'}\n' +
 'var PLUGIN_BG_ICON_SVG = \'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:100%;height:100%"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 9"/></svg>\';\n' +
 'function pluginPreviewUpdate() {\n' +
 '  var wrap = bgEl("pluginBgPreview"), none = bgEl("pluginBgPreviewNone"), panel = bgEl("pluginBgPanel");\n' +
@@ -1129,6 +1148,7 @@ function backgroundScript(current) {
 'var BG_SLOT_COUNT = ' + BG_SLOT_COUNT + ';\n' +
 'var BG_PRESET_NUMBERS = ' + JSON.stringify(numbers) + ';\n' +
 'var BG_USER_SLOTS = ' + JSON.stringify(validSlots(current)) + ';\n' +
+'var PLUGIN_SIG = ' + JSON.stringify((current && current.pluginBgSig) || '') + ';\n' +
 'var PLUGIN_RAW = ' + JSON.stringify((current && current.pluginBgRaw) || null).replace(/</g, '\\u003c') + ';\n' +
 'var createPluginImage = ' + pluginImage.factory.toString() + ';\n' +
   CLIENT_BODY;

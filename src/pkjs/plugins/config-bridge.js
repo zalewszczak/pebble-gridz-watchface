@@ -34,6 +34,15 @@ function install(buildPage, applySettings, pluginManager, preferences) {
           applySettings(msg.payload || {});
           reply({ ok: true });
           break;
+        case 'pluginImage': {
+          // The open settings page asks whether the plugin picture changed; the picture itself only travels when it did.
+          var pbg = require('../bg-image/plugin-bg');
+          var sig = pbg.signature();
+          var out = { sig: sig, status: pbg.status() };
+          if (sig !== String(msg.have || '')) out.raw = pbg.rawPayload();
+          reply(out);
+          break;
+        }
         case 'changelog':
           require('../settings/changelog-state').markSeen(String(msg.version || ''));
           reply({ ok: true });
