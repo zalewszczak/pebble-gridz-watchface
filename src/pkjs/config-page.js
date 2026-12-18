@@ -325,8 +325,9 @@ configChangelog.css() +
 '  .service-log-line { font-family: monospace; font-size: 11px; white-space: pre-wrap; word-break: break-word; padding: 3px 0; border-bottom: 1px solid var(--border-light); color: var(--text); }' +
 '  #colorPickerModal { z-index: 1500; }' +
 '  .ap-row { display: flex; align-items: stretch; gap: 6px; margin-bottom: 5px; }' +
-'  .ap-item { flex: 1; text-align: left; padding: 9px 12px; font-size: 13px; font-weight: 700; color: var(--text-strong); background: var(--btn-bg); border: 1px solid var(--border); border-radius: 6px; box-sizing: border-box; }' +
-'  .ap-item.active { background: #ff9200; color: #fff; border-color: #ff9200; box-shadow: inset 0 2px 4px rgba(0,0,0,0.35); }' +
+'  .ap-item { flex: 1; display: flex; align-items: center; gap: 10px; text-align: left; padding: 9px 12px; font-size: 13px; font-weight: 700; color: var(--text-strong); background: var(--btn-bg); border: 1px solid var(--border); border-radius: 6px; box-sizing: border-box; }' +
+'  .ap-ind { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--border); box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; line-height: 1; color: transparent; }' +
+'  .ap-item.active .ap-ind { background: #ff9200; border-color: #ff9200; color: #fff; }' +
 '  .ap-play { width: 44px; border-radius: 6px; border: 1px solid var(--border); background: var(--btn-bg); color: var(--text-strong); cursor: pointer; font-size: 14px; }' +
 '  .ap-play[disabled] { opacity: 0.35; cursor: default; }' +
 '  #animPopupModal { z-index: 1500; }' +
@@ -575,7 +576,7 @@ configChangelog.css() +
 '  .section-legend-title { font-size: 15px; font-weight: 700; line-height: 1.15; }' +
 '  .section-legend-sub { font-size: 11.2px; line-height: 1.25; color: var(--text-faint); margin-top: 1px; min-width: 0; white-space: nowrap; overflow: hidden; position: relative; }' +
 '  .anim-group { border: 1px solid var(--border); border-radius: 8px; padding: 2px 10px 8px; margin: 12px 0 0; background: var(--card-bg); }' +
-'  .font-pair { display: flex; gap: 10px; }\n.font-pair .font-col { flex: 1 1 0; min-width: 0; }\n.font-pair .font-col .subsection { border: 0; padding: 0; margin: 0; }\n.anim-group-title { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin: 8px 0 2px; color: var(--text-strong); }' +
+'  .font-pair { display: flex; gap: 10px; }\n.font-pair .font-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }\n.font-pair .font-col .subsection { border: 0; padding: 0; margin: 0; flex: 1; display: flex; flex-direction: column; }\n.font-pair .font-col .font-picker-btn { flex: 1; }\n.anim-group-title { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin: 8px 0 2px; color: var(--text-strong); }' +
 '  .subsection-legend { cursor: pointer; display: flex; align-items: center; gap: 10px; width: 100%; box-sizing: border-box; margin: 12px 0 0; padding: 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--btn-bg); user-select: none; color: var(--text-strong); }' +
 '  .subsection-legend-preview { width: 34px; height: 34px; border-radius: 6px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--card-bg); border: 1px solid var(--border-light); }' +
 '  .subsection-legend-preview img { max-width: 100%; max-height: 100%; display: block; }' +
@@ -1152,8 +1153,7 @@ configGrid.gridColorsSectionHtml(current, esc, subsectionLegendHtml) +
 '        <div class="modal-title">Clock animation</div>' +
 '        <div class="mode-btn-group" id="apModeGroup">' +
 '          <button type="button" class="mode-btn" data-value="0" onclick="apMode(0)">OFF</button>' +
-'          <button type="button" class="mode-btn" data-value="1" onclick="apMode(1)">ONE</button>' +
-'          <button type="button" class="mode-btn" data-value="2" onclick="apMode(2)">MULTIPLE</button>' +
+'          <button type="button" class="mode-btn" data-value="2" onclick="apMode(2)">ON</button>' +
 '          <button type="button" class="mode-btn" data-value="3" onclick="apMode(3)">RANDOM</button>' +
 '        </div>' +
 '        <div class="help" id="apHint" style="margin:6px 0;"></div>' +
@@ -3311,7 +3311,7 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 '  if (m.parentNode !== document.body) document.body.appendChild(m);' +
 '  var st = clockAnimState();' +
 '  AP.li = st.li; AP.snap = apSnapshot(); AP.played = false;' +
-'  AP.mode = st.mode; AP.sel = st.mode === 1 ? [st.one] : st.sel.slice(); AP.keep = st.kept;' +
+'  AP.mode = st.mode === 1 ? 2 : st.mode; AP.sel = st.mode === 1 ? [st.one] : st.sel.slice(); AP.keep = st.kept; AP.playing = false; clearTimeout(AP.pt);' +
 '  if (AP.mode === 0) AP.sel = [st.one];' +
 '  AP.draft = JSON.stringify([AP.mode, AP.sel]);' +
 '  m.className = "modal-overlay open";' +
@@ -3325,24 +3325,24 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 '  var g = document.getElementById("apModeGroup").getElementsByClassName("mode-btn");' +
 '  for (var i = 0; i < g.length; i++) g[i].className = "mode-btn" + (parseInt(g[i].getAttribute("data-value"), 10) === AP.mode ? " active" : "");' +
 '  var html = "";' +
-'  var multi = AP.mode === 2 || AP.mode === 3;' +
-'  document.getElementById("apHelpers").style.display = multi ? "" : "none";' +
+'  document.getElementById("apHelpers").style.display = AP.mode !== 0 ? "" : "none";' +
 '  if (AP.mode !== 0) {' +
 '    for (var k = 1; k < list.length; k++) {' +
 '      var idx = k - 1, on = AP.sel.indexOf(idx) >= 0;' +
-'      html += \'<div class="ap-row"><button type="button" class="ap-item\' + (on ? " active" : "") + \'" onclick="apToggle(\' + idx + \')">\' + list[k].n + \'</button>\' +' +
-'        \'<button type="button" class="ap-play" \' + (live ? "" : "disabled ") + \'title="\' + (live ? "Play this animation on the watch" : "Playing on the watch works when the settings are open live from the Pebble app") + \'" onclick="apPlay(\' + idx + \')">&#9654;</button></div>\';' +
+'      html += \'<div class="ap-row"><button type="button" class="ap-item\' + (on ? " active" : "") + \'" onclick="apToggle(\' + idx + \')"><span class="ap-ind">&#10003;</span><span>\' + list[k].n + \'</span></button>\' +' +
+'        \'<button type="button" class="ap-play" \' + ((live && !AP.playing) ? "" : "disabled ") + \'title="\' + (live ? "Play this animation on the watch" : "Playing on the watch works when the settings are open live from the Pebble app") + \'" onclick="apPlay(\' + idx + \')">&#9654;</button></div>\';' +
 '    }' +
 '  }' +
 '  document.getElementById("apList").innerHTML = html;' +
-'  var hint = { 0: "No clock animation.", 1: "One animation: ticking another one unticks the first.", 2: "The watch plays the ticked animations one after another, in list order.", 3: "The watch plays one of the ticked animations at random (none ticked = any)." };' +
+'  var hint = { 0: "No clock animation.", 2: "The watch plays the selected animations one after another, in list order (one selected = always that one).", 3: "The watch plays one of the selected animations at random." };' +
 '  document.getElementById("apHint").textContent = hint[AP.mode];' +
 '  var sb = document.getElementById("apSaveBtn");' +
-'  if (sb) sb.className = "modal-confirm-btn" + (apDirty() ? "" : " is-clean");' +
+'  var bad = AP.mode !== 0 && !AP.sel.length;' +
+'  if (bad) document.getElementById("apHint").textContent = "Select at least one animation \u2013 or choose OFF to turn clock animations off.";' +
+'  if (sb) { sb.className = "modal-confirm-btn" + ((apDirty() && !bad) ? "" : " is-clean"); sb.disabled = bad; }' +
 '}' +
 'function apMode(m) {' +
-'  if (m === 1 && AP.sel.length > 1) AP.sel = [AP.sel[0]];' +
-'  if (m === 1 && !AP.sel.length) AP.sel = [clockAnimStylesArray()[AP.li] > 0 ? clockAnimStylesArray()[AP.li] - 1 : 0];' +
+'  if (m !== 0 && !AP.sel.length) AP.sel = [clockAnimStylesArray()[AP.li] > 0 ? clockAnimStylesArray()[AP.li] - 1 : 0];' +
 '  AP.mode = m;' +
 '  apRender();' +
 '}' +
@@ -3351,8 +3351,7 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 'function apInvert() { var n = CLOCK_ANIM_STYLES[AP.li].length - 1, out = []; for (var i = 0; i < n; i++) if (AP.sel.indexOf(i) < 0) out.push(i); AP.sel = out; apRender(); }' +
 'function apToggle(idx) {' +
 '  var at = AP.sel.indexOf(idx);' +
-'  if (AP.mode === 1) AP.sel = [idx];' +
-'  else if (at >= 0) AP.sel.splice(at, 1);' +
+'  if (at >= 0) AP.sel.splice(at, 1);' +
 '  else AP.sel.push(idx);' +
 '  AP.sel.sort(function (a, b) { return a - b; });' +
 '  apRender();' +
@@ -3371,15 +3370,22 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 '  document.getElementById("clockAnimCheck").checked = true;' +
 '  var v = clockAnimModeNorm(document.getElementById("startupClockAnimMode").value);' +
 '  document.getElementById("startupClockAnimMode").value = String(v | 4);' +
-'  var p = (parseInt(document.getElementById("clockAnimPlay").value, 10) || 0) % 255 + 1;' +
+'  if (AP.playing) return;' +
+'  AP.pn = ((AP.pn || 0) % 255) + 1; var p = AP.pn;' +
 '  document.getElementById("clockAnimPlay").value = String(p);' +
 '  var st = collectSettings(false);' +
 '  apRestore(snap);' +
 '  document.getElementById("clockAnimPlay").value = String(p);' +
 '  AP.played = true;' +
+'  AP.playing = true; clearTimeout(AP.pt);' +
+'  var sp = parseInt(document.getElementById("clockAnimSpeed").value, 10); if (isNaN(sp)) sp = 4;' +
+'  AP.pt = setTimeout(function () { AP.playing = false; if (AP.open) apRender(); }, sp * 500 + 700);' +
+'  apRender();' +
 '  apSendLive(st);' +
 '}' +
 'function apFinish(save) {' +
+'  if (save && AP.mode !== 0 && !AP.sel.length) return;' +
+'  AP.playing = false; clearTimeout(AP.pt);' +
 '  document.getElementById("animPopupModal").className = "modal-overlay";' +
 '  AP.open = false;' +
 '  if (!save) apRestore(AP.snap);' +

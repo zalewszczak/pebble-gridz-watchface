@@ -554,7 +554,7 @@ function applySettingsObject(settings) {
   setSetting('CONFIG_CLOCK_ANIM_WHEN', settings.CONFIG_CLOCK_ANIM_WHEN || '1');
   setSetting('CONFIG_CLOCK_ANIM_MODE', settings.CONFIG_CLOCK_ANIM_MODE || '');
   setSetting('CONFIG_CLOCK_ANIM_SEL', settings.CONFIG_CLOCK_ANIM_SEL || '');
-  setSetting('CONFIG_CLOCK_ANIM_PLAY', '0');
+  setSetting('CONFIG_CLOCK_ANIM_PLAY', String(settings.CONFIG_CLOCK_ANIM_PLAY || '0'));
   setSetting('CONFIG_CLOCK_ANIM_SPEED', settings.CONFIG_CLOCK_ANIM_SPEED || '4');
   for (var gi = 0; gi < 4; gi++) {
     setSetting('CONFIG_GRID_ROW_' + gi, String(settings['CONFIG_GRID_ROW_' + gi] !== undefined ? settings['CONFIG_GRID_ROW_' + gi] : gi));
