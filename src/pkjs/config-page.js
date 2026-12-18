@@ -1109,6 +1109,9 @@ configGrid.gridColorsSectionHtml(current, esc, subsectionLegendHtml) +
 '  <fieldset>' +
     sectionLegendHtml('colors', 'Colors') +
 '    <div class="section-body" id="section-colors" style="display:none;">' +
+'    <div class="anim-group"><div class="anim-group-title">Grid</div>' +
+subsectionLegendHtml('gridcolors2', 'Grid row colors', '<canvas id="gridColorsThumbCanvas2" width="68" height="68"></canvas>', 'openRelocPopup(\'gridcolors\')') +
+'    </div>' +
 '    <div class="anim-group"><div class="anim-group-title">Day colors</div>' +
 '    <div class="checkbox-row" id="colorsAutoSchemeHint" style="margin-top:6px;">' +
 '      <input type="checkbox" id="dupBgAutoScheme" onchange="dupBgAutoSchemeChange(this.checked)">' +
@@ -2859,6 +2862,7 @@ configPluginStyles.script() +
 '  if (typeof refreshClockAnimUi === "function") refreshClockAnimUi();' +
 '  updateColorRoleButtons();' +
 '  updateColorRoleButtons("night");' +
+'  try { gridColorsRefresh(); gridWheelsInit(); gridRefreshThumb(); } catch (e) {}' +
 '  renderSlotPicker();' +
 '  refreshAllFontTriggerLabels();' +
 '  updatePreview();' +
@@ -3979,13 +3983,14 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 '    document.getElementById("gcCustomSwatch-" + r).style.background = hexFromByte(parseInt(document.getElementById("gridCustom" + r).value, 10) & 255);' +
 '    names.push(GC_ROLE_NAMES[role]);' +
 '  }' +
-'  try { setSubsubheaderText("gridcolors", names.join(" \u00b7 ")); } catch (e) { }' +
-'  var cv = document.getElementById("gridColorsThumbCanvas");' +
-'  if (cv) {' +
+'  try { setSubsubheaderText("gridcolors", names.join(" \u00b7 ")); setSubsubheaderText("gridcolors2", names.join(" \u00b7 ")); } catch (e) { }' +
+'  ["gridColorsThumbCanvas", "gridColorsThumbCanvas2"].forEach(function (cid) {' +
+'    var cv = document.getElementById(cid);' +
+'    if (!cv) return;' +
 '    var ctx = cv.getContext("2d"), S = cv.width, h = S / 4;' +
 '    ctx.clearRect(0, 0, S, S);' +
 '    for (var y = 0; y < 4; y++) { ctx.fillStyle = gridColorHex(y); ctx.fillRect(4, y * h + 3, S - 8, h - 6); }' +
-'  }' +
+'  });' +
 '}' +
 'function gridColorPick(r, role) {' +
 '  document.getElementById("gridColor" + r).value = String(role);' +

@@ -73,7 +73,7 @@ function gridColorsSectionHtml(current, esc, legendHtml) {
       '<input type="hidden" id="gridCustom' + r + '" value="' + custom + '">' +
       '<div id="gcCustomRow-' + r + '" style="margin-top:6px;' + (role === 3 ? '' : 'display:none;') + '">' +
       '<div style="display:flex;align-items:center;gap:8px;font-size:13px;">Custom color <button type="button" class="gc-swatch" id="gcCustomSwatch-' + r + '" onclick="openColorPicker(\'gridrow' + r + '\')" style="width:44px;height:28px;border:2px solid #888;border-radius:6px;padding:0;"></button></div>' +
-      '<div class="help" style="margin-top:4px;">A custom color stays the same: it does not follow the day / night color scheme, nor the automatic colors picked from the background picture. The watch shows 64 colors, so the picker offers exactly those.</div>' +
+      '<div class="help" style="margin-top:4px;color:#ff9200;font-weight:700;">A custom color stays the same: it does not follow the day / night color scheme, nor the automatic colors picked from the background picture.</div>' +
       '</div>' +
       '</div>';
   }
@@ -84,7 +84,7 @@ function gridColorsSectionHtml(current, esc, legendHtml) {
 function gridCss() {
   return '' +
 '  #relocModal[data-kind="grid"] .modal-box, #relocModal[data-kind="gridcolors"] .modal-box { height: auto; max-height: 92vh; }\n' +
-'  #subsecpreview-gridcolors canvas { width: 100%; height: 100%; display: block; }\n' +
+'  #subsecpreview-gridcolors canvas, #subsecpreview-gridcolors2 canvas { width: 100%; height: 100%; display: block; }\n' +
 '  #subsecpreview-grid canvas { width: 100%; height: 100%; display: block; }\n' +
 '  .gw-row { margin-top: 14px; }\n' +
 '  .gw-label { font-size: 12px; font-weight: 700; color: var(--text-faint); margin-bottom: 4px; }\n' +

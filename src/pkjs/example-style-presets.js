@@ -1,5 +1,5 @@
 // Hand-authored example styles for this watchface. Each entry is a set of settings-page element ids and
-// values (the same keys "Style export" produces); applying one sets those controls and leaves everything else.
+// values (the same keys "Style export" produces); applying one sets those controls; settings it does not list take their default (see withDefaults below).
 // The thumbnails in resources/<shape>/example-styles/<n>.png are rendered from the settings-page preview by
 // scripts/render-example-style-thumbs.js (needs Playwright) and embedded by generate-example-style-previews.js.
 // Colours are Pebble 8-bit colour bytes (0xC0 | r<<4 | g<<2 | b): 192 black, 255 white, 240 red, 204 green,
@@ -61,4 +61,16 @@ function make() {
   return out;
 }
 
-module.exports = make();
+// A style should describe the whole look: settings an example does not mention take the page's default instead of
+// keeping whatever the previous style left behind (background source, icon rows, animation, grid colours...).
+var DEFAULTS = require('./example-style-defaults.json');
+function withDefaults(presets) {
+  Object.keys(presets).forEach(function (n) {
+    var p = presets[n].preset;
+    if (!p) return;
+    Object.keys(DEFAULTS).forEach(function (k) { if (!(k in p)) p[k] = DEFAULTS[k]; });
+  });
+  return presets;
+}
+
+module.exports = withDefaults(make());
