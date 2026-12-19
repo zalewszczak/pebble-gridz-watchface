@@ -56,6 +56,7 @@ function estimateBatteryUsage(s, env) {
     SHAKE_SMOOTH_PER_S: 1,      // 30 fps full redraw
     SHAKE_TRANSLUCENT_PER_S: 0.15, // hands translucent alone: one redraw every 0.5 s
     SHAKE_ONLY_COMPLICATIONS: 0.3,
+    SHAKE_ROUND_MUL: 2.5,       // gabbro redraws far more pixels per frame, so every shake effect costs clearly more there
     SHAKE_SECOND_PER_S: 0.05,   // second ticks while a shake-only seconds complication is shown
     CLOCK_ANIM_START: 1.5,      // clock animation on start, for the 2 s default Duration (scales with the chosen Duration)
     CLOCK_ANIM_ROUND_MUL: 1.8, // gabbro redraws 1.5x the pixels per frame and the cost of a long animation grows faster than its length there
@@ -269,16 +270,17 @@ function estimateBatteryUsage(s, env) {
   shakeSecs = Math.min(shakeSecs, 30);
   var animMode = parseInt(s.CONFIG_SHAKE_ANIM_MODE, 10);
   var smooth = !isNaN(animMode) && (animMode & 1) === 1;   // with the second hand off it is shown only while the effect lasts
+  var sm = env.round ? K.SHAKE_ROUND_MUL : 1;   // shake effect cost on the round screen
   var shakeTrans = on(s.CONFIG_SHAKE_HANDS_TRANSLUCENT);
-  if (smooth) add('shake_smooth', 'Smooth second hand on shake', shakeSecs * K.SHAKE_SMOOTH_PER_S,
+  if (smooth) add('shake_smooth', 'Smooth second hand on shake', shakeSecs * K.SHAKE_SMOOTH_PER_S * sm,
       shakeSecs + ' s of 30 frames per second after each shake.', STAR_SHAKE);
   if (shakeTrans) add('shake_translucent', 'Semi-transparent hands on shake',
-      shakeSecs * (smooth ? K.SHAKE_SMOOTH_PER_S : K.SHAKE_TRANSLUCENT_PER_S),
+      shakeSecs * (smooth ? K.SHAKE_SMOOTH_PER_S : K.SHAKE_TRANSLUCENT_PER_S) * sm,
       smooth ? 'Hands are drawn pixel by pixel at 30 frames per second.' : 'Hands are redrawn twice a second while the effect lasts.', STAR_SHAKE);
   var borderShake = borderSrc > 0 && on(s.CONFIG_BORDER_WEATHER_SHAKE);
-  if (secondsComp && !secondsCompVisible && !secondHand) add('shake_seconds', 'Seconds complication on shake', shakeSecs * K.SHAKE_SECOND_PER_S,
+  if (secondsComp && !secondsCompVisible && !secondHand) add('shake_seconds', 'Seconds complication on shake', shakeSecs * K.SHAKE_SECOND_PER_S * sm,
       'A seconds complication shown only on shake ticks every second only while it is shown (' + shakeSecs + ' s after each shake), not all day.', STAR_SHAKE);
-  if (shakeOnlySlots > 0 || borderShake) add('shake_only', 'Shown only on shake', K.SHAKE_ONLY_COMPLICATIONS,
+  if (shakeOnlySlots > 0 || borderShake) add('shake_only', 'Shown only on shake', K.SHAKE_ONLY_COMPLICATIONS * sm,
       'Each shake opens a ' + shakeSecs + ' s window with extra redraws.', STAR_SHAKE);
 
   // ---- launch animations --------------------------------------------------------------------------------
