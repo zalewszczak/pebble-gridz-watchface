@@ -150,6 +150,8 @@ function gridClient(CFG) {
     var tz = byId('gridTz' + r);
     if (tz) tz.style.display = code === 9 ? '' : 'none';
     if (typeof updatePreview === 'function') updatePreview();
+    // the fourth row switches the extra complication buttons between N/A and available
+    if (typeof renderSlotPicker === 'function') renderSlotPicker();
     window.gridRefreshThumb();
   }
   function settle(r) {

@@ -2273,7 +2273,7 @@ configPluginStyles.script() +
 '  var r = {}, k, e;' +
 '  if (style === "grid") {' +
 '    r.upperMiddleLine1 = [0, 8]; r.upperMiddleLine2 = [0, 26]; r.bottomMiddleLine1 = [0, 210]; r.bottomMiddleLine2 = [0, 228];' +
-'    if (gridThreeRows()) { r.cornerTL = [0, 44]; r.cornerBL = [0, 192]; }' +
+'    r.cornerTL = [0, 44]; r.cornerBL = [0, 192];' +
 '  } else if (style === "bigDigital") {' +
 '    r.upperMiddleLine1 = [0, 4]; r.upperMiddleLine2 = [0, 22]; r.cornerTL = [0, 40]; r.cornerBL = [0, 196]; r.bottomMiddleLine1 = [0, 214]; r.bottomMiddleLine2 = [0, 232];' +
 '  } else {' +
@@ -2303,7 +2303,8 @@ configPluginStyles.script() +
 '  if (!SCREEN_ROUND) return def.label;' +
 '  var st = currentBottomStyle();' +
 '  var names = { middleLeftLine1: "Left edge, line 1", middleLeftLine2: "Left edge, line 2", middleRightLine1: "Right edge, line 1", middleRightLine2: "Right edge, line 2" };' +
-'  if (st === "bigDigital") { names.cornerTL = "Top, line 3"; names.cornerBL = "Bottom, line 3 (innermost)"; }' +
+'  if (st === "grid") { names.cornerTL = "Top, line 3 (needs 3 grid rows)"; names.cornerBL = "Bottom, line 3 (needs 3 grid rows)"; }' +
+'  else if (st === "bigDigital") { names.cornerTL = "Top, line 3"; names.cornerBL = "Bottom, line 3 (innermost)"; }' +
 '  else if (st !== "grid") {' +
 '    var topMode = st === "digitalTop";' +
 '    names.bottomMiddleLine1 = topMode ? "Complication below the clock" : "Complication above the clock";' +
