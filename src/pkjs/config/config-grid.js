@@ -267,9 +267,5 @@ module.exports = {
   gridColorsSectionHtml: gridColorsSectionHtml,
   gridCss: gridCss,
   gridScript: gridScript,
-  gridClient: gridClient,   // exported for the browser test
-  WHEEL_TYPES: WHEEL_TYPES,
-  wheelTypes: wheelTypes,
-  ITEM_W: ITEM_W,
-  COPIES: COPIES
+  wheelTypes: wheelTypes
 };

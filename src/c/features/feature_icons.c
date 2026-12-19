@@ -110,7 +110,7 @@ static void draw_icon(GContext *ctx, uint8_t icon_kind, int16_t icon_extra,
   switch (icon_kind) {
     case 3: { // battery
       GPoint pos = GPoint(icon_x, box_y + (row_height - 14) / 2);
-      GColor c = icon_flag ? GColorGreen : color; // charging state uses green (B&W: text colour)
+      GColor c = icon_flag ? GColorGreen : color; // charging state uses green
       GColor oc = icon_flag ? GColorBlack : outline_color;
       if (do_outline) {
         for (int i = 0; i < offs_n; i++) {
@@ -351,9 +351,7 @@ void feature_icons_draw_render_icon(GContext *ctx, uint8_t icon_kind, int16_t ic
 }
 
 // Widths include the fixed 5px gap after the icon. Keeping this as a compact
-// On B&W watches the bitmap icons are 3/4 the size, so their widths scale (PL_ICON_PX); the
-// vector-drawn ones (battery 3, moon 4, pressure 15, wind 16, altitude 17, compass 27) keep their
-// pixel size and so keep their width.
+// The vector-drawn icons (battery 3, moon 4, pressure 15, wind 16, altitude 17, compass 27) have their own width.
 static const uint8_t s_icon_plus_gap_width[44] = {
   [1] = PL_ICON_PX(20), [2] = PL_ICON_PX(20), [3] = 13, [4] = 21,
   [5] = PL_ICON_PX(20), [6] = PL_ICON_PX(20), [7] = PL_ICON_PX(20), [8] = PL_ICON_PX(20),

@@ -1,7 +1,5 @@
 #include "./feature_colors.h"
 
-// Colour watches only: on the B&W ones feature_colors.h turns every gradient into a constant.
-
 GColor feature_colors_seven_stop_gradient(int32_t value, int32_t min_v, int32_t max_v) {
   static const uint8_t STOPS[7][3] = {
     {  64, 224, 208 },  // turquoise

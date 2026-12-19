@@ -1,9 +1,7 @@
 #include <pebble.h>
 #include "./watch_ui.h"
-#ifndef PBL_BW
 #include "../generated/bg_luma.h"
 #include "../generated/weather_backgrounds.h"
-#endif
 
 #define TWILIGHT_S 1800
 #define DAY_START_HOUR 7
@@ -40,14 +38,10 @@ bool watch_ui_is_daylight(const WatchData *d, time_t now) {
 // Returns true when that picture is dark; without a known brightness it falls back to sunrise/sunset.
 static bool watch_ui_builtin_picture_is_dark(const WatchData *d, time_t now, bool *known) {
   *known = false;
-#ifndef PBL_BW
   uint8_t luma = 255;
   if (d->custom_bg_mode == 1) luma = bg_preset_luma(d->custom_bg_preset);
   else if (d->custom_bg_mode == 3) luma = weatherbg_luma(d->custom_bg_preset, d->valid ? d->weather_wx_now : 0, !watch_ui_is_daylight(d, now));
   if (luma != 255) { *known = true; return luma < BG_LUMA_BRIGHT; }
-#else
-  (void)d; (void)now;
-#endif
   return false;
 }
 

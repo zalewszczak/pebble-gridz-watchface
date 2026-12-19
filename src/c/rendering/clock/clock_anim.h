@@ -10,38 +10,37 @@
 //
 // Style numbers (WatchData.clock_anim_style); the settings page lists the same names in the same order
 // (CLOCK_ANIM_STYLES in config-page.js):
-//    0 flip board, 1 drum roll, 2 letter scramble (light), 3 card deal, 4 RGB split, 5 dither
-//                       dissolve, 6 mosaic, 7 zipper, 8 rotozoom, 9 melt, 10 iris, 11 CRT, 12 twister, 13 chroma wave,
-//                       14 colour wipes, 15 copper bars, 16 clock wipe, 17 plasma bleed,
-//                       18 typewriter, 19 rainbow flow, 20 pop burst, 21 digital rain, 22 water ripple, 23 LED dots
+//    0 flip board, 1 drum roll, 2 letter scramble (light), 3 RGB split, 4 dither
+//                       dissolve, 5 mosaic, 6 zipper, 7 rotozoom, 8 melt, 9 iris, 10 CRT, 11 twister, 12 chroma wave,
+//                       13 colour wipes, 14 copper bars, 15 clock wipe, 16 plasma bleed,
+//                       17 typewriter, 18 rainbow flow, 19 pop burst, 20 digital rain, 21 water ripple, 22 LED dots, 23 matrix effect
 
 #include <pebble.h>
 #include "../../data/watch_data.h"
 #include "./clock_anim_math.h"
 
-#define CLOCK_ANIM_GRID_DEAL 3
-#define CLOCK_ANIM_GRID_RGB 4
-#define CLOCK_ANIM_GRID_DITHER 5
-#define CLOCK_ANIM_GRID_MOSAIC 6
-#define CLOCK_ANIM_GRID_ZIPPER 7
-#define CLOCK_ANIM_GRID_ROTO 8
-#define CLOCK_ANIM_GRID_MELT 9
-#define CLOCK_ANIM_GRID_IRIS 10
-#define CLOCK_ANIM_GRID_CRT 11
-#define CLOCK_ANIM_GRID_TWISTER 12
-#define CLOCK_ANIM_GRID_CHROMA 13
-#define CLOCK_ANIM_GRID_CMY 14
-#define CLOCK_ANIM_GRID_COPPER 15
-#define CLOCK_ANIM_GRID_SWEEP 16
-#define CLOCK_ANIM_GRID_PLASMA 17
-#define CLOCK_ANIM_GRID_TYPE 18
-#define CLOCK_ANIM_GRID_RAINBOW 19
-#define CLOCK_ANIM_GRID_POP 20
-#define CLOCK_ANIM_GRID_RAIN 21
-#define CLOCK_ANIM_GRID_RIPPLE 22
-#define CLOCK_ANIM_GRID_LED 23
-#define CLOCK_ANIM_GRID_MATRIX 24
-#define CLOCK_ANIM_GRID_COUNT 25
+#define CLOCK_ANIM_GRID_RGB 3
+#define CLOCK_ANIM_GRID_DITHER 4
+#define CLOCK_ANIM_GRID_MOSAIC 5
+#define CLOCK_ANIM_GRID_ZIPPER 6
+#define CLOCK_ANIM_GRID_ROTO 7
+#define CLOCK_ANIM_GRID_MELT 8
+#define CLOCK_ANIM_GRID_IRIS 9
+#define CLOCK_ANIM_GRID_CRT 10
+#define CLOCK_ANIM_GRID_TWISTER 11
+#define CLOCK_ANIM_GRID_CHROMA 12
+#define CLOCK_ANIM_GRID_CMY 13
+#define CLOCK_ANIM_GRID_COPPER 14
+#define CLOCK_ANIM_GRID_SWEEP 15
+#define CLOCK_ANIM_GRID_PLASMA 16
+#define CLOCK_ANIM_GRID_TYPE 17
+#define CLOCK_ANIM_GRID_RAINBOW 18
+#define CLOCK_ANIM_GRID_POP 19
+#define CLOCK_ANIM_GRID_RAIN 20
+#define CLOCK_ANIM_GRID_RIPPLE 21
+#define CLOCK_ANIM_GRID_LED 22
+#define CLOCK_ANIM_GRID_MATRIX 23
+#define CLOCK_ANIM_GRID_COUNT 24
 // Style number 0 is "Random" (so adding styles never changes it); style n >= 1 is real style n-1. For Random: every time an animation starts, a style
 // other than the previous random pick is chosen from the real styles (see clock_anim_style()).
 #define CLOCK_ANIM_GRID_FLIP 0

@@ -10,14 +10,14 @@ const header = fs.readFileSync(path.join(SRC, 'c/rendering/clock/clock_anim.h'),
 
 // define suffix -> name shown on the page
 const NAMES = {
-  FLIP: 'Flip clock', ODOMETER: 'Odometer', WOBBLE: 'Wobble', LIGHT: 'Count and slide (light)', DEAL: 'Card deal', RGB: 'RGB split',
+  FLIP: 'Flip clock', ODOMETER: 'Odometer', WOBBLE: 'Wobble', LIGHT: 'Count and slide (light)', RGB: 'RGB split',
   DITHER: 'Dither wipe', MOSAIC: 'Mosaic', ZIPPER: 'Zipper', ROTO: 'Rotozoom', MELT: 'Melt', IRIS: 'Iris', CRT: 'CRT', TWISTER: 'Twister',
   CHROMA: 'Chroma wave', CMY: 'Colour wipes', COPPER: 'Copper bars', SWEEP: 'Clock wipe', PLASMA: 'Plasma bleed',
   TYPE: 'Typewriter', RAINBOW: 'Rainbow flow', POP: 'Pop burst', RAIN: 'Digital rain', RIPPLE: 'Water ripple', LED: 'LED dots', MATRIX: 'Matrix effect',
   SLOT: 'Slot machine', BLINDS: 'Blinds', DROP: 'Drop', SINE: 'Sine scroller', FLY: 'Channel fly-in'
 };
 const OVERRIDE = {   // names that differ per layout
-  BIG: { RGB: 'RGB trails', DEAL: 'Card deal' },
+  BIG: { RGB: 'RGB trails' },
   GRID: { FLIP: 'Flip board', ODOMETER: 'Drum roll', LIGHT: 'Letter scramble (light)', RGB: 'RGB split', DITHER: 'Dither dissolve', CMY: 'Colour wipes' }
 };
 

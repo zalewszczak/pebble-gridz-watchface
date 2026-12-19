@@ -220,7 +220,7 @@ static inline CaGlitch ca_glitch_row(int16_t r, int32_t phase, uint32_t tick, in
   return o;
 }
 
-// ---- more effects (deal, RGB split, dither, mosaic, zipper, bounce) -------------------------------------------------
+// ---- more effects (RGB split, dither, mosaic, zipper, bounce) -------------------------------------------------
 // Easing that bounces like a dropped ball: 0 -> 1 with three decaying bounces.
 static inline int32_t ca_ease_out_bounce(int32_t t) {
   // Q16 constants (7.5625, 1/2.75, 2/2.75, 1.5/2.75, 2.5/2.75, 2.25/2.75, 2.625/2.75, .75, .9375, .984375): integers on
@@ -284,28 +284,6 @@ static inline CaChan ca_rgb_chan(int ch, int32_t phase, int16_t amp_px) {
   o.dx = (int16_t)(ch == 0 ? -s : (ch == 2 ? s : 0));
   o.dy = (int16_t)(ch == 1 ? s / 2 : 0);
   return o;
-}
-
-// Card deal: the card flies from (x0, y0) to its place (x1, y1) with ease-out, bulging along an arc, and turns like a
-// thrown card (its width is squeezed by |cos| of one full turn). Returns position of the card's left/top and its width.
-typedef struct { int16_t x, y, w; } CaCard;
-static inline CaCard ca_deal(int32_t phase, int16_t x0, int16_t y0, int16_t x1, int16_t y1, int16_t w, int16_t arc_px) {
-  CaCard c;
-  int32_t e = ca_ease_out_cubic(phase);
-  int32_t p = ca_clamp_q16(phase);
-  int32_t bulge = (int32_t)(((int64_t)ca_sin64((p >> 11)) * arc_px) >> 7);   // half sine over the flight, 0 at both ends
-  // half period of CA_SIN64 is 32 steps: p>>11 = 0..32
-  c.x = (int16_t)(x0 + (int16_t)(((int64_t)(x1 - x0) * e) >> 16));
-  c.y = (int16_t)(y0 + (int16_t)(((int64_t)(y1 - y0) * e) >> 16) - bulge);
-  int32_t ang = (int32_t)(((int64_t)e * 64) >> 16);                       // one full turn
-  int32_t cs = ca_sin64(ang + 16); if (cs < 0) cs = -cs;                   // |cos|, 0..127
-  int32_t ww = (int32_t)w * cs / 127;
-  int32_t minw = w / 6 < 2 ? 2 : w / 6;
-  if (ww < minw) ww = minw;
-  if (p >= CA_ONE) ww = w;
-  c.w = (int16_t)ww;
-  c.x = (int16_t)(c.x + (w - c.w) / 2);
-  return c;
 }
 
 // ---- third round: rotozoom, melt, iris, CRT, twister (plain) and chroma wave, colour wipes, copper bars (RGB) -------

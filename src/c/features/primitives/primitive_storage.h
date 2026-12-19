@@ -9,8 +9,7 @@
 #include "./primitive_types.h"
 #include "./primitive_ids.h"
 
-// Maximum primitives in one feature: 10 on the colour watches, 8 on the B&W ones (the wire format
-// still carries 10; the watch keeps the first 8 to save about 1 KB of RAM across the 12 slots).
+// Maximum primitives in one feature (the wire format carries 10).
 #define PRIMITIVE_FEATURE_MAX PL_PRIMITIVE_FEATURE_MAX
 
 typedef struct {

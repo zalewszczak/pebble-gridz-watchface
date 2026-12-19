@@ -215,11 +215,6 @@ function handSecHollowCode() { return handHollowCode('CONFIG_HAND_SEC_HOLLOW'); 
 function handSecHollowThicknessCode() { return handHollowThicknessCode('CONFIG_HAND_SEC_HOLLOW_THICKNESS'); }
 
 function centerCircleRadiusCode() { return clampInt(getSetting('CONFIG_CENTER_CIRCLE_RADIUS', '3'), 0, 30, 3); }
-// 0 = no outline, else the outline colour (0 main, 1 accent, 2 background) + 1.
-function centerCircleOutlineCode() {
-  var v = getSetting('CONFIG_CENTER_CIRCLE_OUTLINE', 'off');
-  return v === 'off' ? 0 : clampInt(v, 0, 2, 0) + 1;
-}
 function centerCircleColorCode() { return handColorFieldCode('CONFIG_CENTER_CIRCLE_COLOR', 0); }
 
 // The edge-line settings are stored under their plain keys (Gridz has a single context; Modern kept a second
@@ -391,8 +386,8 @@ function startupClockAnimModeCode() {
 // Clock animation style per layout, stored as "bar,top,big,grid". The style numbers mean something different in each
 // layout (see CLOCK_ANIM_STYLES in config-page.js and clock_anim.h on the watch); the watch only gets the active one.
 var CLOCK_ANIM_LAYOUT_INDEX = { grid: 0 };
-// One more than the real styles: wire value 0 is "Random" (a different style at every animation), 1..25 the real ones.
-var CLOCK_ANIM_STYLE_COUNT = [26];
+// One more than the real styles: wire value 0 is "Random" (a different style at every animation), 1..24 the real ones.
+var CLOCK_ANIM_STYLE_COUNT = [25];
 // The light style (no picture capture, no extra RAM): letter scramble.
 var CLOCK_ANIM_STYLE_DEFAULT = [3];
 function clockAnimStylesList() {
@@ -622,7 +617,6 @@ module.exports = {
   iconRowMaskCode: iconRowMaskCode,
   bigIconMaskCode: bigIconMaskCode,
   edgeCustomPrimsStrings: edgeCustomPrimsStrings,
-  EDGE_CUSTOM_PRIMS_SLOTS: EDGE_CUSTOM_PRIMS_SLOTS,
   clampFontId: clampFontId,
   tempUnitCode: tempUnitCode,
   windSpeedUnitCode: windSpeedUnitCode,
@@ -733,10 +727,6 @@ module.exports = {
   handSecHollowThicknessCode: handSecHollowThicknessCode,
   centerCircleRadiusCode: centerCircleRadiusCode,
   centerCircleColorCode: centerCircleColorCode,
-  centerCircleOutlineCode: centerCircleOutlineCode,
-  dualContextSetting: dualContextSetting,
-  analogEdgeAvailability: analogEdgeAvailability,
-  dualContextVisible: dualContextVisible,
   upperMiddleLine1ContentCode: upperMiddleLine1ContentCode,
   upperMiddleLine1ColorModeCode: upperMiddleLine1ColorModeCode,
   upperMiddleLine2ContentCode: upperMiddleLine2ContentCode,
@@ -776,10 +766,7 @@ module.exports = {
   clockAnimOrderCode: clockAnimOrderCode,
   clockAnimMaskBytes: clockAnimMaskBytes,
   clockAnimPlayCode: clockAnimPlayCode,
-  clockAnimModeValue: clockAnimModeValue,
-  clockAnimSelection: clockAnimSelection,
   clockAnimSpeedCode: clockAnimSpeedCode,
-  clockAnimStylesList: clockAnimStylesList,
   bgAnimModeCode: bgAnimModeCode,
   shakeAnimModeCode: shakeAnimModeCode,
   outlineEnabledCode: outlineEnabledCode,
@@ -788,7 +775,6 @@ module.exports = {
   clockFontCode: clockFontCode,
   incompatibleSlotsCode: incompatibleSlotsCode,
   bottomStyleCode: bottomStyleCode,
-  DEFAULT_CORNER_FONT: DEFAULT_CORNER_FONT,
   cornerContentBytes: cornerContentBytes,
   cornerColorModeBytes: cornerColorModeBytes,
   dailyStepGoalValue: dailyStepGoalValue

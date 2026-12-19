@@ -1,5 +1,8 @@
 #include "./tile_anim.h"
 
+// Keeps every effect a separate function (the compiler would otherwise fold each single-call effect into its caller).
+#define TILE_FX_ATTR __attribute__((noinline))
+
 
 #define TILE_MAX_BYTES 14000   // per picture; larger tiles are shown without the effect
 
@@ -101,7 +104,7 @@ static void tile_row_clip(GBitmap *fb, GRect fbb, GPoint sp, int16_t r, GBitmapD
 }
 
 // RGB split: every channel takes its pixel from the old or the new picture at its own displacement.
-static void tile_rgb(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
+static TILE_FX_ATTR void tile_rgb(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
   int16_t amp = (int16_t)(c->w / 6 < 4 ? 4 : (c->w / 6 > 10 ? 10 : c->w / 6));
   CaChan ch[3];
   for (int i = 0; i < 3; i++) ch[i] = ca_rgb_chan(i, st->phase, amp);
@@ -121,7 +124,7 @@ static void tile_rgb(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const
   }
 }
 
-static void tile_dither(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
+static TILE_FX_ATTR void tile_dither(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
   for (int16_t r = 0; r < c->h; r++) {
     GBitmapDataRowInfo row; int16_t c0, c1;
     tile_row_clip(fb, fbb, sp, r, &row, &c0, &c1, c->w);
@@ -132,7 +135,7 @@ static void tile_dither(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, co
   }
 }
 
-static void tile_mosaic(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
+static TILE_FX_ATTR void tile_mosaic(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
   CaMosaic m = ca_mosaic(st->phase);
   const uint8_t *p = pic[m.pic];
   int16_t bs = (int16_t)(1 << m.exp), half = (int16_t)(bs / 2);
@@ -147,27 +150,8 @@ static void tile_mosaic(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, co
   }
 }
 
-// A card: the whole new picture squeezed to `cw` pixels wide, left edge at screen (x, y); drawn over the frame buffer.
-#define CARD_MAX_W 160
-static void tile_card(GBitmap *fb, GRect fbb, const TileCell *c, const uint8_t *pic, int16_t x, int16_t y, int16_t cw) {
-  if (cw < 1 || c->w > CARD_MAX_W) return;
-  int16_t cmap[CARD_MAX_W];
-  for (int16_t i = 0; i < cw; i++) cmap[i] = (int16_t)(((int32_t)i * c->w) / cw);
-  for (int16_t r = 0; r < c->h; r++) {
-    int16_t yy = y + r;
-    if (yy < fbb.origin.y || yy >= fbb.origin.y + fbb.size.h) continue;
-    GBitmapDataRowInfo row = gbitmap_get_data_row_info(fb, (uint16_t)yy);
-    const uint8_t *src = pic + (size_t)r * c->w;
-    for (int16_t i = 0; i < cw; i++) {
-      int16_t xx = x + i;
-      if (xx < row.min_x || xx > row.max_x) continue;
-      row.data[xx] = src[cmap[i]];
-    }
-  }
-}
-
 // ---- third round ----------------------------------------------------------------------------------------------------
-static void tile_roto(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
+static TILE_FX_ATTR void tile_roto(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
   for (int16_t r = 0; r < c->h; r++) {
     GBitmapDataRowInfo row; int16_t c0, c1;
     tile_row_clip(fb, fbb, sp, r, &row, &c0, &c1, c->w);
@@ -183,9 +167,12 @@ static void tile_roto(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, cons
   }
 }
 
-static void tile_melt(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
-  if (c->w > CARD_MAX_W) return;
-  int16_t off[CARD_MAX_W];
+// Widest cell the per-column effects below can handle (their column tables live on the stack).
+#define TILE_MAX_W 160
+
+static TILE_FX_ATTR void tile_melt(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
+  if (c->w > TILE_MAX_W) return;
+  int16_t off[TILE_MAX_W];
   for (int16_t x = 0; x < c->w; x++) off[x] = ca_melt_off(x, c->h, st->phase);
   for (int16_t r = 0; r < c->h; r++) {
     GBitmapDataRowInfo row; int16_t c0, c1;
@@ -196,7 +183,7 @@ static void tile_melt(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, cons
   }
 }
 
-static void tile_iris(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
+static TILE_FX_ATTR void tile_iris(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
   for (int16_t r = 0; r < c->h; r++) {
     GBitmapDataRowInfo row; int16_t c0, c1;
     tile_row_clip(fb, fbb, sp, r, &row, &c0, &c1, c->w);
@@ -206,7 +193,7 @@ static void tile_iris(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, cons
   }
 }
 
-static void tile_crt(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
+static TILE_FX_ATTR void tile_crt(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
   CaCrt k = ca_crt(st->phase);
   const uint8_t *p = pic[k.pic];
   uint8_t bg = p[0];
@@ -224,7 +211,7 @@ static void tile_crt(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const
   }
 }
 
-static void tile_twister(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
+static TILE_FX_ATTR void tile_twister(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
   int16_t cx = c->w / 2;
   for (int16_t r = 0; r < c->h; r++) {
     GBitmapDataRowInfo row; int16_t c0, c1;
@@ -242,7 +229,7 @@ static void tile_twister(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, c
   }
 }
 
-static void tile_chroma(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
+static TILE_FX_ATTR void tile_chroma(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
   int16_t amp = (int16_t)(c->w / 5 < 3 ? 3 : (c->w / 5 > 9 ? 9 : c->w / 5));
   uint8_t which[3];
   for (int i = 0; i < 3; i++) which[i] = ca_rgb_chan(i, st->phase, 0).pic;
@@ -262,7 +249,7 @@ static void tile_chroma(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, co
   }
 }
 
-static void tile_cmy(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
+static TILE_FX_ATTR void tile_cmy(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
   int32_t e[3];
   for (int i = 0; i < 3; i++) e[i] = ca_cmy_edge(i, st->phase);
   int32_t lim_r = (int32_t)(((int64_t)e[0] * c->w) >> 16) + (e[0] > CA_ONE ? 1 : 0);   // columns < lim_r are new (red)
@@ -283,7 +270,7 @@ static void tile_cmy(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const
   }
 }
 
-static void tile_copper(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
+static TILE_FX_ATTR void tile_copper(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
   for (int16_t r = 0; r < c->h; r++) {
     GBitmapDataRowInfo row; int16_t c0, c1;
     tile_row_clip(fb, fbb, sp, r, &row, &c0, &c1, c->w);
@@ -296,7 +283,7 @@ static void tile_copper(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, co
 }
 
 // Clock wipe: the new picture appears behind a hand that sweeps clockwise around the tile's centre.
-static void tile_sweep(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
+static TILE_FX_ATTR void tile_sweep(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
   CaSweep k = ca_sweep(st->phase);
   const int cx = c->w / 2, cy = c->h / 2;
   for (int16_t r = 0; r < c->h; r++) {
@@ -312,7 +299,7 @@ static void tile_sweep(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, con
 // Plasma bleed: every colour channel switches to the new picture where its own drifting sine field is below its
 // threshold (ca_plasma_*), so the digit changes in colour blobs.
 #define PLASMA_MAX_W 160
-static void tile_plasma(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
+static TILE_FX_ATTR void tile_plasma(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
   if (c->w > PLASMA_MAX_W) return;
   int32_t d = ca_plasma_drift(st->phase), thr[3];
   int8_t col[3][PLASMA_MAX_W];
@@ -340,7 +327,7 @@ static void tile_plasma(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, co
 
 // ---- fourth round ---------------------------------------------------------------------------------------------------
 // Rainbow flow: the front's band is recoloured, see ca_rainbow_*.
-static void tile_rainbow(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
+static TILE_FX_ATTR void tile_rainbow(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
   CaRainbow k = ca_rainbow_k(c->w, c->h, st->phase);
   const uint8_t bg[2] = { pic[0][0], pic[1][0] };
   for (int16_t r = 0; r < c->h; r++) {
@@ -357,7 +344,7 @@ static void tile_rainbow(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, c
 }
 
 // Pop burst: nearest neighbour scaling about the centre plus an ordered dither dissolve.
-static void tile_pop(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
+static TILE_FX_ATTR void tile_pop(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
   CaPop k = ca_pop(st->phase);
   const uint8_t *p = pic[k.pic];
   const uint8_t bg = p[0];
@@ -378,9 +365,9 @@ static void tile_pop(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const
 }
 
 // Digital rain: one falling head per 3 pixel strip.
-static void tile_rain(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
-  if (c->w > CARD_MAX_W) return;
-  int16_t head[(CARD_MAX_W + 2) / 3];
+static TILE_FX_ATTR void tile_rain(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
+  if (c->w > TILE_MAX_W) return;
+  int16_t head[(TILE_MAX_W + 2) / 3];
   const int ns = (c->w + 2) / 3, tail = ca_rain_tail(c->h);
   for (int i = 0; i < ns; i++) head[i] = (int16_t)ca_rain_head(i, c->h, st->phase);
   const uint8_t bg1 = pic[1][0];
@@ -408,10 +395,10 @@ static void tile_rain(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, cons
 
 // Matrix effect inside a tile: below a column's head (screen coordinates) the old picture, behind it the new one with
 // its lit pixels tinted green. The glyphs themselves come from tile_matrix_overlay over the whole screen.
-static void tile_matrix(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
-  if (c->w > CARD_MAX_W) return;
+static TILE_FX_ATTR void tile_matrix(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
+  if (c->w > TILE_MAX_W) return;
   const int sh = fbb.size.h, col0 = sp.x / CA_MX_COL, ncol = (sp.x + c->w - 1) / CA_MX_COL - col0 + 1;
-  int16_t head[CARD_MAX_W / CA_MX_COL + 3];
+  int16_t head[TILE_MAX_W / CA_MX_COL + 3];
   if (ncol > (int)(sizeof head / sizeof head[0])) return;
   for (int i = 0; i < ncol; i++) head[i] = (int16_t)ca_mx_head(col0 + i, sh, st->phase);
   const uint8_t bg1 = pic[1][0];
@@ -459,7 +446,7 @@ void tile_matrix_overlay(GContext *g, int32_t phase, uint32_t tick) {
 }
 
 // Water ripple: ring from the centre, pixels along it pushed sideways.
-static void tile_ripple(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
+static TILE_FX_ATTR void tile_ripple(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
   const int reach = ca_ripple_reach(c->w, c->h, st->phase);
   const int amp = c->w / 8 < 3 ? 3 : (c->w / 8 > 6 ? 6 : c->w / 8);
   const int cx = c->w / 2, cy = c->h / 2;
@@ -478,7 +465,7 @@ static void tile_ripple(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, co
 }
 
 // LED dots: 4x4 pixel LEDs coloured like the pixel at their centre.
-static void tile_led(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
+static TILE_FX_ATTR void tile_led(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]) {
   CaLed k = ca_led(st->phase);
   const uint8_t *p = pic[k.pic];
   const uint8_t bg = p[0];
@@ -496,37 +483,33 @@ static void tile_led(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const
   }
 }
 
-static void tile_compose(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, int slot_a, int slot_b, uint32_t tick) {
-  const uint8_t *pa = c->pic[slot_a], *pb = c->pic[slot_b];
-  const uint8_t *pic[2] = { pa, pb };
-  switch (st->mode) {
-    case TILE_RGB: tile_rgb(fb, fbb, sp, c, st, pic); return;
-    case TILE_DITHER: tile_dither(fb, fbb, sp, c, st, pic); return;
-    case TILE_MOSAIC: tile_mosaic(fb, fbb, sp, c, st, pic); return;
-    case TILE_ROTO: tile_roto(fb, fbb, sp, c, st, pic); return;
-    case TILE_MELT: tile_melt(fb, fbb, sp, c, st, pic); return;
-    case TILE_IRIS: tile_iris(fb, fbb, sp, c, st, pic); return;
-    case TILE_CRT: tile_crt(fb, fbb, sp, c, st, pic); return;
-    case TILE_TWISTER: tile_twister(fb, fbb, sp, c, st, pic); return;
-    case TILE_CHROMA: tile_chroma(fb, fbb, sp, c, st, pic); return;
-    case TILE_CMY: tile_cmy(fb, fbb, sp, c, st, pic); return;
-    case TILE_COPPER: tile_copper(fb, fbb, sp, c, st, pic); return;
-    case TILE_SWEEP: tile_sweep(fb, fbb, sp, c, st, pic); return;
-    case TILE_PLASMA: tile_plasma(fb, fbb, sp, c, st, pic); return;
-    case TILE_RAINBOW: tile_rainbow(fb, fbb, sp, c, st, pic); return;
-    case TILE_POP: tile_pop(fb, fbb, sp, c, st, pic); return;
-    case TILE_RAIN: tile_rain(fb, fbb, sp, c, st, pic); return;
-    case TILE_RIPPLE: tile_ripple(fb, fbb, sp, c, st, pic); return;
-    case TILE_LED: tile_led(fb, fbb, sp, c, st, pic); return;
-    case TILE_MATRIX: tile_matrix(fb, fbb, sp, c, st, pic); return;
-    case TILE_DEAL: {
-      // The old picture is what the layout drew; the card (new picture) flies in from the left edge, mid height.
-      CaCard cd = ca_deal(st->phase, (int16_t)(fbb.origin.x - c->w), (int16_t)(fbb.origin.y + fbb.size.h / 2 - c->h / 2), sp.x, sp.y, c->w, 18);
-      tile_card(fb, fbb, c, pb, cd.x, cd.y, cd.w);
-      return;
-    }
-    default: break;
-  }
+// Every effect is its own function (never inlined into one huge frame routine) reached through this table; the
+// modes that are not in it are the per-row ones in tile_rows().
+typedef void (*TileFxFn)(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2]);
+static const TileFxFn TILE_FX[] = {
+  [TILE_RGB] = tile_rgb,
+  [TILE_DITHER] = tile_dither,
+  [TILE_MOSAIC] = tile_mosaic,
+  [TILE_ROTO] = tile_roto,
+  [TILE_MELT] = tile_melt,
+  [TILE_IRIS] = tile_iris,
+  [TILE_CRT] = tile_crt,
+  [TILE_TWISTER] = tile_twister,
+  [TILE_CHROMA] = tile_chroma,
+  [TILE_CMY] = tile_cmy,
+  [TILE_COPPER] = tile_copper,
+  [TILE_SWEEP] = tile_sweep,
+  [TILE_PLASMA] = tile_plasma,
+  [TILE_RAINBOW] = tile_rainbow,
+  [TILE_POP] = tile_pop,
+  [TILE_RAIN] = tile_rain,
+  [TILE_RIPPLE] = tile_ripple,
+  [TILE_LED] = tile_led,
+  [TILE_MATRIX] = tile_matrix,
+};
+
+static TILE_FX_ATTR void tile_rows(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, const uint8_t *pic[2], uint32_t tick) {
+  const uint8_t *pa = pic[0], *pb = pic[1];
   for (int16_t r = 0; r < c->h; r++) {
     switch (st->mode) {
       case TILE_FLIP: {
@@ -559,6 +542,13 @@ static void tile_compose(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, c
       default: break;
     }
   }
+}
+
+static void tile_compose(GBitmap *fb, GRect fbb, GPoint sp, const TileCell *c, const TileState *st, int slot_a, int slot_b, uint32_t tick) {
+  const uint8_t *pic[2] = { c->pic[slot_a], c->pic[slot_b] };
+  const TileFxFn fx = (size_t)st->mode < sizeof(TILE_FX) / sizeof(TILE_FX[0]) ? TILE_FX[st->mode] : NULL;
+  if (fx) fx(fb, fbb, sp, c, st, pic);
+  else tile_rows(fb, fbb, sp, c, st, pic, tick);
 }
 
 void tile_engine_draw(TileEngine *e, GContext *g, uint32_t elapsed_ms, uint32_t tick) {
@@ -597,8 +587,8 @@ void tile_engine_draw(TileEngine *e, GContext *g, uint32_t elapsed_ms, uint32_t 
     } else {
       // Both pictures exist and the effect overwrites the whole tile: do not draw this tile's symbol at all (the
       // draw callback skips TILE_SYM_SKIP). A grid frame draws up to 16 outlined characters, so this is the biggest
-      // saving per frame while many cells animate. The card of TILE_DEAL only lands on top of the old picture.
-      sym[i] = st[i].mode == TILE_DEAL ? st[i].a : TILE_SYM_SKIP;
+      // saving per frame while many cells animate.
+      sym[i] = TILE_SYM_SKIP;
     }
   }
 

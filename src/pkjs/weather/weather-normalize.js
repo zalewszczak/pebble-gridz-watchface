@@ -220,7 +220,6 @@ function weatherConditionColorByte(conditionCode, cloudPct, rainChancePct) {
 }
 
 module.exports = {
-  SEVEN_STOP_GRADIENT_STOPS: SEVEN_STOP_GRADIENT_STOPS,
   weatherDetailClass: weatherDetailClass,
   conditionFromWmoCode: conditionFromWmoCode,
   formatTempDisplay: formatTempDisplay,

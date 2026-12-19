@@ -24,7 +24,7 @@ void watch_defaults_apply(WatchData *d) {
   d->edge_line_primitive_ids[2][1] = PRIM_CURRENT_TEMP_TEXT;
   d->corner_primitive_ids[1][0] = PRIM_WEEKDAY_SHORT_UPPER;
   d->corner_primitive_ids[3][0] = PRIM_DAY_OF_MONTH;
-  // Digital Bar, Leco XL clock (on B&W the font table maps it to Leco 36).
+  // Digital Bar, Leco XL clock.
   d->bottom_style = 11;
   d->clock_font = 8;
   d->incompatible_slots = 0;

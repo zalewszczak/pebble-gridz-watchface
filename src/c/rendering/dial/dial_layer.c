@@ -5,8 +5,8 @@
 #include "../status/status_label.h"
 
 // The background layer (named "dial" for historical reasons: it replaced Modern's dial). It draws the
-// background colour and, depending on custom_bg_mode, a predefined / uploaded / weather / plugin picture,
-// once, into a cache that is blitted afterwards. The digital clock, the panels and the complications
+// background colour and, depending on custom_bg_mode, a predefined / uploaded / weather / plugin picture;
+// a picture is drawn once into a cache that is blitted afterwards, a plain colour is just filled (no cache). The digital clock, the panels and the complications
 // are separate layers drawn on top, so a clock tick never reloads the picture.
 
 // Heap kept free beyond the cache bitmap itself before a failed cache is tried again (the picture decoder and the
@@ -56,6 +56,18 @@ static void dial_update_proc(Layer *layer, GContext *ctx) {
 
   GColor bg, main_color, accent_color;
   watch_ui_get_active_color_scheme(d, time(NULL), &bg, &main_color, &accent_color);
+
+  // A plain colour (or a picture that is not there): fill and done. Caching it would cost a full-screen bitmap
+  // (45.6 KB on emery, 67.6 KB on gabbro) for what is one rectangle fill.
+  if (bg_image_is_blank(d)) {
+    dial_cache_release(&state->cache);
+    state->cache.failed = false;
+    state->bg_ok = true;
+    state->bg_fail_streak = 0;
+    graphics_context_set_fill_color(ctx, bg);
+    graphics_fill_rect(ctx, bounds, 0, GCornerNone);
+    return;
+  }
 
   uint32_t sig = bg_static_signature(d, bounds.size, bg);
 

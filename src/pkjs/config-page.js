@@ -3207,7 +3207,6 @@ configPresetSchedule.clientJs(current.scheduleKnownIds) +
 '     { n: "Flip board", d: "Airport-style flip board: each cell flips through letters and lands on its character, starting at the upper left. Keeps outlines. Uses ~12 KB of RAM while it runs." },' +
 '     { n: "Drum roll", d: "Each cell rolls through letters like a drum, starting at the upper left. Keeps outlines. Uses ~12 KB of RAM while it runs." },' +
 '     { n: "Letter scramble (light)", d: "Cells cycle random letters one after another and settle, like the complications do. No extra RAM, fastest." },' +
-'     { n: "Card deal", d: "Every character is dealt like a card from the left screen edge, spinning in one cell after another from the upper left. Colour watches; keeps outlines. Uses ~12 KB of RAM while it runs." },' +
 '     { n: "RGB split", d: "Each cell splits into red, green and blue channels that slide apart and merge into the new character. Colour watches; keeps outlines. Uses ~12 KB of RAM while it runs." },' +
 '     { n: "Dither dissolve", d: "Characters dissolve into the new ones through a retro ordered-dither pattern sweeping left to right. Colour watches; keeps outlines. Uses ~12 KB of RAM while it runs." },' +
 '     { n: "Mosaic", d: "Each character pixelates into big blocks and the new one sharpens out of them. Colour watches; keeps outlines. Uses ~12 KB of RAM while it runs." },' +

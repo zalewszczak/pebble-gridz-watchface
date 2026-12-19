@@ -3,7 +3,7 @@
 #include <pebble.h>
 #include "./platform_sizes.h"
 
-// Screen geometry of the digital layouts, in one place, so the B&W and round variants are a table
+// Screen geometry of the digital layouts, in one place, so the square and round variants are a table
 // of numbers and not scattered edits.
 //
 // The watch draws on a "design rectangle" (PL_DESIGN_W x PL_DESIGN_H):

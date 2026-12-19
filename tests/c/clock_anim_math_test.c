@@ -96,7 +96,7 @@ int main(void) {
     for (int ph = 0; ph <= CA_ONE; ph += 2048) { g = ca_glitch_row((int16_t)r, ph, 5, 12); CHECK(abs(g.dx) <= 12); }
   }
 
-  // bounce, bayer, dither, mosaic, zipper, rgb, deal
+  // bounce, bayer, dither, mosaic, zipper, rgb
   CHECK(ca_ease_out_bounce(0) == 0); CHECK(abs(ca_ease_out_bounce(CA_ONE) - CA_ONE) <= 2);
   for (int t = 0; t <= CA_ONE; t += 256) { int32_t v = ca_ease_out_bounce(t); CHECK(v >= 0 && v <= CA_ONE + 2); }
   { int seen[64] = {0}; for (int y = 0; y < 8; y++) for (int x = 0; x < 8; x++) seen[ca_bayer8(x, y)]++;
@@ -115,9 +115,6 @@ int main(void) {
     c = ca_rgb_chan(ch, CA_ONE, 8); CHECK(c.pic == 1 && c.dx == 0 && c.dy == 0);
     for (int t = 0; t <= CA_ONE; t += 2048) { c = ca_rgb_chan(ch, t, 8); CHECK(abs(c.dx) <= 8 && abs(c.dy) <= 4); } }
   { CaChan r = ca_rgb_chan(0, CA_ONE / 2, 8), b = ca_rgb_chan(2, CA_ONE / 2, 8); CHECK(r.dx < 0 && b.dx > 0); }
-  { CaCard c0 = ca_deal(0, -40, 100, 60, 50, 30, 20), c1 = ca_deal(CA_ONE, -40, 100, 60, 50, 30, 20);
-    CHECK(c0.x == -40 + (30 - c0.w) / 2 && c0.y == 100); CHECK(c1.x == 60 && c1.y == 50 && c1.w == 30);
-    for (int t = 0; t <= CA_ONE; t += 1024) { CaCard c = ca_deal(t, -40, 100, 60, 50, 30, 20); CHECK(c.w >= 2 && c.w <= 30); } }
 
   // third round
   { CaRoto a = ca_roto(CA_ONE, 20, 30, 15); CHECK(a.du == 127 * ((int64_t)256 * CA_ONE / (127 * 256)) && a.dv == 0);

@@ -7,11 +7,7 @@ bool bg_picture_draw(GContext *ctx, GRect bounds, BgPicture pic) {
   graphics_context_set_compositing_mode(ctx, GCompOpSet);
   for (int i = 0; i < BG_PICTURE_MAX_PARTS && pic.id[i]; i++) {
     GBitmap *bm = gbitmap_create_with_resource(pic.id[i]);
-    if (!bm) {
-      APP_LOG(APP_LOG_LEVEL_WARNING, "bg picture part %d: no memory (heap free %u, used %u)", i,
-              (unsigned)heap_bytes_free(), (unsigned)heap_bytes_used());
-      return false;
-    }
+    if (!bm) return false;
     const GRect b = gbitmap_get_bounds(bm);
     if (first) {
       // Parts are equal bands (the last one at most a row shorter), so the whole picture is

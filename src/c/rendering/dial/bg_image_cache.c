@@ -54,9 +54,21 @@ uint32_t bg_image_signature(const WatchData *d) {
   return 0;
 }
 
+// True when bg_image_draw() would draw nothing: a plain background colour, or a picture that is not there (not in this
+// build, slot empty, nothing received from the plugin yet). The dial then fills the layer directly and keeps no cache.
+bool bg_image_is_blank(const WatchData *d) {
+  switch (d->custom_bg_mode) {
+    case 1: return bg_preset_resource_id(d->custom_bg_preset) == 0;
+    case 2: return bg_image_store_stamp(d->custom_bg_preset) == 0;
+    case 3: return weather_bg_picture(d).id[0] == 0;
+    case 4: return bg_image_store_stamp(BG_IMG_PLUGIN_SLOT) == 0 && !bg_image_store_ram_failed();
+    default: return true;
+  }
+}
+
 // Translucent mode: replace every other pixel (checkerboard, same parity the
 // weather border leaves free) of the freshly drawn image with the background
-// colour. Works directly on the frame buffer (8-bit, or 1-bit on the B&W watches); skipped if it cannot be
+// colour. Works directly on the frame buffer (8-bit); skipped if it cannot be
 // captured (then the image just stays opaque).
 static void bg_make_translucent(GContext *ctx, GRect bounds, GPoint origin, GColor bg) {
   GBitmap *fb = graphics_capture_frame_buffer(ctx);

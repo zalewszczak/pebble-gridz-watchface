@@ -9,7 +9,7 @@ test('config-page.js loads and builds html with every clock animation style entr
   const { buildConfigHtml } = require('../../src/pkjs/config-page.js');
   const html = buildConfigHtml({ bottomStyle: 'grid', startupClockAnimMode: '4', clockAnimStyles: '', liveMode: false });
   assert.ok(html.includes('id="clockAnimCheck"'));
-  for (const name of ['Card deal', 'RGB split', 'Rotozoom', 'Melt', 'Iris', 'CRT', 'Twister', 'Chroma wave', 'Colour wipes', 'Copper bars']) {
+  for (const name of ['RGB split', 'Rotozoom', 'Melt', 'Iris', 'CRT', 'Twister', 'Chroma wave', 'Colour wipes', 'Copper bars']) {
     assert.ok(html.includes('n: "' + name + '"'), 'missing style ' + name);
   }
 });

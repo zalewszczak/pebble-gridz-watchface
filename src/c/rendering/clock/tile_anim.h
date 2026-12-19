@@ -22,11 +22,10 @@
 // Passed to TileOps.draw as a tile's symbol when the tile is completely overwritten by its effect this frame: draw nothing.
 #define TILE_SYM_SKIP (-1)
 
-// TILE_DEAL: the new picture flies in as a card from the left screen edge (over the old one, which stays in place).
 // TILE_RGB: red, green and blue channels change one after another, displaced against each other (per pixel bit masks).
 // TILE_DITHER: ordered-dither dissolve sweeping left to right. TILE_MOSAIC: pixelates the old picture, then
 // un-pixelates the new one. TILE_ZIPPER: rows slide in alternately from the left and the right.
-typedef enum { TILE_IDLE = 0, TILE_FLIP, TILE_SLIDE, TILE_WOBBLE_IN, TILE_GLITCH, TILE_DEAL, TILE_RGB, TILE_DITHER, TILE_MOSAIC, TILE_ZIPPER,
+typedef enum { TILE_IDLE = 0, TILE_FLIP, TILE_SLIDE, TILE_WOBBLE_IN, TILE_GLITCH, TILE_RGB, TILE_DITHER, TILE_MOSAIC, TILE_ZIPPER,
                TILE_ROTO, TILE_MELT, TILE_IRIS, TILE_CRT, TILE_TWISTER, TILE_CHROMA, TILE_CMY, TILE_COPPER, TILE_SWEEP, TILE_PLASMA,
                TILE_RAINBOW, TILE_POP, TILE_RAIN, TILE_RIPPLE, TILE_LED, TILE_MATRIX } TileMode;
 // ROTO: rotozoomer. MELT: old columns drip down (Doom screen melt). IRIS: dithered circle opens. CRT: squashed to a

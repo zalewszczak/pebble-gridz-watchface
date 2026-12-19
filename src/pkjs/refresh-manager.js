@@ -334,6 +334,5 @@ module.exports = {
   refreshAndSend: refreshAndSend,
   scheduleRefresh: scheduleRefresh,
   startBatterySaverHourlyCheck: startBatterySaverHourlyCheck,
-  setBatterySaverPhase: setBatterySaverPhase,
-  getLocation: getLocation
+  setBatterySaverPhase: setBatterySaverPhase
 };

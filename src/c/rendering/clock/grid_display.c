@@ -79,7 +79,6 @@ static void tile_state(void *ctx, uint8_t cell, uint32_t elapsed_ms, TileState *
   TileMode m = TILE_FLIP;
   switch (s_anim_style) {
     case CLOCK_ANIM_GRID_DRUM: m = TILE_SLIDE; break;
-    case CLOCK_ANIM_GRID_DEAL: m = TILE_DEAL; break;
     case CLOCK_ANIM_GRID_RGB: m = TILE_RGB; break;
     case CLOCK_ANIM_GRID_DITHER: m = TILE_DITHER; break;
     case CLOCK_ANIM_GRID_MOSAIC: m = TILE_MOSAIC; break;
@@ -186,7 +185,7 @@ static void grid_panel_update(Layer *layer, GContext *ctx) {
     if (s_engine) {
       tile_engine_draw(s_engine, ctx, el, el / 33);
       if (s_anim_style == CLOCK_ANIM_GRID_MATRIX)   // the rain covers the whole screen, not just the digits
-        tile_matrix_overlay(ctx, (int32_t)(((uint64_t)el << 16) / MATRIX_MS), el / 33);
+        tile_matrix_overlay(ctx, (int32_t)(((el < 60000u ? el : 60000u) << 16) / MATRIX_MS), el / 33);   // 32-bit: no 64-bit division routine
       return;
     }
     char chars[GRID_CELLS];
@@ -397,7 +396,7 @@ uint32_t grid_display_anim_begin(ClockAnimKind kind, const uint8_t prev[4], cons
   }
   // Flip board, drum and scramble run each cell through a few random characters; the later styles do ONE effect
   // from the old to the new character (steps 0), a bit slower, and the cells follow each other faster.
-  bool direct = tiles && style >= CLOCK_ANIM_GRID_DEAL;
+  bool direct = tiles && style >= CLOCK_ANIM_GRID_RGB;
   s_step_ms = style == CLOCK_ANIM_GRID_MATRIX && tiles ? MATRIX_MS : (direct ? 420 : (tiles ? STEP_MS_FLIP : STEP_MS_LIGHT));
   uint32_t end = 0, rank = 0;
   for (int i = 0; i < GRID_CELLS; i++) {

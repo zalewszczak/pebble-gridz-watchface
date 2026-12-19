@@ -310,13 +310,10 @@ function persistSlotSchedule(n, raw, nowMs) {
 
 module.exports = {
   SLOT_COUNT: SLOT_COUNT,
-  FIELD_MAP: FIELD_MAP,
+  FIELD_MAP: FIELD_MAP,        // read by scripts/check-scheduled-style-map.js
   DUAL_MAP: DUAL_MAP,
-  UI_ONLY_IDS: UI_ONLY_IDS,
   knownIds: knownIds,
   applyPreset: applyPreset,
-  parseSchedule: parseSchedule,
-  occurrenceAfter: occurrenceAfter,
   nextCheckSeconds: nextCheckSeconds,
   applyDue: applyDue,
   persistSlotSchedule: persistSlotSchedule
