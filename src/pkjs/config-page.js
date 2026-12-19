@@ -3,6 +3,7 @@
 var configPluginStyles = require('./config/config-plugin-styles');
 var configStylesMore = require('./config/config-styles-more');
 var configDownloaded = require('./config/config-downloaded');
+var WATCHFACE_NAME = "gridz";
 var APP_VERSION = require('./data/changelog')[0].version + "-beta";
 
 var PRESETS_LOOKUPS = require('./presets-lookups');
@@ -2272,6 +2273,7 @@ configPluginStyles.script() +
 '  var r = {}, k, e;' +
 '  if (style === "grid") {' +
 '    r.upperMiddleLine1 = [0, 8]; r.upperMiddleLine2 = [0, 26]; r.bottomMiddleLine1 = [0, 210]; r.bottomMiddleLine2 = [0, 228];' +
+'    if (gridThreeRows()) { r.cornerTL = [0, 44]; r.cornerBL = [0, 192]; }' +
 '  } else if (style === "bigDigital") {' +
 '    r.upperMiddleLine1 = [0, 4]; r.upperMiddleLine2 = [0, 22]; r.cornerTL = [0, 40]; r.cornerBL = [0, 196]; r.bottomMiddleLine1 = [0, 214]; r.bottomMiddleLine2 = [0, 232];' +
 '  } else {' +
@@ -2466,6 +2468,7 @@ configPluginStyles.script() +
 '  onSlotEditCategoryChange();' +
 '}' +
 'function onSlotEditCategoryChange() {' +
+'  pluginResetLines("slotEditContent");' +
 '  var categoryId = document.getElementById("slotEditCategory").value;' +
 '  var firstItemId = findCategory(categoryId).items[0].id;' +
 '  var contentSelect = document.getElementById("slotEditContent");' +
@@ -2507,6 +2510,7 @@ configPluginStyles.script() +
 '  document.getElementById(slotKey + "IconRow").value = box.disabled ? "0" : (box.checked ? "1" : "0");' +
 '}' +
 'function openSlotEditor(slotKey) {' +
+'  pluginResetLines("slotEditContent");' +
 '  syncDupControls();' +
 '  window.setTimeout(refreshSlotExtrasWarn, 50);' +
 '  var def = SLOT_DEFS[slotKey];' +
@@ -2868,7 +2872,10 @@ configPluginStyles.script() +
 '  updatePreview();' +
 '}' +
 'function exportDesignJson() {' +
-'  document.getElementById("presetExportBox").value = JSON.stringify(collectStyleCornersJson(), null, 2);' +
+// Informational header (so a style can be traced to the watchface and build it came from); applying a style ignores it.
+'  var out = { __watchface: ' + JSON.stringify(WATCHFACE_NAME) + ', __version: ' + JSON.stringify(APP_VERSION) + ', __exported: new Date().toISOString() }, body = collectStyleCornersJson();' +
+'  for (var k in body) out[k] = body[k];' +
+'  document.getElementById("presetExportBox").value = JSON.stringify(out, null, 2);' +
 '}' +
 'function copyExportBoxToClipboard() {' +
 '  var box = document.getElementById("presetExportBox");' +
@@ -2907,8 +2914,17 @@ configPluginStyles.script() +
 '    if (status) status.textContent = "Couldn\'t parse that as JSON.";' +
 '    return;' +
 '  }' +
+'  var note = "";' +
+'  if (obj && obj.__watchface && obj.__watchface !== ' + JSON.stringify(WATCHFACE_NAME) + ') {' +
+'    if (!window.confirm("This style was exported from " + obj.__watchface + ", not from this watchface (" + ' + JSON.stringify(WATCHFACE_NAME) + ' + "). Apply it anyway?")) { if (status) status.textContent = "Not applied."; return; }' +
+'    note = " (exported from " + obj.__watchface + ")";' +
+'  } else if (obj && obj.__version && obj.__version !== ' + JSON.stringify(APP_VERSION) + ') {' +
+'    note = " (exported from version " + obj.__version + "; settings added since then keep their current value)";' +
+'  } else if (obj && !obj.__watchface) {' +
+'    note = " (no watchface or version information in this export)";' +
+'  }' +
 '  applyStyleCornersJson(obj);' +
-'  if (status) status.textContent = "Applied.";' +
+'  if (status) status.textContent = "Applied." + note;' +
 '}' +
 'var s_pendingConfirmAction = null;' +
 'function showConfirm(title, message, onConfirm, opts) {' +

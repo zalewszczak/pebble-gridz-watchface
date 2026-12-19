@@ -11,6 +11,7 @@
 // The controller owns feature-state refresh orchestration and the shared
 
 static FontSlot s_corner_font_slot = FONT_SLOT_EMPTY;
+static FeaturesState *s_seconds_state;   // the live slot cache, so the tick rate can ask which slots really need seconds right now
 
 void feature_controller_ensure_corner_custom_font(uint8_t font_id) {
   font_lookup_resolve(&s_corner_font_slot, font_id);
@@ -62,7 +63,10 @@ static void feature_controller_recompute_slot_value(FeatureSlot *slot, int slot_
 static void feature_controller_recompute_all_values(FeaturesState *state) {
   if (!state->data) return;
   time_t now = time(NULL);
-  struct tm *t = localtime(&now);
+  // localtime() returns one shared buffer that later localtime() calls (event times, weather update time...) overwrite,
+  // so work on a copy: a later slot could otherwise read the seconds/minutes of some other time.
+  struct tm now_tm = *localtime(&now);
+  struct tm *t = &now_tm;
   GColor bg, main_color, accent_color;
   watch_ui_get_active_color_scheme(state->data, now, &bg, &main_color, &accent_color);
   feature_controller_ensure_corner_custom_font(state->data->corner_font);
@@ -78,7 +82,10 @@ static void feature_controller_recompute_all_values(FeaturesState *state) {
 static void feature_controller_recompute_second_slots(FeaturesState *state) {
   if (!state->data) return;
   time_t now = time(NULL);
-  struct tm *t = localtime(&now);
+  // localtime() returns one shared buffer that later localtime() calls (event times, weather update time...) overwrite,
+  // so work on a copy: a later slot could otherwise read the seconds/minutes of some other time.
+  struct tm now_tm = *localtime(&now);
+  struct tm *t = &now_tm;
   GColor bg, main_color, accent_color;
   watch_ui_get_active_color_scheme(state->data, now, &bg, &main_color, &accent_color);
   GFont font = font_lookup_resolve(&s_corner_font_slot, state->data->corner_font);
@@ -93,6 +100,7 @@ static void feature_controller_recompute_second_slots(FeaturesState *state) {
 
 void feature_controller_set_data(FeaturesState *state, WatchData *data) {
   state->data = data;
+  s_seconds_state = data ? state : NULL;
   feature_icons_set_media_art(data ? data->media_art : NULL);
   feature_layout_recompute(state);
   for (int i = 0; i < FEATURES_MAX_SLOTS; i++) {
@@ -105,6 +113,28 @@ void feature_controller_set_data(FeaturesState *state, WatchData *data) {
 
 void feature_controller_refresh_values(FeaturesState *state) {
   feature_controller_recompute_all_values(state);
+}
+
+void feature_controller_forget_state(FeaturesState *state) {
+  if (s_seconds_state == state) s_seconds_state = NULL;
+}
+
+// True when a seconds slot is on screen right now: "show only on shake" ones count only while the shake window is open.
+bool feature_controller_seconds_needed(const WatchData *data) {
+  if (s_seconds_state && s_seconds_state->data == data) {
+    for (int i = 0; i < FEATURES_MAX_SLOTS; i++) {
+      const FeatureSlot *slot = &s_seconds_state->slots[i];
+      if (!slot->active || !slot->needs_second_refresh) continue;
+      if (slot->shake_only && !input_shake_features_active()) continue;
+      return true;
+    }
+    return false;
+  }
+  // No slot cache yet: fall back to "any seconds primitive configured".
+  static const PrimitiveId ids[] = { PRIM_TIME_HMS, PRIM_SECOND, PRIM_SECOND_PAD, PRIM_SECOND_TENS, PRIM_SECOND_ONES };
+  for (size_t i = 0; i < sizeof(ids) / sizeof(ids[0]); i++)
+    if (feature_controller_primitive_in_use(data, ids[i])) return true;
+  return false;
 }
 
 bool feature_controller_primitive_in_use(const WatchData *data, PrimitiveId primitive) {
@@ -121,7 +151,10 @@ bool feature_controller_primitive_in_use(const WatchData *data, PrimitiveId prim
 void feature_controller_refresh_primitive(FeaturesState *state, PrimitiveId primitive) {
   if (!state || !state->data || primitive == PRIM_ID_NONE) return;
   time_t now = time(NULL);
-  struct tm *t = localtime(&now);
+  // localtime() returns one shared buffer that later localtime() calls (event times, weather update time...) overwrite,
+  // so work on a copy: a later slot could otherwise read the seconds/minutes of some other time.
+  struct tm now_tm = *localtime(&now);
+  struct tm *t = &now_tm;
   GColor bg, main_color, accent_color;
   watch_ui_get_active_color_scheme(state->data, now, &bg, &main_color, &accent_color);
   GFont font = font_lookup_resolve(&s_corner_font_slot, state->data->corner_font);

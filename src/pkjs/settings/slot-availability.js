@@ -22,8 +22,9 @@ function computeSlotAvailability(bottomStyle, digitalSides, incompatible, round,
     var leftOn = digitalSides === 'left' || digitalSides === 'both';
     var rightOn = digitalSides === 'right' || digitalSides === 'both';
     if (bottomStyle === 'grid') {
-      return { upper: true, upper2: true, bottom: true, bottom2: true, left: true, right: true, cornersGrayed: true,
-               cornerOk: { TL: false, TR: false, BL: false, BR: false } };
+      // three rows: the grid sits half a row lower, which leaves room for one more line in each centre cluster (TL above, BL below)
+      return { upper: true, upper2: true, bottom: true, bottom2: true, left: true, right: true, cornersGrayed: !threeRows,
+               cornerOk: { TL: !!threeRows, TR: false, BL: !!threeRows, BR: false } };
     }
     if (bottomStyle === 'bigDigital') {
       return { upper: true, upper2: true, bottom: true, bottom2: true, left: true, right: true, cornersGrayed: false,

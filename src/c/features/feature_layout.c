@@ -133,6 +133,10 @@ static void round_layout_recompute(FeaturesState *state) {
   round_edge_slot(state, SLOT_UPPER_L2, 1, 26, RSLOT_CENTER);
   round_edge_slot(state, SLOT_BOTTOM_L1, 2, 210, RSLOT_CENTER);
   round_edge_slot(state, SLOT_BOTTOM_L2, 3, 228, RSLOT_CENTER);
+  if (state->data->grid_row[3] == 11 /* GRID_ROW_OFF: the grid sits half a row lower, room for one more line per cluster */) {
+    round_corner_slot(state, SLOT_CORNER_TL, 0, 44, RSLOT_CENTER);
+    round_corner_slot(state, SLOT_CORNER_BL, 2, 192, RSLOT_CENTER);
+  }
   round_edge_slot(state, SLOT_LEFT_L1, 4, 106, RSLOT_LEFT);
   round_edge_slot(state, SLOT_LEFT_L2, 5, 130, RSLOT_LEFT);
   round_edge_slot(state, SLOT_RIGHT_L1, 6, 106, RSLOT_RIGHT);

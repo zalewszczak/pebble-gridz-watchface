@@ -1,4 +1,5 @@
 #include <pebble.h>
+#include "../timing/time_service.h"
 #include "./watchface_ui.h"
 #include "../data/watch_ui.h"
 #include "../rendering/dial/dial_layer.h"
@@ -53,6 +54,7 @@ static void input_animation_frame_handler(void *context) {
 
 static void input_shake_features_changed_handler(void *context) {
   (void)context;
+  time_service_update();   // shake-only seconds complications need second ticks only while the window is open
   // The weather border (in the dial's cached background) may be shake-only.
   if (layout_controller_dial_layer()) layer_mark_dirty(layout_controller_dial_layer());
   Layer *features = layout_controller_features_layer();

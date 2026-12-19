@@ -56,6 +56,7 @@ function estimateBatteryUsage(s, env) {
     SHAKE_SMOOTH_PER_S: 1,      // 30 fps full redraw
     SHAKE_TRANSLUCENT_PER_S: 0.15, // hands translucent alone: one redraw every 0.5 s
     SHAKE_ONLY_COMPLICATIONS: 0.3,
+    SHAKE_SECOND_PER_S: 0.05,   // second ticks while a shake-only seconds complication is shown
     CLOCK_ANIM_START: 1.5,      // clock animation on start, for the 2 s default Duration (scales with the chosen Duration)
     CLOCK_ANIM_ROUND_MUL: 1.8, // gabbro redraws 1.5x the pixels per frame and the cost of a long animation grows faster than its length there
     CLOCK_ANIM_ROUND_EXP: 1.25,
@@ -125,8 +126,9 @@ function estimateBatteryUsage(s, env) {
 
   // ---- complications: the primitive sequence of every slot ---------------------------------------------
   var slotDefs = [];
-  if (!env.round && !avail.cornersGrayed) {
+  if (!avail.cornersGrayed) {
     ['TL', 'TR', 'BL', 'BR'].forEach(function (c) {
+      if (avail.cornerOk && !avail.cornerOk[c]) return;
       slotDefs.push({ name: 'corner' + c, content: s['CONFIG_CORNER_' + c], custom: s['CONFIG_CORNER_' + c + '_CUSTOM_PRIMS'], shake: s['CONFIG_CORNER_' + c + '_SHAKE'] });
     });
   }
@@ -186,7 +188,7 @@ function estimateBatteryUsage(s, env) {
 
   // ---- seconds ------------------------------------------------------------------------------------------
   var secondHand = on(s.CONFIG_SHOW_SECONDS) && (layout === 'digital' || layout === 'digitalTop');   // seconds only exist in Bar / Top
-  var secondsLive = secondHand || secondsComp;
+  var secondsLive = secondHand || secondsCompVisible;   // a shake-only seconds complication ticks only during the shake window (see below)
   var dm = 1;                      // multiplier for everything that is redrawn on every frame
   if (secondsLive) {
     dm = 1 + (K.SECONDS_DRAW_FACTOR - 1) * awake;
@@ -274,6 +276,8 @@ function estimateBatteryUsage(s, env) {
       shakeSecs * (smooth ? K.SHAKE_SMOOTH_PER_S : K.SHAKE_TRANSLUCENT_PER_S),
       smooth ? 'Hands are drawn pixel by pixel at 30 frames per second.' : 'Hands are redrawn twice a second while the effect lasts.', STAR_SHAKE);
   var borderShake = borderSrc > 0 && on(s.CONFIG_BORDER_WEATHER_SHAKE);
+  if (secondsComp && !secondsCompVisible && !secondHand) add('shake_seconds', 'Seconds complication on shake', shakeSecs * K.SHAKE_SECOND_PER_S,
+      'A seconds complication shown only on shake ticks every second only while it is shown (' + shakeSecs + ' s after each shake), not all day.', STAR_SHAKE);
   if (shakeOnlySlots > 0 || borderShake) add('shake_only', 'Shown only on shake', K.SHAKE_ONLY_COMPLICATIONS,
       'Each shake opens a ' + shakeSecs + ' s window with extra redraws.', STAR_SHAKE);
 

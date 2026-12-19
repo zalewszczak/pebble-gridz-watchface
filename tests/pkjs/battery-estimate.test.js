@@ -153,3 +153,14 @@ test('clock animation cost follows the Duration setting and the battery saver', 
   assert.ok(cost({ CONFIG_CLOCK_ANIM_WHEN: '0' }) < normal);
   assert.ok(cost({ CONFIG_BATTERY_SAVER_ENABLED: 'true' }) < normal);
 });
+
+test('a shake-only seconds complication does not count as an all-day seconds redraw', () => {
+  const env = Object.assign({}, ENV, { avail: { upper: true }, primSeq: { 5: [1] }, primKind: { 1: ['t', 'seconds'] } });
+  const base = { CONFIG_BOTTOM_STYLE: 'grid', CONFIG_UPPER_MIDDLE_LINE1_CONTENT: '5' };
+  const always = est(Object.assign({ CONFIG_UPPER_MIDDLE_LINE1_SHAKE: '0' }, base), env);
+  const onShake = est(Object.assign({ CONFIG_UPPER_MIDDLE_LINE1_SHAKE: '1' }, base), env);
+  assert.ok(always.rows.find((x) => x.id === 'seconds_comp'));
+  assert.ok(!onShake.rows.find((x) => x.id === 'seconds_comp'));
+  assert.ok(onShake.rows.find((x) => x.id === 'shake_seconds'));
+  assert.ok(onShake.total < always.total / 2);
+});

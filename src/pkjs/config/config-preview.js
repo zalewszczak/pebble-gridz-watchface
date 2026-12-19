@@ -352,7 +352,7 @@ module.exports =
 '    var big = rmode === "bigDigital";' +
 '    edge("upperMiddleLine1", big ? 4 : 8, "center"); edge("upperMiddleLine2", big ? 22 : 26, "center");' +
 '    edge("bottomMiddleLine1", big ? 214 : 210, "center"); edge("bottomMiddleLine2", big ? 232 : 228, "center");' +
-'    if (big) { corner("cornerTL", 40, "center"); corner("cornerBL", 196, "center"); }' +
+'    if (big) { corner("cornerTL", 40, "center"); corner("cornerBL", 196, "center"); } else { corner("cornerTL", 44, "center"); corner("cornerBL", 192, "center"); }' +
 '    edge("middleLeftLine1", 106, "left"); edge("middleLeftLine2", 130, "left");' +
 '    edge("middleRightLine1", 106, "right"); edge("middleRightLine2", 130, "right");' +
 '    return;' +

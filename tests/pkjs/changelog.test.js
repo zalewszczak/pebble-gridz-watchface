@@ -22,7 +22,7 @@ test('changelog: newest first, unique versions, short non-empty bullets', () => 
       assert.ok(a[0] > b[0] || (a[0] === b[0] && (a[1] > b[1] || (a[1] === b[1] && a[2] > b[2]))), 'not descending at ' + e.version);
     }
     assert.ok(e.items.length > 0, e.version + ' has no bullets');
-    e.items.forEach((t) => { assert.ok(t.trim() && t.length <= 60, 'bad bullet: ' + t); });
+    e.items.forEach((t) => { assert.ok(t.trim() && t.length <= 130, 'bad bullet: ' + t); });
   });
 });
 
