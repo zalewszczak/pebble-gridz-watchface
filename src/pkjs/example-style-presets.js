@@ -56,7 +56,9 @@ function make() {
     if (spec.plugins) out[String(n)].plugins = spec.plugins;
   });
   EXPORTS.forEach(function (e) {
-    out[String(++n)] = { title: e.title, description: e.description, preset: e.preset };
+    if (e.roundOnly && !platform.round) return; // a style made for the round screen is not offered on emery
+    // roundPreset replaces the preset on round watches only (the square one does not fit the round screen).
+    out[String(++n)] = { title: e.title, description: e.description, preset: (platform.round && e.roundPreset) || e.preset };
   });
   return out;
 }

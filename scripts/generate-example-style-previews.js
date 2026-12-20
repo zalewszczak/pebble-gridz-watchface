@@ -46,15 +46,24 @@ if (fs.existsSync(SOURCE_DIR)) {
   });
 }
 
+// Styles made for the round screen only have just a round screenshot.
+if (fs.existsSync(ROUND_DIR)) {
+  fs.readdirSync(ROUND_DIR).forEach(function (f) {
+    if (f.slice(-SUFFIX.length) === SUFFIX && files.indexOf(f) < 0) files.push(f);
+  });
+}
+
 files.forEach(function (file) {
   var stem = file.slice(0, -SUFFIX.length);
   if (!/^[0-9]+$/.test(stem)) {
     unrecognized.push(file);
     return;
   }
-  var buf = fs.readFileSync(path.join(SOURCE_DIR, file));
-  totalBytes += buf.length;
-  entries[stem] = 'data:image/png;base64,' + buf.toString('base64');
+  if (fs.existsSync(path.join(SOURCE_DIR, file))) {
+    var buf = fs.readFileSync(path.join(SOURCE_DIR, file));
+    totalBytes += buf.length;
+    entries[stem] = 'data:image/png;base64,' + buf.toString('base64');
+  }
   if (fs.existsSync(path.join(ROUND_DIR, file))) entriesRound[stem] = R.dataUri(path.join(ROUND_DIR, file));
   found.push(stem);
 });
