@@ -1094,8 +1094,7 @@
  },
  {
   "title": "OSM grid",
-  "description": "Grid over an OpenStreetMap picture from the map plugin (needs the map plugin). Round watches only.",
-  "roundOnly": true,
+  "description": "Grid over an OpenStreetMap picture from the map plugin (needs the map plugin).",
   "preset": {
    "bottomStyleValue": "grid",
    "gridRow0": "0",
