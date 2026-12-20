@@ -7,4 +7,4 @@ A style is two files with the same number: `<n>.png` (the screenshot, 260x260 ro
 (`{ title, description, author, preset: { ...Style export JSON without the __ header keys... } }`).
 Round watches read `round/styles`, Pebble Time 2 reads `square/styles`. A style needs both files to be listed.
 
-1. Reddit top image grid (round)
+1. Reddit top image grid (round and square; the square picture is a temporary copy of the round one until a 200x228 screenshot replaces it)
