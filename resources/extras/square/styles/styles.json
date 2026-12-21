@@ -1,0 +1,31 @@
+{
+  "styles": {
+    "1": {
+      "title": "Reddit top image grid",
+      "description": "Grid over the top image post of a subreddit, with its title in the upper line (needs the Reddit plugin).",
+      "author": "zalewszczak",
+      "plugins": [
+        {
+          "uuid": "1a9e992a-892a-4e6b-aa28-726bc45e3469",
+          "name": "Reddit top image",
+          "role": "background",
+          "url": ""
+        }
+      ],
+      "pluginBackgroundShowcase": false
+    },
+    "2": {
+      "title": "NASA APOD grid",
+      "description": "Grid over the NASA Astronomy Picture of the Day (needs the APOD plugin).",
+      "plugins": [
+        {
+          "uuid": "9a9fe87b-ae2d-41c3-a783-ea3dad3e9b49",
+          "name": "NASA APOD",
+          "role": "background",
+          "url": ""
+        }
+      ],
+      "pluginBackgroundShowcase": true
+    }
+  }
+}

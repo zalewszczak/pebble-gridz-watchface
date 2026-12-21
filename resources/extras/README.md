@@ -8,3 +8,7 @@ A style is two files with the same number: `<n>.png` (the screenshot, 260x260 ro
 Round watches read `round/styles`, Pebble Time 2 reads `square/styles`. A style needs both files to be listed.
 
 1. Reddit top image grid (round and square)
+2. NASA APOD grid (round and square; also listed under Plugin background examples)
+
+`styles.json` in each folder is written by `node scripts/build-styles-manifest.js` (run it after adding or changing a style).
+A style with `"pluginBackgroundShowcase": true` appears under Background -> PLUGIN -> Plugin background examples.
